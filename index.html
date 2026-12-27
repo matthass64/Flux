@@ -46,13 +46,26 @@ dialog{border:0;border-radius:16px;background:#171527;color:var(--ink);padding:0
 #pcore{height:44px;align-items:center;gap:10px;padding:0 14px 0 6px;border-radius:22px}#pl{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--hi);color:#08241b;font-weight:800;font-size:16px}
 #pm{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}#pr{display:block;font-size:12px;color:var(--dim)}#pgoal{width:200px;font-size:12px;color:#e6e8f6;text-shadow:0 1px 3px #000}#pgoal div{height:6px;border-radius:3px;background:#0008;margin-top:4px;overflow:hidden}#pbar{display:block;height:100%;background:var(--hi);border-radius:3px}
 #pe{pointer-events:auto;height:40px;padding:0 14px;border-radius:20px;background:#ffd45e;color:#2b1d00;font-weight:700}#pe:disabled{background:var(--panel);color:var(--dim)}#pe.on{background:#ff8a3c}
-body.play #top,body.play #rail,body.play #brush,body.play #dock>*:not(#pdock),body.play #info,body.play #found,body.play #ctl .ic:not([aria-label=Sound]):not([aria-label=Settings]){display:none!important}#pdock{display:none}body.play #pdock{display:flex;justify-content:space-between;gap:10px;min-height:58px;align-items:center}
+body:not(.mad) #mad,body:not(.mad) #mdock,body.mad #play,body.mad #pdock,body.mad #midea[hidden]{display:none!important}
+body.play #top,body.play #rail,body.play #brush,body.play #dock>*:not(#pdock):not(#mdock),body.play #info,body.play #found,body.play #ctl .ic:not([aria-label=Sound]):not([aria-label=Settings]){display:none!important}#pdock{display:none}body.play #pdock{display:flex;justify-content:space-between;gap:10px;min-height:58px;align-items:center}
 #pmats,#pshop,#panel .row{display:flex;gap:6px}#pmats button,#panel .row>button:not(.sh):not(.pb){width:64px;height:54px;border-radius:9px;display:grid;justify-items:center;align-content:center;gap:4px;font-size:12px;border:2px solid transparent}#pmats canvas,#panel canvas{width:44px;height:20px;border-radius:4px;image-rendering:pixelated}#pmats svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}#pmats button[aria-pressed=true],#panel button[aria-pressed=true]{border-color:var(--hi)!important;background:#ffffff14}
 .sh{position:relative;min-width:128px;max-width:190px;min-height:54px;border-radius:10px;background:#6cf0c22b;text-align:left;padding:6px 10px!important;line-height:1.2}.sh b,.sh small{display:block}.sh small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px;color:#c3c7dd}.sh i{font-style:normal;font-weight:700;color:var(--hi);font-size:13px}.sh:disabled{background:#ffffff0d}.sh:disabled i{color:var(--dim)}.sh[aria-pressed=true]{outline:2px solid var(--hi)}.pb{height:54px;padding:0 14px!important;border-radius:10px;background:#ffffff14}
 #news,#panel{position:fixed;left:50%;transform:translateX(-50%);background:#171527f7;border-radius:14px;padding:12px 16px;z-index:3}#news{top:calc(64px + var(--t));width:min(380px,86vw);display:grid;gap:4px;box-shadow:0 0 0 2px #6cf0c255,0 10px 40px #0009}#news b{font-size:18px}#news small{color:var(--hi)}#news span{color:#cfd2e6}#news button{justify-self:end;height:40px;padding:0 18px;border-radius:10px;background:var(--hi);color:#08241b;font-weight:700}
 #panel{transform:none;bottom:calc(74px + var(--b));display:grid;gap:8px;width:236px;padding:12px;background:#171527e8}#panel .sh{flex:1 1 100%;max-width:none}#panel .pb{height:42px;flex:1 1 auto;padding:0 8px!important}body.play #tip{top:calc(62px + var(--t));bottom:auto}body.play #tip{color:var(--ink)}#panel>span{color:#cfd2e6;font-size:13px;max-width:520px}#panel .row{flex-wrap:wrap}
 #gbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(74px + var(--b));display:flex;align-items:center;gap:8px;background:#171527f2;border-radius:14px;padding:8px;z-index:3;white-space:nowrap}#gbar span{padding:0 6px;font-size:13px;color:#cfd2e6}#gbar button{height:44px;padding:0 16px!important;border-radius:10px;font-weight:600}#gbar .ok{background:var(--hi);color:#08241b}
-#home{position:fixed;inset:0;z-index:5;display:grid;place-content:center;justify-items:center;gap:12px;background:radial-gradient(circle at 50% 120%,#1c4a4a,#0a0914 62%)}#home h1{margin:0 0 10px;font-size:64px;letter-spacing:.02em;line-height:1}#home h1 i{font-style:normal;color:var(--hi)}#home .hb{width:260px;padding:14px 18px;border-radius:14px;background:#ffffff14;text-align:left}#home .hb b{display:block;font-size:19px}#home .hb small{color:var(--dim);font-size:13px}#hplay{background:var(--hi)!important;color:#08241b}#hplay small{color:#0d4433!important}#hinst{height:44px;padding:0 20px;border-radius:12px;background:#ffd45e;color:#2b1d00;font-weight:700}#hnew{color:var(--dim);height:36px;padding:0 12px}#home .hr{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+#mad{position:fixed;top:calc(8px + var(--t));left:calc(8px + var(--l));right:calc(96px + var(--r));display:flex;align-items:center;gap:8px;pointer-events:none}#mad .bar{position:static;height:40px;align-items:center;padding:0 14px;border-radius:20px}#mm{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.05;display:block}#mr{font-size:11px;color:var(--dim);display:block}
+#mx{font-weight:800;font-size:calc(15px + var(--p,0)*11px);color:hsl(calc(170 - var(--p,0)*150) 95% 68%);opacity:.45;transition:font-size .15s}#mx.on{opacity:1}
+#mbook{pointer-events:auto;margin-left:auto;height:38px;padding:0 10px;border-radius:19px;background:var(--panel);display:flex;align-items:center;gap:6px}#mbook svg,#mtools svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#midea{position:fixed;top:calc(56px + var(--t));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:#12111ee8;border-radius:12px;padding:5px 6px 5px 8px;max-width:calc(100vw - 16px);font-size:13.5px}#midea span{padding:0 2px}#midea .is{width:40px;height:32px;display:grid;place-items:center;border-radius:8px;background:#ffffff12}#midea canvas{width:30px;height:16px;border-radius:3px;image-rendering:pixelated}#midea .ir{height:32px;padding:0 10px;border-radius:8px;color:var(--hi);font-size:12.5px}
+#mdock{display:flex;flex-direction:column;gap:5px}#mover{position:relative;height:30px;border-radius:9px;background:#ffffff0f;color:var(--dim);font-weight:700;font-size:12.5px;overflow:hidden;isolation:isolate}#mov{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#7a3cff,#ff4fa8);opacity:.55;z-index:-1}#mover.on{color:#fff;animation:pul .5s infinite alternate}#mover.on #mov{opacity:1}
+#mshop{display:flex;gap:5px}#mshop:empty{display:none}#mshop .sh{flex:1 1 0;min-width:0;max-width:none;min-height:44px;padding:4px 8px!important}#mshop .sh b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#mshop .sh small{font-size:10.5px}#mshop .sh i{font-size:12.5px}
+#mtools{display:flex;gap:5px}#mtools button{flex:1;height:38px;border-radius:9px;background:#ffffff12;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}#mhot[aria-pressed=true]{background:#e2552b!important;color:#fff}#mcold[aria-pressed=true]{background:#3f8fe0!important;color:#fff}#mzap:active{background:#8a6be0!important}#mempty.on{animation:pul .5s infinite alternate}
+#mshelf{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x}#mshelf::-webkit-scrollbar{display:none}#mshelf button{position:relative;flex:none;width:58px;height:48px;border-radius:9px;display:grid;justify-items:center;align-content:center;gap:3px;font-size:10.5px;line-height:1.05;border:2px solid transparent;opacity:.5}#mshelf button.sec{opacity:1}#mshelf button.sec::after{content:'';position:absolute;top:3px;right:5px;width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 6px var(--c)}#mshelf button[aria-pressed=true]{border-color:var(--hi);background:#ffffff14;opacity:1}#mshelf canvas{width:36px;height:15px;border-radius:3px;image-rendering:pixelated}
+#mcard{position:fixed;top:calc(104px + var(--t));left:50%;transform:translateX(-50%);z-index:4;width:min(270px,80vw);display:grid;justify-items:center;gap:3px;text-align:center;background:#12101ff2;border-radius:16px;padding:12px 14px;box-shadow:0 0 0 2px var(--c),0 0 40px color-mix(in srgb,var(--c) 55%,transparent);animation:card .28s cubic-bezier(.2,1.6,.4,1)}#mcard small{color:var(--c);font-weight:700}#mcard canvas{width:96px;height:38px;border-radius:7px;image-rendering:pixelated;margin:4px 0}#mcard b{font-size:20px;line-height:1.1}#mcard span{font-size:12.5px;color:#c9cce0}#mcard i{font-style:normal;font-weight:800;color:#ffe07a;font-size:17px}
+#mgift{position:fixed;inset:auto 8px calc(210px + var(--b));margin:auto;max-width:440px;z-index:4;background:#171527f7;border-radius:16px;padding:14px;display:grid;justify-items:center;gap:3px;box-shadow:0 0 0 2px #ffcf4a88,0 20px 60px #000c;animation:card .28s}#mgift>b{font-size:18px}#mgift>span{color:var(--dim);font-size:13px}#mgift .gr{display:flex;gap:7px;width:100%;margin-top:8px}#mgift .gr button{flex:1 1 0;min-width:0;border-radius:12px;padding:10px 5px;background:#ffffff10;display:grid;justify-items:center;gap:5px;box-shadow:inset 0 0 0 1.5px var(--c)}#mgift canvas{width:56px;height:24px;border-radius:5px;image-rendering:pixelated}#mgift .gr b{font-size:13.5px;line-height:1.1}#mgift small{font-size:11px;color:var(--c)}
+@keyframes card{from{transform:translateX(-50%) scale(.6);opacity:0}}#mgift{--k:0}@keyframes pul{to{filter:brightness(1.45)}}@media(prefers-reduced-motion:reduce){#mcard,#mgift,#mover.on,#mempty.on{animation:none}}
+#hcore{width:260px;margin-bottom:6px;text-align:center}#hcore b{font-size:15px}#hcore small{display:block;color:var(--dim);font-size:12.5px}#hcore div{height:6px;border-radius:3px;background:#ffffff18;margin-top:6px;overflow:hidden}#hcbar{display:block;height:100%;background:var(--hi)}#home #hmad{background:linear-gradient(120deg,#8f4dff,#ff4fa8)}#home #hmad small{color:#ffe3f6}
+#home{position:fixed;inset:0;z-index:5;display:grid;place-content:center;justify-items:center;gap:12px;background:radial-gradient(circle at 50% 120%,#1c4a4a,#0a0914 62%)}#home h1{margin:0 0 10px;font-size:64px;letter-spacing:.02em;line-height:1}#home h1 i{font-style:normal;color:var(--hi)}#home .hb{width:260px;padding:14px 18px;border-radius:14px;background:#ffffff14;text-align:left}#home .hb b{display:block;font-size:19px}#home .hb small{color:var(--dim);font-size:13px}#hinst{height:44px;padding:0 20px;border-radius:12px;background:#ffd45e;color:#2b1d00;font-weight:700}#hnew{color:var(--dim);height:36px;padding:0 12px}#home .hr{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 @media(max-width:700px){#pgoal{width:120px}.sh small{display:none}.sh{min-width:92px}}
 @media(orientation:portrait){
 #play{right:calc(8px + var(--r));flex-wrap:wrap;gap:6px 10px;justify-content:flex-start}#pgoal{order:3;width:100%;font-size:13px}#pe{order:2;height:36px;padding:0 12px;font-size:13px}
@@ -76,11 +89,13 @@ body.play #pdock{min-height:102px;gap:5px}#pshop{min-height:46px;gap:5px}#pshop 
 <div id="ctl" class="bar"></div><div id="rail" class="bar"></div>
 <div id="brush" class="bar"><button class="ic" id="bp" aria-label="Bigger brush"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><span id="sz"></span><button class="ic" id="bm" aria-label="Smaller brush"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div>
 <div id="tip" hidden></div><div id="found" role="status" hidden></div>
-<div id="dock" class="bar"><div id="tabs"></div><div id="mats"></div><div id="pdock"><div id="pmats"></div><div id="pshop"></div></div></div>
+<div id="dock" class="bar"><div id="tabs"></div><div id="mats"></div><div id="mdock"><button id="mover" disabled><span id="mov"></span><span id="movt"></span></button><div id="mshop"></div><div id="mtools"><button id="mcold" hidden><svg viewBox="0 0 24 24"><path d="M12 3v18M4 7l16 10M20 7 4 17"/></svg><span>Chill</span></button><button id="mhot" hidden><svg viewBox="0 0 24 24"><path d="M12 3q5 5 5 10a5 5 0 0 1-10 0q0-3 2-5 1 3 3 3 1-4 0-8"/></svg><span>Heat</span></button><button id="mzap" hidden><svg viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg><span>Zap</span></button><button id="mempty"><svg viewBox="0 0 24 24"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/></svg><span>Empty</span></button></div><div id="mshelf"></div></div><div id="pdock"><div id="pmats"></div><div id="pshop"></div></div></div>
 <dialog id="dlg"><div class="hd"><h2 id="dt"></h2><button class="close" id="dx">Close</button></div><div class="bd" id="db"></div></dialog>
 <div id="play"><div id="pcore" class="bar"><span id="pl">1</span><span><span id="pm">$0</span><span id="pr"></span></span></div><div id="pgoal"><span id="pn"></span><div><span id="pbar"></span></div></div><button id="pe" hidden></button></div>
 <div id="news" role="status" hidden></div><div id="panel" hidden></div><div id="gbar" hidden></div>
-<div id="home"><h1>FL<i>U</i>X</h1><div class="hr"><button id="hplay" class="hb"><b>Play</b><small>Start with a handful of sand</small></button><button id="hsand" class="hb"><b>Sandbox</b><small>Every material, no money, no rules</small></button></div><button id="hinst" hidden>Install on this device</button><button id="hnew" hidden>Start again</button></div>
+<div id="mad"><div class="bar" id="mcash"><span><span id="mm">$0</span><span id="mr"></span></span></div><span id="mx">×1.0</span><button id="mbook" aria-label="Notebook"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><b id="mn">4</b></button></div>
+<div id="midea" hidden></div><div id="mcard" role="status" hidden></div><div id="mgift" hidden></div>
+<div id="home"><h1>FL<i>U</i>X</h1><div id="hcore"><b>Core level 1</b><small></small><div><span id="hcbar"></span></div></div><div class="hr"><button id="hmad" class="hb"><b>Mad Scientist</b><small>Mix things. Find out what happens</small></button><button id="hplay" class="hb"><b>Factory</b><small>Start with a handful of sand</small></button><button id="hsand" class="hb"><b>Sandbox</b><small>Every material, no money, no rules</small></button></div><button id="hinst" hidden>Install on this device</button><button id="hnew" hidden>Start again</button></div>
 <div id="boot" hidden>Growing a world…</div>
 <script>
 'use strict';
@@ -1806,7 +1821,7 @@ class Lab{
  // Different reactions within six seconds of each other climb a combo.
  react(e,v){if(this.g.lv<4)return;const t=this.g.time;if(t-(this.cool[e]??-999)<45)return;this.cool[e]=t;this.combo=this.combo.filter(c=>t-c[1]<360&&c[0]!==e);this.combo.push([e,t]);const n=this.combo.length;this.g.energy=Math.min(200,this.g.energy+v*n*.5);this.best=Math.max(this.best||0,n)}
  overdrive(){if(this.g.energy<60||this.over)return false;this.g.energy-=60;this.over=1200;return true}
- earn(v,x){const g=this.g;g.money+=v;g.earned+=v;this.sec+=v;this.pop=(this.pop||0)+v;this.popx=x;this.shine=Math.min(1,this.shine+.06);
+ earn(v,x){const g=this.g;v*=this.core??1;g.money+=v;g.earned+=v;this.sec+=v;this.pop=(this.pop||0)+v;this.popx=x;this.shine=Math.min(1,this.shine+.06);
   while(LEVELS[g.lv]&&g.earned>=LEVELS[g.lv].at){g.lv++;this.news.push(LEVELS[g.lv-1])}}
  tick(){
   const s=this.s,g=this.g,W=s.W;g.time++;if(this.over)this.over--;this.shine*=.97;
@@ -1847,6 +1862,998 @@ class Lab{
  boost(m){return m.k==='kiln'?1+Math.max(0,Math.min(2,(m.heat-60)/260)):1}
  // Money earned while away: half the steady rate, for up to 12 hours. Always the same rule.
  away(sec){const v=Math.floor(this.g.steady*.5*Math.max(0,Math.min(43200,sec)));if(sec>60&&v>0){this.g.money+=v;this.g.earned+=v;const g=this.g;while(LEVELS[g.lv]&&g.earned>=LEVELS[g.lv].at){g.lv++;this.news.push(LEVELS[g.lv-1])}return v}return 0}
+}
+</script><script>
+'use strict';
+// Made by recipes.cjs. Each one was poured into a beaker and worked: [a, b, temperature, product]
+const RECIPES=[["SAND","WATER",0,"WSAND"],
+["DIRT","WATER",0,"MUD"],
+["SALT","WATER",0,"BRINE"],
+["SALT","ICE",0,"BRINE"],
+["SALT","ICE",0,"WATER"],
+["QLIME","WATER",0,"LIME"],
+["QLIME","WATER",0,"STEAM"],
+["LIME","ACID",0,"CO2"],
+["LIME","ACID",0,"WATER"],
+["LAVA","WATER",0,"OBSID"],
+["LAVA","WATER",0,"STEAM"],
+["LAVA","BRINE",0,"OBSID"],
+["LAVA","BRINE",0,"STEAM"],
+["LAVA","ICE",0,"BASALT"],
+["LAVA","ICE",0,"WATER"],
+["LAVA","SNOW",0,"BASALT"],
+["LAVA","SNOW",0,"STEAM"],
+["SODIUM","WATER",0,"HYD"],
+["SODIUM","WATER",0,"BRINE"],
+["SODIUM","CHLOR",0,"SALT"],
+["IRON","WATER",0,"RUST"],
+["IRON","BRINE",0,"RUST"],
+["IRONP","WATER",0,"RUST"],
+["ALU","RUST",0,"THERM"],
+["IRON","COAL",940,"STEEL"],
+["IRON","COAL",940,"CO2"],
+["MIRON","COAL",1580,"STEEL"],
+["MIRON","COAL",1580,"CO2"],
+["RUST","COAL",940,"IRONP"],
+["RUST","COAL",940,"CO2"],
+["SO2","WATER",0,"ACID"],
+["SO2","STEAM",150,"ACID"],
+["ACID","QLIME",0,"BRINE"],
+["ACID","QLIME",0,"STEAM"],
+["CEM","",0,"CONC"],
+["CEM","CEM",0,"CONC"],
+["ALGAE","CO2",0,"OXY"],
+["SLIMEL","SALT",0,"ASH"],
+["SLIMEL","BRINE",0,"WATER"],
+["SO2","LEAF",0,"ASH"],
+["SO2","GRASS",0,"ASH"],
+["CHLOR","LEAF",0,"ASH"],
+["MUD","SEED",0,"SPROUT"],
+["QUARTZ","STEAM",150,"CRYST"],
+["GLASS","LN2",0,"SAND"],
+["GLASS","LN2",0,"NITRO2"],
+["LYE","WATER",0,"LYEW"],
+["LITH","WATER",0,"HYD"],
+["LITH","WATER",0,"LYEW"],
+["LITH","BRINE",0,"HYD"],
+["LITH","BRINE",0,"LYEW"],
+["POTAS","WATER",0,"HYD"],
+["POTAS","WATER",0,"LYEW"],
+["POTAS","BRINE",0,"HYD"],
+["POTAS","BRINE",0,"LYEW"],
+["RUBID","WATER",0,"HYD"],
+["RUBID","WATER",0,"LYEW"],
+["RUBID","BRINE",0,"HYD"],
+["RUBID","BRINE",0,"LYEW"],
+["CAESI","WATER",0,"HYD"],
+["CAESI","WATER",0,"LYEW"],
+["CAESI","BRINE",0,"HYD"],
+["CAESI","BRINE",0,"LYEW"],
+["CALCI","WATER",0,"HYD"],
+["CALCI","WATER",0,"LYEW"],
+["CALCI","BRINE",0,"HYD"],
+["CALCI","BRINE",0,"LYEW"],
+["STRON","WATER",0,"HYD"],
+["STRON","WATER",0,"LYEW"],
+["STRON","BRINE",0,"HYD"],
+["STRON","BRINE",0,"LYEW"],
+["BARIU","WATER",0,"HYD"],
+["BARIU","WATER",0,"LYEW"],
+["BARIU","BRINE",0,"HYD"],
+["BARIU","BRINE",0,"LYEW"],
+["MCOPP","MTIN",1125,"MBRONZE"],
+["MCOPP","MZINC",1125,"MBRASS"],
+["MGOLD","MSILVER",1104,"MELECTRUM"],
+["MTIN","MANTIM",671,"MPEWTER"],
+["MTIN","MLEAD",367,"MSOLDER"],
+["MIRON","MCHROM",1947,"MSTAINL"],
+["MNICKEL","MCHROM",1947,"MNICHR"],
+["MGOLD","MCOPP",1125,"MROSEG"],
+["MGOLD","MPALLAD",1595,"MWHITEG"],
+["MALUM","MCOPP",1125,"MDURAL"],
+["MALUM","MMAGN",700,"MMAGNALI"],
+["MCOPP","MNICKEL",1495,"MCUPRON"],
+["MBISM","MINDI",311,"MFIELDM"],
+["MGALL","MINDI",197,"MGALINS"],
+["MIRON","MTUNG",3462,"MFERROT"],
+["MNICKEL","MRHEN",3226,"MSUPERA"],
+["MERC","SILVER",0,"AMALG"],
+["MERC","TIN",0,"AMALG"],
+["MERC","ALUM",0,"AMALG"],
+["MIRON","CHARC",1580,"MCASTI"],
+["MIRON","CHARC",1580,"CO2"],
+["MIRON","ANTHR",1580,"STEEL"],
+["MIRON","ANTHR",1580,"CO2"],
+["MGALL","ALUM",70,"ALU"],
+["MGALINS","ALUM",21,"ALU"],
+["PLAT","CMONO",0,"CO2"],
+["RHOD","NOX",0,"NITRO2"],
+["PALLAD","CMONO",0,"CO2"],
+["ROCKS","WATER",0,"BRINE"],
+["CHALK","ACID",0,"CO2"],
+["CHALK","ACID",0,"WATER"],
+["MARBLE","ACID",0,"CO2"],
+["MARBLE","ACID",0,"WATER"],
+["TRAVER","ACID",0,"CO2"],
+["TRAVER","ACID",0,"WATER"],
+["PLASTR","WATER",0,"PLASTER"],
+["CEMP","WATER",0,"CEM"],
+["LOAM","SEED",0,"SPROUT"],
+["COMPO","SEED",0,"SPROUT"],
+["VASH","WATER",0,"MUD"],
+["SILT","WATER",0,"MUD"],
+["CHALKP","ACID",0,"CO2"],
+["CHALKP","ACID",0,"WATER"],
+["WHSAND","ACID",0,"CO2"],
+["WHSAND","ACID",0,"WATER"],
+["PEARL","VINEG",0,"CO2"],
+["PEARL","VINEG",0,"WATER"],
+["QTZITE","STEAM",150,"AMETH"],
+["PAINTB","PAINTY",0,"PAINTG"],
+["GLUE","",0,"GLUES"],
+["MINERW","STONE",0,"TRAVER"],
+["SULF","LATEX",120,"RUBBER"],
+["LIQSOD","WATER",0,"HYD"],
+["LIQSOD","WATER",0,"LYEW"],
+["SOAPW","OIL",0,"WATER"],
+["COAL","WATER",0,"SLURRY"],
+["LYEW","VOIL",0,"SOAPW"],
+["LYEW","VOIL",0,"SOAPS"],
+["SODIUM","ALCO",0,"HYD"],
+["SODIUM","ALCO",0,"LYE"],
+["STARCH","WATER",0,"OOBL"],
+["BAKING","VINEG",0,"CO2"],
+["BAKING","VINEG",0,"WATER"],
+["BAKING","ACID",0,"CO2"],
+["BAKING","ACID",0,"WATER"],
+["BAKING","SULFA",0,"CO2"],
+["BAKING","SULFA",0,"WATER"],
+["BAKING","HYDCA",0,"CO2"],
+["BAKING","HYDCA",0,"WATER"],
+["BAKING","NITRA",0,"CO2"],
+["BAKING","NITRA",0,"WATER"],
+["SULFA","LIME",0,"WATER"],
+["SULFA","LIME",0,"CO2"],
+["SULFA","MARBLE",0,"WATER"],
+["SULFA","MARBLE",0,"CO2"],
+["SULFA","CHALK",0,"WATER"],
+["SULFA","CHALK",0,"CO2"],
+["HYDCA","LIME",0,"WATER"],
+["HYDCA","LIME",0,"CO2"],
+["HYDCA","MARBLE",0,"WATER"],
+["HYDCA","MARBLE",0,"CO2"],
+["HYDCA","CHALK",0,"WATER"],
+["HYDCA","CHALK",0,"CO2"],
+["LYEW","HYDCA",0,"BRINE"],
+["LYEW","HYDCA",0,"WATER"],
+["LYEW","ACID",0,"BRINE"],
+["LYEW","ACID",0,"WATER"],
+["LYEW","SULFA",0,"BRINE"],
+["LYEW","SULFA",0,"WATER"],
+["LYEW","VINEG",0,"BRINE"],
+["LYEW","VINEG",0,"WATER"],
+["SULFA","SUGAR",0,"STEAM"],
+["SULFA","SUGAR",0,"CHARC"],
+["SULFA","WOOD",0,"CHARC"],
+["SULFA","WATER",0,"ACID"],
+["PEROX","MANG",0,"WATER"],
+["PEROX","SILVER",0,"OXY"],
+["PEROX","PLAT",0,"OXY"],
+["PEROX","YEAST",0,"OXY"],
+["PEROX","PERMA",0,"STEAM"],
+["PEROX","PERMA",0,"OXY"],
+["CARBI","WATER",0,"ACETY"],
+["CARBI","WATER",0,"QLIME"],
+["WHITEV","WATER",0,"BLUEV"],
+["WHITEV","STEAM",150,"BLUEV"],
+["BLUEV","IRON",0,"ASH"],
+["BLUEV","IRON",0,"COPPERP"],
+["BLUEV","ZINC",0,"ASH"],
+["BLUEV","ZINC",0,"COPPERP"],
+["SAND","SODAA",890,"MGLASS"],
+["GLUE","BORAX",0,"SLIMET"],
+["ALUMC","MUD",0,"DIRT"],
+["ALUMC","SWAMPW",0,"WATER"],
+["LEADO","CHARC",540,"MLEAD"],
+["LEADO","CHARC",540,"CO2"],
+["SOAPS","WATER",0,"SOAPW"],
+["EPSOM","WATER",0,"MINERW"],
+["IODINE","STARCH",0,"STARCHB"],
+["QLIME","VINEG",0,"BRINE"],
+["QLIME","VINEG",0,"STEAM"],
+["NOX","WATER",0,"NITRA"],
+["HCLG","WATER",0,"HYDCA"],
+["RHSUL","SILVER",0,"TARNI"],
+["OZONE","RUBBER",0,"ASH"],
+["FLUORI","WATER",0,"HYDFA"],
+["FLUORI","WATER",0,"OXY"],
+["FLUORI","GLASS",0,"SMOKE"],
+["FLUORI","WOOD",0,"FIRE"],
+["FLUORI","LEAF",0,"FIRE"],
+["FLUORI","IRON",0,"ASH"],
+["SPORES","MUD",0,"TOADS"],
+["SPORES","LOAM",0,"TOADS"],
+["SPORES","COMPO",0,"MYCEL"],
+["SOAPS","LYEW",0,"SOAPW"],
+["TARNI","ALUM",0,"SILVER"],
+["BONEM","DIRT",0,"LOAM"],
+["MANURE","DIRT",0,"LOAM"],
+["CORALW","BRINE",0,"CORAL"],
+["MYCEL","SALT",0,"ASH"],
+["SUGAR","WATER",0,"SUGARW"],
+["FLOUR","WATER",0,"DOUGH"],
+["YEAST","SUGARW",0,"ALCO"],
+["YEAST","JUICE",0,"WINE"],
+["YEAST","SUGAR",0,"CO2"],
+["GRAIN","STONE",0,"FLOUR"],
+["GRAIN","WATER",0,"BEER"],
+["MILK","VINEG",0,"CHEESE"],
+["MILK","VINEG",0,"WATER"],
+["BEANS","WATER",115,"COFFEE"],
+["COLA","MINT",0,"CO2"],
+["CHROM","GLASS",740,"GLASSG"],
+["MGLASS","COBALTP",1040,"GLASSB"],
+["MGLASS","GOLDP",1040,"GLASSR"],
+["MGLASS","CHROMP",1040,"GLASSG"],
+["MGLASS","BORAX",1040,"BOROG"],
+["CEM","IRON",0,"RCONC"],
+["CEM","STEEL",0,"RCONC"],
+["MTUNG","CHARC",3462,"TCARB"],
+["CARDB","WATER",0,"MUDP"],
+["PAPER","WATER",0,"MUDP"],
+["ICE","LHYD",0,"HYD"],
+["EVERI","WATER",0,"ICE"],
+["BRINE","EVERI",0,"SICE"],
+["NWASTE","CEM",0,"CONC"],
+["URAN","SULFA",0,"NWASTE"],
+["SAND","",1530,"MGLASS"],
+["WSAND","",135,"SAND"],
+["WSAND","",135,"STEAM"],
+["DIRT","",1130,"LAVA"],
+["MUD","",132,"CLAY"],
+["MUD","",132,"STEAM"],
+["CLAY","",680,"BRICK"],
+["GRAVEL","",1230,"LAVA"],
+["STONE","",1230,"LAVA"],
+["BASALT","",1210,"LAVA"],
+["OBSID","",1280,"LAVA"],
+["LIME","",870,"QLIME"],
+["LIME","",870,"CO2"],
+["SALT","",830,"MSALT"],
+["SULF","FIRE",0,"SO2"],
+["COAL","FIRE",0,"ASH"],
+["QUARTZ","",1680,"MGLASS"],
+["GLASS","",1030,"MGLASS"],
+["BRICK","",1730,"LAVA"],
+["WATER","",130,"STEAM"],
+["WATER","",-9,"ICE"],
+["BRINE","",134,"SALT"],
+["BRINE","",134,"STEAM"],
+["BRINE","",-26,"ICE"],
+["OIL","FIRE",0,"SMOKE"],
+["PETROL","FIRE",0,"SMOKE"],
+["LAVA","",0,"BASALT"],
+["MGLASS","",0,"GLASS"],
+["MSALT","",0,"SALT"],
+["LN2","",-150,"NITRO2"],
+["SLIMEL","FIRE",0,"ASH"],
+["ICE","",31,"WATER"],
+["SNOW","",32,"WATER"],
+["DRYICE","",-40,"CO2"],
+["STEAM","",0,"WATER"],
+["IRON","",1570,"MIRON"],
+["IRONP","",1570,"MIRON"],
+["MIRON","",0,"IRON"],
+["STEEL","",1630,"MIRON"],
+["RUST","",1630,"MIRON"],
+["COPPER","",1115,"MCOPP"],
+["COPPERP","",1115,"MCOPP"],
+["MCOPP","",0,"COPPER"],
+["GOLDO","",1030,"MGOLD"],
+["GOLD","",1094,"MGOLD"],
+["MGOLD","",0,"GOLD"],
+["THERM","FIRE",0,"MIRON"],
+["LEAD","",357,"MLEAD"],
+["MLEAD","",0,"LEAD"],
+["RUBBER","FIRE",0,"SMOKE"],
+["SEED","FIRE",0,"ASH"],
+["GRASS","FIRE",0,"ASH"],
+["WOOD","FIRE",0,"COAL"],
+["LEAF","FIRE",0,"ASH"],
+["BLOSS","FIRE",0,"ASH"],
+["SPROUT","FIRE",0,"ASH"],
+["ROOT","FIRE",0,"ASH"],
+["VINE","FIRE",0,"ASH"],
+["MOSS","FIRE",0,"ASH"],
+["FLOWER","FIRE",0,"ASH"],
+["CACTUS","FIRE",0,"ASH"],
+["SHROOM","FIRE",0,"ASH"],
+["SAWD","FIRE",0,"ASH"],
+["MEAT","FIRE",0,"ASH"],
+["GUNP","FIRE",0,"SMOKE"],
+["TNT","FIRE",0,"SMOKE"],
+["NITRO","FIRE",0,"SMOKE"],
+["URAN","",1160,"CORIUM"],
+["SILVER","",992,"MSILVER"],
+["SILVERP","",992,"MSILVER"],
+["MSILVER","",0,"SILVER"],
+["TIN","",262,"MTIN"],
+["TINP","",262,"MTIN"],
+["MTIN","",0,"TIN"],
+["ZINC","",450,"MZINC"],
+["ZINC","FIRE",0,"FIREG"],
+["ZINCP","",450,"MZINC"],
+["ZINCP","FIRE",0,"FIREG"],
+["MZINC","",0,"ZINC"],
+["NICKEL","",1485,"MNICKEL"],
+["NICKELP","",1485,"MNICKEL"],
+["MNICKEL","",0,"NICKEL"],
+["COBALT","",1525,"MCOBALT"],
+["COBALTP","",1525,"MCOBALT"],
+["MCOBALT","",0,"COBALT"],
+["TITAN","",1698,"MTITAN"],
+["TITANP","",1698,"MTITAN"],
+["MTITAN","",0,"TITAN"],
+["TUNG","",3452,"MTUNG"],
+["TUNGP","",3452,"MTUNG"],
+["MTUNG","",0,"TUNG"],
+["PLAT","",1798,"MPLAT"],
+["PLATP","",1798,"MPLAT"],
+["MPLAT","",0,"PLAT"],
+["PALLAD","",1585,"MPALLAD"],
+["PALLADP","",1585,"MPALLAD"],
+["MPALLAD","",0,"PALLAD"],
+["CHROM","",1937,"MCHROM"],
+["CHROMP","",1937,"MCHROM"],
+["MCHROM","",0,"CHROM"],
+["MANG","",1276,"MMANG"],
+["MANGP","",1276,"MMANG"],
+["MMANG","",0,"MANG"],
+["MAGN","",680,"MMAGN"],
+["MAGN","FIRE",0,"FIREW"],
+["MAGNP","",680,"MMAGN"],
+["MAGNP","FIRE",0,"ASH"],
+["MAGNP","FIRE",0,"FIREW"],
+["MMAGN","",0,"MAGN"],
+["BISM","",301,"MBISM"],
+["BISMP","",301,"MBISM"],
+["MBISM","",0,"BISM"],
+["CADM","",351,"MCADM"],
+["CADMP","",351,"MCADM"],
+["MCADM","",0,"CADM"],
+["VANAD","",1940,"MVANAD"],
+["VANADP","",1940,"MVANAD"],
+["MVANAD","",0,"VANAD"],
+["MOLYB","",2653,"MMOLYB"],
+["MOLYBP","",2653,"MMOLYB"],
+["MMOLYB","",0,"MOLYB"],
+["IRID","",2476,"MIRID"],
+["IRIDP","",2476,"MIRID"],
+["MIRID","",0,"IRID"],
+["OSMI","",3063,"MOSMI"],
+["OSMIP","",3063,"MOSMI"],
+["MOSMI","",0,"OSMI"],
+["NIOB","",2507,"MNIOB"],
+["NIOBP","",2507,"MNIOB"],
+["MNIOB","",0,"NIOB"],
+["TANT","",3047,"MTANT"],
+["TANTP","",3047,"MTANT"],
+["MTANT","",0,"TANT"],
+["ZIRC","",1885,"MZIRC"],
+["ZIRC","FIRE",0,"ASH"],
+["ZIRC","FIRE",0,"FIREW"],
+["ZIRCP","",1885,"MZIRC"],
+["ZIRCP","FIRE",0,"ASH"],
+["ZIRCP","FIRE",0,"FIREW"],
+["MZIRC","",0,"ZIRC"],
+["BERYL","",1317,"MBERYL"],
+["BERYLP","",1317,"MBERYL"],
+["MBERYL","",0,"BERYL"],
+["ANTIM","",661,"MANTIM"],
+["ANTIMP","",661,"MANTIM"],
+["MANTIM","",0,"ANTIM"],
+["GALL","",60,"MGALL"],
+["GALLP","",60,"MGALL"],
+["MGALL","",-1,"GALL"],
+["INDI","",187,"MINDI"],
+["INDIP","",187,"MINDI"],
+["MINDI","",0,"INDI"],
+["RHOD","",1994,"MRHOD"],
+["RHODP","",1994,"MRHOD"],
+["MRHOD","",0,"RHOD"],
+["RUTH","",2364,"MRUTH"],
+["RUTHP","",2364,"MRUTH"],
+["MRUTH","",0,"RUTH"],
+["RHEN","",3216,"MRHEN"],
+["RHENP","",3216,"MRHEN"],
+["MRHEN","",0,"RHEN"],
+["HAFN","",2263,"MHAFN"],
+["HAFNP","",2263,"MHAFN"],
+["MHAFN","",0,"HAFN"],
+["ALUM","",690,"MALUM"],
+["MALUM","",0,"ALUM"],
+["GOLDP","",1094,"MGOLD"],
+["LEADP","",357,"MLEAD"],
+["LYEW","",136,"LYE"],
+["LYEW","",136,"STEAM"],
+["LITH","FIRE",0,"ASH"],
+["LITH","FIRE",0,"FIRER"],
+["POTAS","FIRE",0,"ASH"],
+["POTAS","FIRE",0,"FIREV"],
+["RUBID","FIRE",0,"ASH"],
+["RUBID","FIRE",0,"FIREV"],
+["CAESI","FIRE",0,"ASH"],
+["CAESI","FIRE",0,"FIREB"],
+["CALCI","FIRE",0,"ASH"],
+["CALCI","FIRE",0,"FIRER"],
+["STRON","FIRE",0,"ASH"],
+["STRON","FIRE",0,"FIRER"],
+["BARIU","FIRE",0,"ASH"],
+["BARIU","FIRE",0,"FIREG"],
+["BRONZE","",980,"MBRONZE"],
+["MBRONZE","",0,"BRONZE"],
+["BRASS","",960,"MBRASS"],
+["MBRASS","",0,"BRASS"],
+["ELECTRUM","",1040,"MELECTRUM"],
+["MELECTRUM","",0,"ELECTRUM"],
+["PEWTER","",270,"MPEWTER"],
+["MPEWTER","",0,"PEWTER"],
+["SOLDER","",213,"MSOLDER"],
+["MSOLDER","",0,"SOLDER"],
+["STAINL","",1540,"MSTAINL"],
+["MSTAINL","",0,"STAINL"],
+["CASTI","",1230,"MCASTI"],
+["MCASTI","",0,"CASTI"],
+["NICHR","",1430,"MNICHR"],
+["MNICHR","",0,"NICHR"],
+["ROSEG","",930,"MROSEG"],
+["MROSEG","",0,"ROSEG"],
+["WHITEG","",1130,"MWHITEG"],
+["MWHITEG","",0,"WHITEG"],
+["DURAL","",670,"MDURAL"],
+["MDURAL","",0,"DURAL"],
+["MAGNALI","",490,"MMAGNALI"],
+["MAGNALI","FIRE",0,"FIREW"],
+["MMAGNALI","",0,"MAGNALI"],
+["CUPRON","",1240,"MCUPRON"],
+["MCUPRON","",0,"CUPRON"],
+["FIELDM","",92,"MFIELDM"],
+["MFIELDM","",0,"FIELDM"],
+["GALINS","",11,"MGALINS"],
+["MGALINS","",-33,"GALINS"],
+["FERROT","",2830,"MFERROT"],
+["MFERROT","",0,"FERROT"],
+["SUPERA","",2530,"MSUPERA"],
+["MSUPERA","",0,"SUPERA"],
+["AMALG","",160,"MAMALG"],
+["MAMALG","",0,"AMALG"],
+["PALLADH","",190,"PALLAD"],
+["PALLADH","",190,"HYD"],
+["BAUX","",1010,"MALUM"],
+["CASSI","",1130,"MTIN"],
+["CASSI","",1130,"CO2"],
+["SPHAL","",1030,"MZINC"],
+["SPHAL","",1030,"SO2"],
+["GALEN","",830,"MLEAD"],
+["GALEN","",830,"SO2"],
+["MALAC","",1130,"MCOPP"],
+["MALAC","",1130,"CO2"],
+["HEMAT","",1280,"MIRON"],
+["MAGNE","",1430,"MIRON"],
+["PENTL","",1230,"MNICKEL"],
+["PENTL","",1230,"SO2"],
+["COBTT","",1330,"MCOBALT"],
+["COBTT","",1330,"SO2"],
+["RUTIL","",1830,"MTITAN"],
+["WOLFR","",2630,"MTUNG"],
+["CHROI","",1980,"MCHROM"],
+["ARGEN","",990,"MSILVER"],
+["ARGEN","",990,"SO2"],
+["CINNA","",390,"MERCV"],
+["CINNA","",390,"SO2"],
+["PYRIT","",1210,"MIRON"],
+["PYRIT","",1210,"SO2"],
+["STIBN","",660,"MANTIM"],
+["STIBN","",660,"SO2"],
+["PITCH","",1730,"URAN"],
+["MONAZ","",1630,"THOR"],
+["SPODU","",1080,"LITH"],
+["PLATO","",1800,"MPLAT"],
+["PYROL","",1280,"MMANG"],
+["PYROL","",1280,"OXY"],
+["MOLYO","",2630,"MMOLYB"],
+["MOLYO","",2630,"SO2"],
+["BISMO","",330,"MBISM"],
+["BISMO","",330,"SO2"],
+["MERCV","",0,"MERC"],
+["GRANIT","",1270,"LAVA"],
+["MARBLE","",930,"QLIME"],
+["MARBLE","",930,"CO2"],
+["SANDST","",1530,"MGLASS"],
+["REDSST","",1530,"MGLASS"],
+["SLATE","",1180,"LAVA"],
+["SHALE","",410,"SLATE"],
+["SHALE","",410,"METH"],
+["CHALK","",870,"QLIME"],
+["CHALK","",870,"CO2"],
+["GNEISS","",1250,"LAVA"],
+["PUMICE","",1180,"LAVA"],
+["ANDES","",1130,"LAVA"],
+["RHYOL","",980,"LAVA"],
+["DIORIT","",1230,"LAVA"],
+["DOLOM","",930,"QLIME"],
+["DOLOM","",930,"CO2"],
+["GYPSR","",180,"PLASTR"],
+["GYPSR","",180,"STEAM"],
+["SCHIST","",1210,"LAVA"],
+["QTZITE","",1730,"MGLASS"],
+["TUFF","",1080,"LAVA"],
+["TRAVER","",890,"QLIME"],
+["TRAVER","",890,"CO2"],
+["FLINT","",1680,"MGLASS"],
+["SOAPST","",1530,"LAVA"],
+["MICA","",1330,"LAVA"],
+["ANTHR","FIRE",0,"ASH"],
+["ANTHR","FIRE",0,"FIREB"],
+["LIGNI","FIRE",0,"ASH"],
+["ROCKS","",830,"MSALT"],
+["KIMBER","",1230,"LAVA"],
+["METEOR","",1530,"MIRON"],
+["MOONR","",1230,"LAVA"],
+["RSAND","",1530,"MGLASSA"],
+["WHSAND","",870,"QLIME"],
+["WHSAND","",870,"CO2"],
+["BSAND","",1430,"LAVA"],
+["SILT","",1180,"LAVA"],
+["LOAM","",1130,"LAVA"],
+["PEAT","FIRE",0,"ASH"],
+["COMPO","FIRE",0,"ASH"],
+["VASH","",1080,"LAVA"],
+["CHARC","FIRE",0,"ASH"],
+["CHALKP","",870,"QLIME"],
+["CHALKP","",870,"CO2"],
+["KAOLIN","",1330,"PORCE"],
+["REGOL","",1230,"LAVA"],
+["PEBBLE","",1230,"LAVA"],
+["TALC","",1530,"LAVA"],
+["DIAMP","FIRE",0,"CO2"],
+["DIAM","FIRE",0,"CO2"],
+["RUBY","",2070,"LAVA"],
+["SAPPH","",2070,"LAVA"],
+["EMERA","",930,"QUARTZ"],
+["TOPAZ","",980,"AQUAM"],
+["AMETH","",480,"CITRI"],
+["CITRI","",1680,"MGLASS"],
+["OPAL","",280,"SAND"],
+["OPAL","",280,"STEAM"],
+["JADE","",1030,"LAVA"],
+["GARNET","",1330,"LAVA"],
+["AQUAM","",1330,"QUARTZ"],
+["PERID","",1920,"LAVA"],
+["TURQU","",330,"COPPERP"],
+["LAPIS","",930,"LAVA"],
+["TOURM","",1180,"LAVA"],
+["MOONST","",1180,"LAVA"],
+["AMBER","FIRE",0,"SMOKE"],
+["PEARL","",870,"QLIME"],
+["PEARL","",870,"CO2"],
+["FLUORT","",1390,"MGLASS"],
+["DIESEL","FIRE",0,"SMOKE"],
+["KEROS","FIRE",0,"FIREB"],
+["ALCO","",-122,"ICE"],
+["ALCO","FIRE",0,"FIREB"],
+["BITUM","",170,"TAR"],
+["BITUM","FIRE",0,"SMOKE"],
+["TAR","",0,"ASPH"],
+["TAR","FIRE",0,"SMOKE"],
+["GLYCE","FIRE",0,"SMOKE"],
+["SOAPW","",130,"STEAM"],
+["SOAPW","",-10,"ICE"],
+["RESIN","",190,"AMBER"],
+["RESIN","FIRE",0,"SMOKE"],
+["LATEX","",135,"RUBBER"],
+["LATEX","",-10,"ICE"],
+["HWATER","",131,"STEAM"],
+["HWATER","",-4,"HICE"],
+["MINERW","",130,"STEAM"],
+["MINERW","",-10,"ICE"],
+["SWAMPW","",130,"STEAM"],
+["SWAMPW","",-10,"ICE"],
+["OOBL","",140,"STARCH"],
+["OOBL","",140,"STEAM"],
+["OOBL","",-10,"ICE"],
+["COOLNT","",220,"STEAM"],
+["COOLNT","",-53,"ICE"],
+["BRAKE","FIRE",0,"SMOKE"],
+["SLURRY","",134,"COAL"],
+["SLURRY","",134,"STEAM"],
+["INK","",130,"STEAM"],
+["INK","",-10,"ICE"],
+["PAINTR","",134,"PLASR"],
+["PAINTR","",134,"STEAM"],
+["PAINTB","",134,"PLASB"],
+["PAINTB","",134,"STEAM"],
+["PAINTY","",134,"PLASY"],
+["PAINTY","",134,"STEAM"],
+["PAINTG","",134,"PLASG"],
+["PAINTG","",134,"STEAM"],
+["GLOWL","",-28,"ICE"],
+["LIQSOD","",0,"SODIUM"],
+["SAP","",132,"SYRUP"],
+["SAP","",132,"STEAM"],
+["SAP","",-13,"ICE"],
+["VINEG","",130,"STEAM"],
+["VINEG","",-10,"ICE"],
+["SULFA","",360,"SO2"],
+["HYDCA","",138,"CHLOR"],
+["NITRA","",150,"NOX"],
+["PEROX","",140,"OXY"],
+["AMMOW","",68,"AMMO"],
+["AMMOW","",-66,"ICE"],
+["BAKING","",230,"SODAA"],
+["BAKING","",230,"CO2"],
+["BORAX","",773,"MGLASS"],
+["SALTP","",430,"OXY"],
+["PERMA","",270,"OXY"],
+["BLUEV","",180,"WHITEV"],
+["BLUEV","",180,"STEAM"],
+["WHITEV","",680,"COPPERP"],
+["WHITEV","",680,"SO2"],
+["IODINE","",144,"IODIV"],
+["PHOSW","FIRE",0,"SMOKE"],
+["PHOSW","FIRE",0,"FIREW"],
+["PHOSR","FIRE",0,"SMOKE"],
+["STARCH","FIRE",0,"ASH"],
+["ZINCO","",2005,"PLASMA"],
+["TITANO","",1873,"LAVA"],
+["LEADO","",910,"MLEAD"],
+["LEADO","",910,"OXY"],
+["ALUMO","",2102,"SAPPH"],
+["EPSOM","",180,"ASH"],
+["EPSOM","",180,"STEAM"],
+["BROM","",89,"BROMV"],
+["BROM","",-15,"ICE"],
+["SOAPS","",280,"SMOKE"],
+["SALMIA","",368,"AMMO"],
+["STARCHB","",100,"STARCH"],
+["SLIMET","",210,"SMOKE"],
+["PROPA","",-50,"LPROP"],
+["PROPA","FIRE",0,"FIREB"],
+["BUTAN","",-10,"LBUTA"],
+["BUTAN","FIRE",0,"FIREB"],
+["LAUGH","",630,"OXY"],
+["RHSUL","FIRE",0,"SO2"],
+["RHSUL","FIRE",0,"FIREB"],
+["AMMO","",-41,"LAMMO"],
+["BROMV","",0,"BROM"],
+["IODIV","",0,"IODINE"],
+["TARNI","",992,"MSILVER"],
+["OAKW","FIRE",0,"CHARC"],
+["PINEW","FIRE",0,"CHARC"],
+["BIRCHW","FIRE",0,"CHARC"],
+["MAHOG","FIRE",0,"CHARC"],
+["BALSA","FIRE",0,"CHARC"],
+["IRONW","FIRE",0,"CHARC"],
+["CORK","FIRE",0,"CHARC"],
+["BAMBOO","FIRE",0,"ASH"],
+["IVY","FIRE",0,"ASH"],
+["KUDZU","FIRE",0,"ASH"],
+["THORN","FIRE",0,"ASH"],
+["FERN","FIRE",0,"ASH"],
+["KELP","FIRE",0,"ASH"],
+["SEAGR","FIRE",0,"ASH"],
+["LILY","FIRE",0,"ASH"],
+["REED","FIRE",0,"ASH"],
+["WHEAT","FIRE",0,"ASH"],
+["HAY","FIRE",0,"ASH"],
+["SUNFL","FIRE",0,"ASH"],
+["ROSE","FIRE",0,"ASH"],
+["TULIP","FIRE",0,"ASH"],
+["LAVEN","",75,"PERFU"],
+["LAVEN","FIRE",0,"ASH"],
+["PUMPK","FIRE",0,"ASH"],
+["MELON","FIRE",0,"ASH"],
+["MYCEL","FIRE",0,"ASH"],
+["TOADS","FIRE",0,"ASH"],
+["LICHEN","FIRE",0,"ASH"],
+["MOULD","FIRE",0,"ASH"],
+["YEAST","",90,"ASH"],
+["YEAST","FIRE",0,"ASH"],
+["BACTE","",105,"WATER"],
+["OILBUG","",110,"WATER"],
+["TERMI","FIRE",0,"ASH"],
+["ANTS","FIRE",0,"ASH"],
+["WORMS","FIRE",0,"ASH"],
+["BEESW","",93,"WAXL"],
+["HCOMB","FIRE",0,"ASH"],
+["BONE","",1130,"ASH"],
+["SHELL","",870,"QLIME"],
+["SHELL","",870,"CO2"],
+["LEATH","FIRE",0,"ASH"],
+["WOOL","FIRE",0,"ASH"],
+["SPONGE","FIRE",0,"ASH"],
+["CORALB","",66,"CORALW"],
+["CORALP","",66,"CORALW"],
+["JELLY","",90,"WATER"],
+["MANURE","FIRE",0,"ASH"],
+["SUGAR","",200,"CARAM"],
+["CARAM","",260,"CHARC"],
+["CARAM","",0,"TOFFEE"],
+["TOFFEE","",120,"CARAM"],
+["SYRUP","",155,"CARAM"],
+["SYRUP","",155,"STEAM"],
+["SUGARW","",131,"SYRUP"],
+["SUGARW","",131,"STEAM"],
+["SUGARW","",-10,"ICE"],
+["GRAIN","FIRE",0,"ASH"],
+["FLOUR","FIRE",0,"ASH"],
+["DOUGH","",210,"BREAD"],
+["DOUGH","",210,"STEAM"],
+["BREAD","",240,"TOAST"],
+["TOAST","",320,"CHARC"],
+["EGG","",98,"EGGC"],
+["EGGC","",310,"CHARC"],
+["BUTTER","",62,"BUTTL"],
+["BUTTL","",-1,"BUTTER"],
+["BUTTL","FIRE",0,"SMOKE"],
+["CHOC","",64,"CHOCL"],
+["CHOCL","",230,"CHARC"],
+["CHOCL","",0,"CHOC"],
+["CHEESE","",95,"CHEESL"],
+["CHEESL","",270,"CHARC"],
+["CHEESL","",0,"CHEESE"],
+["MILK","",130,"STEAM"],
+["MILK","",-10,"ICE"],
+["CREAM","",28,"MILK"],
+["KERNEL","",220,"POPC"],
+["POPC","FIRE",0,"ASH"],
+["RICE","FIRE",0,"ASH"],
+["SALAD","",100,"COMPO"],
+["FRUIT","",125,"JAM"],
+["JUICE","",130,"STEAM"],
+["JUICE","",-10,"ICE"],
+["JAM","",210,"CARAM"],
+["WINE","",110,"ALCO"],
+["WINE","",-10,"ICE"],
+["BEER","",130,"STEAM"],
+["BEER","",-10,"ICE"],
+["COFFEE","",130,"STEAM"],
+["COFFEE","",-10,"ICE"],
+["BEANS","FIRE",0,"ASH"],
+["COLA","",130,"STEAM"],
+["COLA","",-10,"ICE"],
+["MINT","",210,"CARAM"],
+["CHILI","FIRE",0,"ASH"],
+["VOIL","FIRE",0,"SMOKE"],
+["JELLO","",65,"JUICE"],
+["STEAK","",95,"STEAKC"],
+["STEAKC","",280,"CHARC"],
+["MARSH","",140,"MARSHT"],
+["MARSH","FIRE",0,"CHARC"],
+["MARSHT","FIRE",0,"CHARC"],
+["PLASTI","",190,"PLASL"],
+["PLASTI","FIRE",0,"SMOKE"],
+["PLASL","",0,"PLASTI"],
+["PLASL","FIRE",0,"SMOKE"],
+["PLASR","",191,"PLASL"],
+["PLASR","FIRE",0,"SMOKE"],
+["PLASB","",192,"PLASL"],
+["PLASB","FIRE",0,"SMOKE"],
+["PLASY","",193,"PLASL"],
+["PLASY","FIRE",0,"SMOKE"],
+["PLASG","",194,"PLASL"],
+["PLASG","FIRE",0,"SMOKE"],
+["NYLON","",250,"PLASL"],
+["NYLON","FIRE",0,"SMOKE"],
+["KEVLAR","FIRE",0,"ASH"],
+["CARBF","FIRE",0,"CO2"],
+["TEFLON","",357,"FLUORI"],
+["AEROG","",1230,"MGLASS"],
+["STYRO","",270,"PLASL"],
+["STYRO","FIRE",0,"SMOKE"],
+["FOAMS","FIRE",0,"SMOKE"],
+["PAPER","FIRE",0,"ASH"],
+["CARDB","FIRE",0,"ASH"],
+["CLOTH","FIRE",0,"ASH"],
+["ROPE","FIRE",0,"ASH"],
+["WAX","",87,"WAXL"],
+["WAXL","",0,"WAX"],
+["GLASSR","",1030,"MGLASS"],
+["GLASSB","",1031,"MGLASS"],
+["GLASSG","",1032,"MGLASS"],
+["GLASSA","",1033,"MGLASSA"],
+["MGLASSA","",0,"GLASSA"],
+["BOROG","",1680,"MGLASS"],
+["TEMPG","",730,"GLASS"],
+["GBEAD","",1030,"MGLASS"],
+["PORCE","",1780,"LAVA"],
+["TERRA","",1630,"LAVA"],
+["CERAM","",2730,"LAVA"],
+["PLASTER","",1230,"QLIME"],
+["ASPH","",170,"TAR"],
+["ASPH","FIRE",0,"SMOKE"],
+["RCONC","",1530,"LAVA"],
+["FBRICK","",2630,"LAVA"],
+["TCARB","",2900,"MTUNG"],
+["GLUES","",220,"GLUE"],
+["GLUES","FIRE",0,"SMOKE"],
+["RBALL","FIRE",0,"SMOKE"],
+["BRICKW","",1730,"LAVA"],
+["SBAG","FIRE",0,"SAND"],
+["MUDP","",90,"PAPER"],
+["MUDP","",90,"STEAM"],
+["DYNA","FIRE",0,"SMOKE"],
+["CHERRY","FIRE",0,"SMOKE"],
+["CHERRY","FIRE",0,"FIREW"],
+["FLASHP","FIRE",0,"SMOKE"],
+["BLASTG","FIRE",0,"SMOKE"],
+["MININGC","FIRE",0,"SMOKE"],
+["NAPLES","FIRE",0,"SMOKE"],
+["SEEDB","FIRE",0,"SMOKE"],
+["PAINTBM","FIRE",0,"SMOKE"],
+["FGEL","FIRE",0,"SMOKE"],
+["MATCH","FIRE",0,"CHARC"],
+["LIGHTF","FIRE",0,"FIREB"],
+["ROCKF","FIRE",0,"STEAM"],
+["ROCKF","FIRE",0,"FIREW"],
+["ROCKS2","FIRE",0,"SMOKE"],
+["FLARE","FIRE",0,"ASH"],
+["FLARE","FIRE",0,"FIRER"],
+["FLAREG","FIRE",0,"ASH"],
+["FLAREG","FIRE",0,"FIREG"],
+["KINDL","FIRE",0,"ASH"],
+["FIREWD","FIRE",0,"ASH"],
+["BRIQ","FIRE",0,"ASH"],
+["SMKR","FIRE",0,"SMOKR"],
+["SMKG","FIRE",0,"SMOKG"],
+["SMKB","FIRE",0,"SMOKB"],
+["SMKY","FIRE",0,"SMOKY"],
+["LOXY","",-153,"OXY"],
+["LHYD","",-223,"HYD"],
+["LHELI","",-239,"HELI"],
+["LARGON","",-156,"ARGON"],
+["LMETH","",-132,"METH"],
+["LPROP","",-12,"PROPA"],
+["LBUTA","",29,"BUTAN"],
+["LAMMO","",-3,"AMMO"],
+["LCHLOR","",-4,"CHLOR"],
+["PSNOW","",30,"WATER"],
+["WSNOW","",31,"WATER"],
+["HAIL","",31,"WATER"],
+["SLUSH","",32,"WATER"],
+["SLUSH","",-12,"ICE"],
+["GLACI","",31,"WATER"],
+["ICECH","",31,"WATER"],
+["BICE","",32,"WATER"],
+["HICE","",34,"HWATER"],
+["MHYDR","",34,"METH"],
+["MHYDR","FIRE",0,"WATER"],
+["SICE","",12,"BRINE"],
+["NICE","",-180,"LN2"],
+["THOR","",1780,"CORIUM"],
+["PLUTO","",670,"CORIUM"],
+["FUELR","",2830,"CORIUM"],
+["METALH","",90,"HYD"],
+["PBEAD","",1780,"LAVA"]];
+</script><script>
+'use strict';
+// Mad Scientist: pour, mix, heat and freeze. Whatever new substance the physics makes is a discovery.
+// No drawing here, so tests can play it.
+const BK={w:96,h:104,y:204,t:3}; // inside width and height of the beaker, its floor, and its wall
+const HOT=[0,220,750,1350,2100,3600],CHILL=[0,-40,-200,-271]; // what each burner and freezer level can reach
+const NOPE=new Set(['HOLE','VOID','STAR','WHOLE','PORTA','PORTB','DARKM','VACU','NANO','STRANGE','NUKE','OBAS','CASE','CROCK','TIMEC','GWELL','REPUL','COPIER','DRAIN','VENT','METHUS']);
+const fair=d=>!!d.tray&&d.tray!=='Power'&&!NOPE.has(d.key);
+const START=['WATER','SAND','DIRT','FIRE'];
+// The first crates hold things everybody knows. Stranger ones come once there is a feel for it.
+const EASY=['LAVA','WOOD','SEED','SALT','ICE','COAL','IRON','OIL','STONE','CLAY','CEMENT','SOAP','COPPER','SUGAR','LIME','GLASS','VINEGAR','BAKING','SNOW','SULF','ACID','GUNP','WAX','MILK','ALUM'];
+const TIER=['Common','Rare','Epic','Legendary'];
+function tierOf(k){const d=MAT[M[k]],h=d.T??0,t=d.tray;
+ if(t==='Cosmic'||/^(DIAM|M?PLAT|M?GOLD|M?IRID|M?OSMI|M?RHEN|M?TUNG|PLASMA|RUBY|SAPPH|M?SUPERA)$/.test(k))return 3;
+ if(t==='Gems'||h>1500||h<-150||/^(CAESI|RUBID|AEROG|M?TITAN|KEVLAR|AMALG)$/.test(k)||(t==='Metals'&&d.str>40))return 2;
+ if(h>450||h<-30||['Metals','Molten','Dusts','Chemicals'].includes(t))return 1;return 0}
+// Every way to make something, read straight from the material data: [a, b or '', tool temperature, product]
+function allRecipes(){
+ const out=[],k=i=>MAT[i].key,ok=i=>i>1&&fair(MAT[i]),add=(a,b,T,p)=>{if(ok(p)&&k(p)!==a&&k(p)!==b)out.push([a,b,T,k(p)])};
+ for(const r of RX){if(!ok(r.a)||r.b>1&&!ok(r.b))continue;let T=r.min?r.min+40:0;for(const q of[r.a,r.b])if(MAT[q].tray==='Molten'&&LOO[q]>1&&HIT[LOO[q]]<1e8)T=Math.max(T,Math.round(HIT[LOO[q]]+40));else if(q===M.STEAM)T=Math.max(T,150);for(const p of[r.x,r.y])add(k(r.a),r.b>1?k(r.b):'',T,p)}
+ for(const d of MAT){if(!fair(d))continue;const i=d.id;
+  if(HIO[i]>1){add(d.key,'',Math.round(HIT[i]+30),HIO[i]);if(HIX[i]>1)add(d.key,'',Math.round(HIT[i]+30),HIX[i])}
+  if(LOO[i]>1)add(d.key,'',LOT[i]>28?0:Math.round(Math.min(-1,LOT[i]-8)),LOO[i]); // hot things set by themselves
+  if(d.pop)add(d.key,'',d.pop[0]+40,id(d.pop[1]));if(d.photo)add(d.key,'',0,id(d.photo[0]));
+  if(IGN[i]<4000&&LEAVE[i]>1)add(d.key,'FIRE',0,LEAVE[i]);if(IGN[i]<4000&&FK[i]!==M.FIRE)add(d.key,'FIRE',0,FK[i])}
+ return out}
+const SHOP2={
+ burner:{name:'Burner',tip:n=>`Heats to ${HOT[n+1].toLocaleString('en')} °C`,cost:[250,4000,45000,500000,6e6],from:3},
+ freezer:{name:'Freezer',tip:n=>`Chills to ${CHILL[n+1]} °C`,cost:[1800,60000,900000],from:9},
+ pour:{name:'Bigger pour',tip:()=>'Pour half as much again',cost:[100,1500,20000,220000,2.5e6],from:1},
+ luck:{name:'Lucky grains',tip:()=>'More gold in what you pour',cost:[700,9000,90000,800000,7e6],from:6},
+ spark:{name:'Lightning rod',tip:()=>'Zap whatever is in the beaker',cost:[12000],from:16},
+ helper:{name:'Assistant',tip:n=>n?'Works faster':'Mixes known recipes while you rest',cost:[3000,40000,400000,4e6],from:12}
+};
+class Mad{
+ constructor(save,recipes){
+  this.mad=true;const s=this.s=new Sim(9,224);s.id='mad';s.surf=new Int16Array(s.W);s.ents=[];s.holdTime=true;s.time=.5;s.day=1;s.sky.fill(0);s.wmode=4;s.back.fill(1);
+  this.cx=s.W>>1;this.x0=this.cx-(BK.w>>1);this.x1=this.x0+BK.w;this.y1=BK.y;this.y0=BK.y-BK.h;this.fy=BK.y;
+  s.rect(this.x0-BK.t,this.y0,BK.t,BK.h+BK.t,M.CASE,true);s.rect(this.x1,this.y0,BK.t,BK.h+BK.t,M.CASE,true);s.rect(this.x0-BK.t,this.y1,BK.w+2*BK.t,BK.t,M.CASE,true);s.rect(this.x0-BK.t,this.y0-BK.t,BK.w+2*BK.t,BK.t,M.CASE,true);s.tops();s.wakeAll();
+  this.g={v:1,money:0,found:[...START],made:0,best:1,up:{},over:0,steady:0,gifts:0,tips:0,...save};this.g.found=this.g.found.filter(k=>k in M);
+  this.set=new Set(this.g.found);this.rec=recipes??(typeof RECIPES!=='undefined'?RECIPES:allRecipes());
+  this.t=0;this.temp=20;this.tool='';this.hand=null;this.acc=0;this.streak=0;this.frenzy=0;this.zap=0;this.paid={};this.news=[];this.pops=[];this.sec=0;this.rate=this.g.steady;this.lastFind=0;this.touch=0;this.job=null;this.golds=[];
+  this.byPair=null;const self=this,turn=s.turn.bind(s);
+  // Every time a cell becomes something else inside the beaker, that is a reaction, and reactions pay.
+  s.turn=function(i,t){turn(i,t);if(self.live)self.paidFor(i,t)};
+  s.on=()=>{}
+ }
+ lv(k){return this.g.up[k]||0}
+ get hot(){return HOT[this.lv('burner')]}get chill(){return CHILL[this.lv('freezer')]}
+ inside(x,y){return x>=this.x0&&x<this.x1&&y>=this.y0&&y<this.y1}
+ can(r){return this.set.has(r[0])&&(!r[1]||this.set.has(r[1]))}
+ reach(r){return r[2]===0||r[2]>0&&r[2]<=this.hot||r[2]<0&&r[2]>=this.chill}
+ // What could be found right now with the ingredients and tools you own.
+ open(){return this.rec.filter(r=>!this.set.has(r[3])&&this.can(r)&&this.reach(r))}
+ // Ingredients that still have a secret in them.
+ secrets(){const o=new Set();for(const r of this.open()){o.add(r[0]);if(r[1])o.add(r[1])}return o}
+ mult(){return (1+Math.min(9,this.streak/30))*(this.frenzy?5:1)}
+ value(k){return [1,4,16,80][tierOf(k)]*(1+this.set.size*.06)}
+ paidFor(i,t){
+  const x=i&this.s.W-1,y=i>>this.s.L;if(y<this.y0||x<this.x0||x>=this.x1||t<2)return;const k=MAT[t].key;if(!fair(MAT[t]))return;
+  // The same product pays less and less until the beaker is emptied, so mixing something else is always better.
+  const n=this.paid[k]=(this.paid[k]||0)+1;if(n>900)return;const v=this.value(k)*.15*Math.max(.08,1-n/500)*this.mult();
+  this.earn(v,x,y);this.streak=Math.min(300,this.streak+.55*Math.max(.15,1-n/400));if(!this.frenzy)this.g.over=Math.min(100,this.g.over+.022*Math.max(.1,1-n/500))}
+ earn(v,x,y){v*=this.core??1;this.g.money+=v;this.sec+=v;this.pop=(this.pop||0)+v;this.px=x;this.py=y}
+ find(k,x,y){if(this.set.has(k))return;this.set.add(k);this.g.found.push(k);const n=this.set.size-START.length,t=tierOf(k),gap=this.t-this.lastFind;this.chain=gap<360?(this.chain||1)+1:1;this.lastFind=this.t;
+  const bonus=Math.round(30*1.055**Math.min(220,n)*[1,1.6,3,10][t]*Math.min(5,this.chain));this.g.money+=bonus;this.sec+=0;this.news.push({k,t,bonus,x,y,chain:this.chain,n});this.streak=Math.min(300,this.streak+40);if(!this.frenzy)this.g.over=Math.min(100,this.g.over+7)}
+ // A new crate: one of three ingredients you could not have made yourself.
+ giftDue(){return this.set.size-START.length>=this.nextGift()||this.open().length===0}
+ nextGift(){const g=this.g.gifts;return 4+g*5+Math.floor(g*g*.15)}
+ offer(){
+  // What one more ingredient leads to, counting everything its products lead to in turn.
+  const grow=k=>{const w=new Set(base);if(k)w.add(k);let more=true;while(more){more=false;for(const r of left)if(!w.has(r[3])&&w.has(r[0])&&(!r[1]||w.has(r[1]))){w.add(r[3]);more=true}}return w};
+  let base=this.set,left=this.rec.filter(r=>!base.has(r[3])&&this.reach(r));const made=base=grow();left=left.filter(r=>!base.has(r[3]));
+  const gain={};for(const r of this.rec){if(this.set.has(r[3])||!this.reach(r))continue;for(const[a,b]of[[r[0],r[1]],[r[1],r[0]]])if(a&&!this.set.has(a)&&!made.has(a)&&(!b||this.set.has(b)||b===a))(gain[a]??=new Set).add(r[3])}
+  const l=Object.entries(gain).map(([k])=>({k,n:grow(k).size-base.size-1})).filter(c=>c.n>0).map(c=>({...c,s:Math.min(c.n,14)*.7+rnd()*2.2-tierOf(c.k)*1.2+(this.g.gifts<6&&EASY.includes(c.k)?12-this.g.gifts:0)})).sort((a,b)=>b.s-a.s),o=[];
+  for(const c of l){if(o.length>2)break;if(!o.some(q=>MAT[M[q.k]].tray===MAT[M[c.k]].tray&&l.length>8))o.push(c)}for(const c of l)if(o.length<3&&!o.includes(c))o.push(c);return o}
+ take(k){this.g.gifts++;if(!this.set.has(k)){this.set.add(k);this.g.found.push(k)}}
+ shop(){const n=this.set.size-START.length;return Object.entries(SHOP2).filter(([k,d])=>n>=d.from&&this.lv(k)<d.cost.length).map(([k,d])=>({k,name:d.name+(this.lv(k)?' '+(this.lv(k)+1):''),tip:d.tip(this.lv(k)),cost:d.cost[this.lv(k)]})).sort((a,b)=>a.cost-b.cost).slice(0,3)}
+ buy(k){const d=SHOP2[k],c=d?.cost[this.lv(k)];if(c===undefined||this.g.money<c)return false;this.g.money-=c;this.g.up[k]=this.lv(k)+1;return true}
+ idea(){const o=this.open();if(!o.length)return null;const w=r=>(r[2]?1:0)+tierOf(r[3])*.5+rnd();return o.map(r=>[w(r),r]).sort((a,b)=>a[0]-b[0])[0][1]}
+ pourRate(){return 240*1.4**this.lv('pour')}
+ full(){let n=0;const s=this.s;for(let y=this.y0+6;y<this.y1;y+=3)for(let x=this.x0;x<this.x1;x+=3){const k=KD[s.m[s.i(x,y)]];if(s.m[s.i(x,y)]&&k<4)n++}return n/((BK.w/3)*((BK.h-6)/3))}
+ empty(){const s=this.s;for(let y=1;y<s.H-1;y++)for(let x=1;x<s.W-1;x++){const i=s.i(x,y);if(s.m[i]>1&&s.m[i]!==M.CASE)s.put(i,0);if(s.m[i]===M.CASE)s.T[i]=20;else s.T[i]=20}s.booms=[];s.queue=[];s.P.fill(0);s.U.fill(0);s.V.fill(0);this.paid={};this.temp=20}
+ drop(k,x,y,n){
+  const s=this.s,t=M[k],kd=KD[t];x=Math.max(this.x0+5,Math.min(this.x1-6,x));y=Math.max(this.y0+7,Math.min(this.y1-3,y));
+  if(kd===1){// Solids arrive as small lumps
+   if(this.t<(this.lump||0))return;this.lump=this.t+7;const w=4+(rnd()*3|0);let q=0;for(let b=0;b<w;b++)for(let a=0;a<w;a++){const i=s.i(x-2+a+(rnd()*9-4|0)*0,y-b);if(s.m[i]===0||KD[s.m[i]]>=4){s.put(i,t);s.f[i]=0;q=i}}if(q)s.queue.push(q);return}
+  if(kd===5){// Fire goes to the top of whatever is under your finger and lights it.
+   if(this.t%3)return;for(let j=-3;j<=3;j+=2){const a=x+j;let b=y;while(b<this.y1-1){const u=s.m[s.i(a,b)];if(u&&KD[u]<4)break;b++}const i=s.i(a,b),u=s.m[i];if(s.m[s.i(a,b-1)]===0)s.put(s.i(a,b-1),t);if(IGN[u]<1e8){s.T[i]=Math.max(s.T[i],IGN[u]+60);s.heatUp(i);s.wake(i)}}return}
+  for(let j=0;j<n;j++)for(let q=0;q<4;q++){const i=s.i(x+(rnd()*11-5|0),y+(rnd()*7-3|0));if(s.m[i]===0||kd!==4&&KD[s.m[i]]>=4){s.put(i,t);if(kd===2||kd===3)s.vy[i]=1;break}}
+  // Gold turns up now and then in anything you pour.
+  if(rnd()<n*.0011*(1+this.lv('luck')*.8)){const big=rnd()<.06,v=Math.round((big?12:1)*(12+this.set.size*3)*(1+this.set.size*.05)*(this.frenzy?3:1));this.g.money+=v;this.golds.push({x,y,v,big,t:80})}}
+ overload(){if(this.g.over<100||this.frenzy)return false;this.g.over=0;this.frenzy=480;return true}
+ away(sec){const h=this.lv('helper');if(!h||sec<60)return 0;const v=Math.floor(this.g.steady*.5*Math.min(43200,sec));this.g.money+=v;return v}
+ tick(){
+  const s=this.s,g=this.g;this.t++;this.live=true;
+  if(this.hand){this.touch=this.t;const h=this.hand;this.acc+=this.pourRate()/60;const n=this.acc|0;this.acc-=n;if(h.zap)this.zapAt();else if(this.set.has(h.k))this.drop(h.k,h.x,h.y,n)}
+  // Overload: everything you own rains into the beaker at once, secrets first.
+  if(this.frenzy){this.frenzy--;if(this.frenzy%40===39||!this.rain){const sec=[...this.secrets()],p=sec.length&&rnd()<.75?sec:g.found;this.rain=[0,1].map(()=>p[rnd()*p.length|0])}
+   for(const k of this.rain)this.drop(k,this.x0+rnd()*BK.w|0,this.y0+8+(rnd()*14|0),1);if(this.full()>.75){const y=this.y1-1;for(let x=this.x0;x<this.x1;x++)for(let b=0;b<3;b++){const i=s.i(x,y-b);if(s.m[i]&&s.m[i]!==M.CASE)s.put(i,0)}}if(!this.frenzy)this.rain=null}
+  // Burner and freezer: the whole beaker drifts toward a temperature that itself climbs or falls.
+  const goal=this.tool==='hot'?this.hot:this.tool==='cold'?this.chill:20,d=goal-this.temp;this.temp+=Math.sign(d)*Math.min(Math.abs(d),this.tool?Math.max(1.1,Math.abs(this.temp)*.0055):Math.max(2.5,Math.abs(this.temp)*.02));
+  if(this.tool||Math.abs(this.temp-20)>3)for(let k=0;k<2600;k++){const i=s.i(this.x0+(rnd()*BK.w|0),this.y0+(rnd()*BK.h|0)),t=s.m[i];if(!t||KD[t]===5)continue;const e=this.temp-s.T[i];if(this.tool==='hot'&&e<0||this.tool==='cold'&&e>0)continue;s.T[i]+=e*.22;s.heatUp(i);if(e>4||e<-4)s.wake(i)}
+  // Anything that leaves the beaker is gone.
+  if(this.t%5===0)for(let x=1;x<s.W-1;x++)if(x<this.x0-BK.t||x>=this.x1+BK.t){const i=s.i(x,s.H-2);if(s.m[i])s.put(i,0)}
+  // Look for something new.
+  if(this.t%6===0){const c=this.cnt??=new Uint16Array(N),w=this.whr??=new Int32Array(N);c.fill(0);for(let y=this.y0;y<this.y1;y++)for(let i=s.i(this.x0,y),e=i+BK.w;i<e;i++){const t=s.m[i];if(t>1){c[t]++;w[t]=i}}
+   for(let t=2;t<N;t++)if(c[t]>=3&&fair(MAT[t])&&!this.set.has(MAT[t].key))this.find(MAT[t].key,w[t]&s.W-1,w[t]>>s.L)}
+  this.streak*=this.frenzy?.999:.9925;if(this.streak<.5)this.streak=0;g.best=Math.max(g.best,this.mult());
+  if(this.t%60===0){this.rate+=(this.sec-this.rate)*.06;this.sec=0;if(this.lv('helper'))g.steady=Math.max(g.steady*.9998,this.rate)}
+  if(this.pop>=1&&this.t%16===0){this.pops.push({v:this.pop,x:this.px,y:this.py,t:44});this.pop=0;if(this.pops.length>7)this.pops.shift()}
+  for(const l of['pops','golds']){for(const p of this[l])p.t--;this[l]=this[l].filter(p=>p.t>0)}
+  this.assist()
+ }
+ zapAt(){if(this.t%6)return;const s=this.s;for(let q=0;q<60;q++){const i=s.i(this.x0+(rnd()*BK.w|0),this.y0+(rnd()*BK.h|0)),t=s.m[i];if(!t||t===M.CASE)continue;if(s.cond(i)){s.pulse(i);const x=i&s.W-1,y=i>>s.L;s.bolts.push({p:[[this.cx+(rnd()*30-15|0),this.y0-20],[x+(rnd()*9-4|0),(y+this.y0)>>1],[x,y]],t:4});s.snd.zap=1;return}}}
+ // The assistant repeats something you already know when you stop for a few seconds.
+ assist(){const h=this.lv('helper');if(!h||this.t-this.touch<420||this.frenzy)return;
+  if(!this.job||this.job.t<=0){if(this.full()>.55)this.empty();const l=this.rec.filter(r=>this.set.has(r[3])&&this.can(r)&&r[2]===0&&r[1]&&!/^(TNT|NITRO|DYNA|BLASTG|MININGC|PUTTY)$/.test(r[0]+r[1]));if(!l.length)return;const r=l[rnd()*l.length|0];this.job={r,t:300}}
+  const j=this.job;j.t--;if(j.t>160&&this.t%(5-h)===0)this.drop(j.t>230?j.r[0]:j.r[1],this.cx+Math.sin(j.t*.1)*30|0,this.y0+10,3)}
 }
 </script><script>
 'use strict';
@@ -2053,7 +3060,7 @@ function mk(host,k,label,fn,o={}){const b=document.createElement('button');b.cla
 for(const [k,l]of[['draw','Draw'],['erase','Erase'],['pan','Move view'],['heat','Heat'],['cool','Cool'],['wind','Wind'],['boom','Blast']])mk($('rail'),k,l,()=>setTool(k),{t:k});
 const bUndo=mk($('ctl'),'undo','Undo',doUndo),bPlay=mk($('ctl'),'pause','Pause',()=>pause(!paused));mk($('ctl'),'step','One step',()=>{pause(true);sim.step()},{cls:'opt'});
 const bEye=mk($('ctl'),'eye','Change view',()=>{const l=['normal','heat','air'];view.mode=l[(l.indexOf(view.mode)+1)%3];tip({normal:'<b>Normal</b> view',heat:'<b>Heat</b> view. Blue is freezing, white is melting rock',air:'<b>Air</b> view. Red pushes out, blue pulls in, arrows are wind'}[view.mode]);bEye.setAttribute('aria-pressed',view.mode!=='normal')});
-const bSnd=mk($('ctl'),'mute','Sound',()=>sound());mk($('ctl'),'storm','Weather and disasters',weatherMenu);mk($('ctl'),'book','Discoveries',bookMenu);mk($('ctl'),'menu','Settings',setMenu);
+const bSnd=mk($('ctl'),'mute','Sound',()=>{sound();if(lab?.mad)store.set('madsnd',snd?1:0)});mk($('ctl'),'storm','Weather and disasters',weatherMenu);mk($('ctl'),'book','Discoveries',bookMenu);mk($('ctl'),'menu','Settings',setMenu);
 function pause(v){paused=v;bPlay.innerHTML=icon(v?'play':'pause');bPlay.title=v?'Play':'Pause';bPlay.setAttribute('aria-label',bPlay.title)}
 function setSize(v){size=Math.max(1,Math.min(41,v));$('sz').textContent=size;store.set('size',size)}
 $('bp').onclick=()=>setSize(size+(size>=13?4:2));$('bm').onclick=()=>setSize(size-(size>13?4:2));
@@ -2077,6 +3084,7 @@ function weatherMenu(){open('Weather and disasters',b=>{
 function bookMenu(){const all=Object.keys(DISC);open(`Discoveries, ${found.size} of ${all.length}`,b=>{el(b,'p','','Things you have seen happen. The rest are hints.').style.margin='0 0 10px';const g=el(b,'div','grid');for(const n of all.sort((a,b)=>found.has(b)-found.has(a))){const y=found.has(n);const c=card(g,y?n:'?',y?'':DISC[n]);c.classList.add(y?'yes':'no')}})}
 function sel(b,label,id,opts,val,fn){const r=el(b,'label','rowl');el(r,'span','',label);const s=el(r,'select');s.id=id;for(const[v,n]of opts)s.add(new Option(n,v));s.value=val;s.onchange=()=>fn(s.value)}
 function setMenu(){open('Settings',b=>{
+ if(lab?.mad){const t=el(b,'button','card','');el(t,'b','','Back to the title');el(t,'small','','Your game is saved');t.onclick=()=>{$('dlg').close();home()};el(b,'h3','','How to play');const p=el(b,'p');p.style.cssText='margin:0 0 12px;color:var(--dim)';p.textContent='Pick an ingredient, then hold your finger in the beaker. A dot means it still has something to find. Empty the beaker when it fills up or stops paying. Fill the Overload bar for a burst of everything at once.';if(self.setScreen)sel(b,'Hold the phone','ori',[['portrait','Upright'],['landscape','Sideways']],store.get('screen','portrait'),v=>{store.set('screen',v);setScreen()});const r=el(b,'button','card','');el(r,'b','','Start Mad Scientist again');const rs=el(r,'small','','Forgets everything you found here');r.onclick=()=>{if(!r.dataset.s){r.dataset.s=1;rs.textContent='Tap again to erase it';return}$('dlg').close();startMad(true).then(()=>saveLab())};return}
  if(self.setScreen)sel(b,'Hold the phone','ori',[['portrait','Upright'],['landscape','Sideways']],store.get('screen','portrait'),v=>{store.set('screen',v);setScreen()});
  const t=el(b,'button','card','');el(t,'b','','Back to the title');el(t,'small','','Your game is saved');t.onclick=()=>{$('dlg').close();home()};if(lab){el(b,'h3','','How to play');const p=el(b,'p');p.style.cssText='margin:0;color:var(--dim)';p.textContent='Hold to pour. Drag a machine to move it. Tap it to upgrade or sell it. Selling gives back everything you paid. Two fingers move and zoom.';
   el(b,'h3','','Move your game to another device');const c=el(b,'button','card','');el(c,'b','','Copy my game');const cs=el(c,'small','','Then paste it into FLUX on the other device');c.onclick=async()=>{try{await navigator.clipboard.writeText(gameCode());cs.textContent='Copied'}catch{cs.textContent='Copying is blocked here'}};
@@ -2179,7 +3187,7 @@ const P={ink:'SAND',erase:false,ghost:null,sig:'',queue:[],bad:0};
 async function saveLab(){if(!lab)return;try{await db('put','lab',{v:1,time:Date.now(),game:slim(),world:packSim(lab.s)});P.bad=0}catch{if(!P.bad++)tip('This browser would not save your game. Keep this page open')}}
 function home(){
  if(lab)saveLab();$('home').hidden=false;paused=true;
- db('get','lab').then(d=>{$('hplay').querySelector('b').textContent=d?'Continue':'Play';$('hplay').querySelector('small').textContent=d?`Core level ${d.game.lv}, ${money(d.game.money)}`:'Start with a handful of sand';$('hnew').hidden=!d}).catch(()=>{})}
+ db('get','lab').then(d=>{$('hplay').querySelector('b').textContent=d?'Factory, continue':'Factory';$('hplay').querySelector('small').textContent=d?`Core level ${d.game.lv}, ${money(d.game.money)}`:'Pour sand, build machines';$('hnew').hidden=!d}).catch(()=>{})}
 // A saved world of another height is rebuilt from its machines, and only loose sand is lost.
 function openLab(d){if(d.world.H===LABH)return new Lab(unpackSim(d.world),d.game);const w=Lab.world();Lab.dig(w,LANDS[d.game.land].w);return new Lab(w,d.game)}
 async function startPlay(fresh){
@@ -2273,8 +3281,105 @@ $('pe').onclick=()=>{if(lab.overdrive()){blip(880);hud()}};
 new ResizeObserver(()=>{const was=view.pad;size0();if(lab&&view.pad!==was){view.y+=(view.pad-was)/view.z;view.fit(sim)}}).observe($('dock'));
 addEventListener('resize',()=>{if(lab)fitPlay()});
 home();requestAnimationFrame(frame);
+</script><script>
+'use strict';
+// The screen for Mad Scientist, and the Core that every game type feeds.
+const TC=['#8fe3ff','#6cf0c2','#c58bff','#ffcf4a'];
+const Core={d:{xp:0,labLv:1,...store.get('core',{})},need:l=>Math.round(80*1.45**(l-1)),
+ get lv(){let l=1,x=this.d.xp;while(x>=this.need(l)){x-=this.need(l);l++}return l},
+ get part(){let l=1,x=this.d.xp;while(x>=this.need(l)){x-=this.need(l);l++}return x/this.need(l)},
+ get bonus(){return 1+(this.lv-1)*.05},
+ add(n){const a=this.lv;this.d.xp+=n;store.set('core',this.d);if(this.lv>a){tip(`<b>Core level ${this.lv}.</b> Everything you do now pays ${Math.round((this.bonus-1)*100)}% more`);chord([0,7,12,19,24],.09)}}};
+const Q={ink:'WATER',sig:'',shop:'',cards:[],fx:[],idea:null,ideaAt:0,shake:0,flash:0,gift:null,slow:0,note:0};
+const mad=()=>lab&&lab.mad;
+// ---- Sound: small, bright, and rising with the streak
+const PENTA=[0,2,4,7,9,12,14,16,19,21,24,26,28,31];
+function note(semi,at=0,vol=.06,len=.16,type='triangle'){if(!snd||!audio)return;const t=audio.currentTime+at,o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=330*2**(semi/12);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0008,t+len);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+len+.02)}
+const chord=(l,gap=.07,vol=.09)=>l.forEach((s,k)=>note(s,k*gap,vol,.3));
+const buzz=p=>{try{navigator.vibrate?.(p)}catch{}};
+// ---- Starting and saving
+async function startMad(fresh){
+ let d=null;if(!fresh)try{d=await db('get','mad')}catch{}
+ lab=new Mad(d?.g);lab.core=Core.bonus;const away=d?lab.away((Date.now()-d.time)/1000):0;
+ $('home').hidden=true;document.body.classList.add('play','mad');sim=lab.s;speed=1;pause(false);for(const k of['news','panel','gbar','mcard','mgift'])$(k).hidden=true;
+ Object.assign(Q,{ink:lab.set.has(Q.ink)?Q.ink:'WATER',sig:'',shop:'',cards:[],fx:[],idea:null,ideaAt:0,gift:null,slow:0});P.pour=false;P.ghost=null;
+ if(store.get('madsnd',1)&&!snd)sound(true);madHud();size0();fitMad();setTimeout(fitMad,60);
+ if(away)tip(`Your assistant earned <b>${money(away)}</b> while you were away`)}
+const madSave=async()=>{try{await db('put','mad',{time:Date.now(),g:lab.g});P.bad=0}catch{if(!P.bad++)tip('This browser would not save your game. Keep this page open')}};
+function fitMad(){const h=view.ch-view.pad;view.z=Math.max(h/sim.H,Math.min(view.cw/112,h/150));view.x=lab.cx-view.cw/view.z/2;view.y=lab.y1+9-h/view.z;view.fit(sim)}
+// Send the shared hooks to whichever game is open.
+{const o={saveLab,fitPlay,hud,stat,drawPlay,home,startPlay,startSandbox};
+ saveLab=()=>mad()?madSave():o.saveLab();fitPlay=()=>mad()?fitMad():o.fitPlay();hud=()=>mad()?madHud():(factoryXp(),o.hud());stat=()=>{if(!mad())o.stat()};drawPlay=()=>mad()?drawMad():o.drawPlay();
+ startPlay=async f=>{document.body.classList.remove('mad');$('mcard').hidden=$('mgift').hidden=true;await o.startPlay(f);if(lab)lab.core=Core.bonus};startSandbox=()=>{document.body.classList.remove('mad');$('mcard').hidden=$('mgift').hidden=true;o.startSandbox()};
+ home=()=>{o.home();$('mcard').hidden=$('mgift').hidden=true;$('hcore').querySelector('b').textContent='Core level '+Core.lv;$('hcore').querySelector('small').textContent=Core.lv>1?`Every game pays ${Math.round((Core.bonus-1)*100)}% more`:'Every game you play feeds it';$('hcbar').style.width=Core.part*100+'%';
+  db('get','mad').then(d=>{$('hmad').querySelector('small').textContent=d?`${d.g.found.length} substances found, ${money(d.g.money)}`:'Mix things. Find out what happens'}).catch(()=>{})};
+ const pi={...playInput};
+ playInput.down=e=>mad()?madDown(e):pi.down.call(playInput,e);playInput.move=e=>mad()?madMove(e):pi.move.call(playInput,e);playInput.up=c=>mad()?madUp():pi.up.call(playInput,c)}
+function factoryXp(){const l=lab.g.lv;if(l>Core.d.labLv){Core.add(45*(l-Core.d.labLv));Core.d.labLv=l;store.set('core',Core.d)}}
+// ---- Touch
+function madDown(e){if(Q.gift)return;P.pour=true;madMove(e)}
+function madMove(e){if(!P.pour)return;const c=view.cell(e.clientX,e.clientY);lab.hand={k:Q.ink,x:c[0],y:c[1]-(e.pointerType==='touch'?Math.round(26/view.z):0)}}
+function madUp(){P.pour=false;lab.hand=null}
+// ---- What to try
+const nm=k=>MAT[M[k]].name,low=k=>nm(k).replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase());
+const T0=a=>MAT[M[a]].T>60?`Pour ${low(a)} and let it set`:`Pour ${low(a)} and wait`;
+function ideaText(r){const[a,b,T]=r,deg=Math.abs(T)>999?T.toLocaleString('en'):T;return T>0?(b?`Heat ${low(a)} and ${low(b)} together`:`Heat ${low(a)} past ${deg} °C`):T<0?`Chill ${low(a)} below ${deg} °C`:b==='FIRE'?`Set fire to ${low(a)}`:a==='FIRE'?`Set fire to ${low(b)}`:b?`Mix ${low(a)} with ${low(b)}`:T0(a)}
+function newIdea(){const was=Q.idea;for(let k=0;k<6;k++){Q.idea=lab.idea();if(Q.idea!==was)break}Q.ideaAt=lab.t;Q.isig=''}
+// ---- The bars
+function madHud(){
+ const g=lab.g,n=lab.set.size;$('mm').textContent=money(g.money);$('mr').textContent=lab.rate>=1?money(lab.rate)+' a second':'';$('mn').textContent=n;
+ const x=lab.mult();$('mx').textContent='×'+x.toFixed(x<10?1:0);$('mx').style.setProperty('--p',Math.min(1,(x-1)/9));$('mx').classList.toggle('on',x>1.25);
+ $('mov').style.width=(lab.frenzy?lab.frenzy/4.8:g.over)+'%';const ov=$('mover');ov.disabled=g.over<100||!!lab.frenzy;$('movt').textContent=lab.frenzy?'OVERLOAD ×5':g.over>=100?'Overload ready. Tap!':'Overload '+(g.over|0)+'%';ov.classList.toggle('on',g.over>=100||!!lab.frenzy);
+ // Ideas come by themselves early on, and later when you have been stuck for a bit.
+ if(Q.idea&&(lab.set.has(Q.idea[3])||!lab.can(Q.idea)||!lab.reach(Q.idea)))Q.idea=null;const wait=n<9?0:n<25?600:1100;
+ if(!Q.idea&&lab.t-lab.lastFind>=(n<9?90:wait)&&!Q.gift)newIdea();
+ const is=Q.idea?Q.idea.join():'none';if(is!==Q.isig){Q.isig=is;const b=$('midea');b.replaceChildren();b.hidden=!Q.idea;if(Q.idea){for(const k of[Q.idea[0],Q.idea[1]].filter(Boolean)){const q=document.createElement('button');q.className='is';q.append(sw(M[k]));q.setAttribute('aria-label','Pick '+nm(k));q.onclick=()=>pickInk(k);b.append(q)}el(b,'span','',ideaText(Q.idea));const r=el(b,'button','ir','Another');r.onclick=()=>{newIdea();madHud()}}}
+ // Tools
+ const T=lab.temp|0,h=$('mhot'),c=$('mcold');h.hidden=!lab.lv('burner');c.hidden=!lab.lv('freezer');$('mzap').hidden=!lab.lv('spark');h.setAttribute('aria-pressed',lab.tool==='hot');c.setAttribute('aria-pressed',lab.tool==='cold');h.lastChild.textContent=lab.tool==='hot'?T.toLocaleString('en')+'°':'Heat';c.lastChild.textContent=lab.tool==='cold'?T+'°':'Chill';if(lab.t%30<6)$('mempty').classList.toggle('on',lab.full()>.6);
+ // Shelf: ingredients with secrets left come first
+ const sec=lab.secrets(),sig=n+Q.ink+[...sec].join();if(sig!==Q.sig){const grew=Q.n!==n;Q.sig=sig;Q.n=n;const keep=$('mshelf').scrollLeft,l=[...g.found].reverse().sort((a,b)=>sec.has(b)-sec.has(a));
+  $('mshelf').replaceChildren(...l.map(k=>{const b=matBtn(MAT[M[k]],()=>pickInk(k));b.setAttribute('aria-pressed',Q.ink===k);if(sec.has(k))b.classList.add('sec');b.style.setProperty('--c',TC[tierOf(k)]);return b}));$('mshelf').scrollLeft=grew?0:keep}
+ const shop=lab.shop(),ss=shop.map(s=>s.k+s.cost+(g.money>=s.cost)).join();if(ss!==Q.shop){Q.shop=ss;$('mshop').replaceChildren(...shop.map(s=>{const b=document.createElement('button');b.className='sh';el(b,'b','',s.name);el(b,'small','',s.tip);el(b,'i','',money(s.cost));b.disabled=g.money<s.cost;b.onclick=()=>{if(lab.buy(s.k)){chord([0,4,7,12],.05);buzz(15);tip(`<b>${s.name}</b> ${s.k==='burner'&&lab.lv('burner')===1?'is ready. Tap Heat':s.tip}`);madSave();madHud()}};return b}))}
+ while(lab.news.length)newFind(lab.news.shift());
+ if(!Q.gift&&!Q.cards.length&&$('mcard').hidden&&!lab.frenzy&&lab.giftDue())crate()}
+function pickInk(k){Q.ink=k;note(0,0,.04,.08);if(lab.hand)lab.hand.k=k;madHud();$('mshelf').querySelector('[aria-pressed=true]')?.scrollIntoView({inline:'nearest',block:'nearest'})}
+// ---- A discovery is the big moment
+function newFind(f){
+ Core.add([10,18,40,120][f.t]);lab.core=Core.bonus;Q.cards.push(f);const c=TC[f.t],n=[26,40,70,140][f.t];
+ for(let k=0;k<n;k++){const a=Math.random()*6.283,v=.4+Math.random()*(1.4+f.t*.7);Q.fx.push({x:f.x,y:f.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-.6,t:50+Math.random()*40,c:k%4?c:'#ffffff',s:1+Math.random()*1.6})}
+ Q.flash=lab.frenzy?Math.max(Q.flash,.08):Math.max(Q.flash,.22+f.t*.07);Q.fc=c;Q.shake=Math.max(Q.shake,3+f.t*4);Q.slow=performance.now()+[260,380,650,1000][f.t];buzz([[18],[20,30,20],[30,40,60],[40,40,40,40,120]][f.t]);
+ const up=Math.min(12,(f.chain-1)*2);chord([[0,7,12],[0,4,7,12,16],[0,4,7,11,14,19],[0,4,7,12,16,19,24,28,31]][f.t].map(s=>s+up),f.t>2?.075:.06);madSave();if($('mcard').hidden)nextCard()}
+function nextCard(){const f=Q.cards.shift(),b=$('mcard');if(!f){b.hidden=true;return}
+ b.replaceChildren();b.style.setProperty('--c',TC[f.t]);el(b,'small','',(f.chain>1?`Chain ×${f.chain}  `:'')+TIER[f.t]+' discovery');const s=sw(M[f.k]);b.append(s);el(b,'b','',nm(f.k));el(b,'span','',MAT[M[f.k]].tip||'');el(b,'i','','+'+money(f.bonus));b.hidden=false;b.style.animation='none';b.offsetWidth;b.style.animation='';
+ clearTimeout(Q.ct);Q.ct=setTimeout(nextCard,Q.cards.length?900:1900+f.t*500);b.onclick=()=>{clearTimeout(Q.ct);nextCard()}}
+// ---- Pick one of three crates
+function crate(){const o=lab.offer();if(!o.length)return;Q.gift=o;madUp();const b=$('mgift');b.replaceChildren();el(b,'b','',lab.g.gifts?'New crate! Pick one':'Your first crate! Pick one');el(b,'span','','You cannot make these yourself');const r=el(b,'div','gr');chord([0,5,9,12],.08,.07);buzz(25);
+ for(const c of o){const q=el(r,'button','','');q.style.setProperty('--c',TC[tierOf(c.k)]);q.append(sw(M[c.k]));el(q,'b','',nm(c.k));el(q,'small','',c.n===1?'Leads to 1 new thing':'Leads to '+c.n+' new things');q.onclick=()=>{lab.take(c.k);Q.gift=null;b.hidden=true;Q.ink=c.k;Q.idea=null;lab.lastFind=lab.t-60;chord([0,7,12],.05);buzz(15);madSave();madHud()}}b.hidden=false}
+function notebook(){const n=lab.set.size,all=new Set(lab.rec.flatMap(r=>[r[0],r[1],r[3]]).filter(Boolean)),left=new Set(lab.open().map(r=>r[3])).size;open(`Notebook, ${n} of ${all.size}`,b=>{const p=el(b,'p','',left?`${left} more can be found with what you have right now.`:'Nothing more to find with what you have. A crate is on its way.');p.style.margin='0 0 10px';
+ for(let t=3;t>=0;t--){const l=lab.g.found.filter(k=>tierOf(k)===t);if(!l.length)continue;const h=el(b,'h3','',`${TIER[t]}, ${l.length}`);h.style.color=TC[t];const g=el(b,'div','mg');for(const k of l)g.append(matBtn(MAT[M[k]],()=>{$('dlg').close();pickInk(k);tip(`<b>${nm(k)}</b> ${MAT[M[k]].tip||''}`)}))}})}
+// ---- Drawn over the pixels
+function drawMad(){
+ const now=performance.now();speed=now<Q.slow?.3:1;const g=view.g,D=view.dpr,z=view.z*D,X=x=>(x-view.x)*z,Y=y=>(y-view.y)*z,R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(X(x),Y(y),w*z+.5,h*z+.5)};g.setTransform(1,0,0,1,0,0);
+ if(Q.shake>.2){sim.shake=Q.shake*.35;Q.shake*=.86}else sim.shake=0;
+ // Glass beaker, burner and frost
+ const a=lab.x0-BK.t,w=BK.w+2*BK.t,t=lab.y0-BK.t,h=BK.h+2*BK.t,warm=Math.max(0,Math.min(1,(lab.temp-40)/900)),cool=Math.max(0,Math.min(1,(0-lab.temp)/160)),edge=warm>.02?`rgb(${150+warm*105},${200-warm*70},${230-warm*170})`:cool>.02?`rgb(${170+cool*60},${225+cool*20},255)`:'#9cc7dc';
+ g.strokeStyle=edge;g.lineWidth=BK.t*z*.8;g.lineJoin='round';g.beginPath();g.roundRect(X(a+1.2),Y(t+1.2),(w-2.4)*z,(h-2.4)*z,5*z);g.stroke();R(lab.cx-13,t-5,26,6,'#7a5a3e');R(lab.cx-13,t-5,26,1.4,'#a27b56');g.globalAlpha=.16;R(lab.x0+3,lab.y0+5,2.5,BK.h-22,'#fff');R(lab.x0+7,lab.y0+5,1,BK.h-34,'#fff');g.globalAlpha=1;
+ if(lab.tool==='hot'){for(let k=0;k<13;k++){const f=2+Math.abs(Math.sin(now*.011+k*1.9))*5*(.5+warm);R(lab.x0+4+k*7,lab.y1+BK.t+6-f,4,f,k%2?'#ff9a3c':'#5aa8ff')}}
+ if(lab.golds.length)for(const q of lab.golds){const u=1-q.t/80;g.globalAlpha=Math.min(1,q.t/25);g.fillStyle=q.big?`hsl(${(now*.5)%360},95%,70%)`:'#ffd75e';for(let k=0;k<(q.big?16:7);k++){const an=k/(q.big?16:7)*6.283,r=u*(q.big?26:12);g.fillRect(X(q.x+Math.cos(an)*r),Y(q.y+Math.sin(an)*r),z*(q.big?2:1.3),z*(q.big?2:1.3))}g.textAlign='center';g.font=`800 ${(q.big?24:16)*D}px system-ui,sans-serif`;g.fillText((q.big?'JACKPOT ':'Gold ')+money(q.v),X(q.big?lab.cx:Math.max(lab.x0+16,Math.min(lab.x1-16,q.x))),Y(q.y-6-u*14));if(q.t===79&&!q.rang){q.rang=1;chord(q.big?[0,7,12,16,19,24,28]:[12,19],q.big?.08:.05,.08);if(q.big){Q.shake=14;Q.flash=.6;Q.fc='#ffcf4a';buzz([30,30,30,30,90])}}g.globalAlpha=1}
+ for(const p of Q.fx){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.t--;g.globalAlpha=Math.min(1,p.t/30);R(p.x,p.y,p.s,p.s,p.c)}g.globalAlpha=1;Q.fx=Q.fx.filter(p=>p.t>0);if(Q.fx.length>500)Q.fx.splice(0,Q.fx.length-500);
+ g.textAlign='center';for(const p of lab.pops){const m=Math.min(1,p.v/(40+lab.set.size*14));g.globalAlpha=Math.min(1,p.t/22);g.font=`800 ${(12+m*9)*D}px system-ui,sans-serif`;g.fillStyle=m>.6?'#ffe07a':'#fff3c4';g.fillText('+'+money(p.v),X(p.x),Y(p.y-(44-p.t)*.35));if(p.t>=43&&!p.rang&&now-Q.note>75){p.rang=1;Q.note=now;note(PENTA[Math.min(13,lab.streak/22|0)]+12,0,.035,.12,'sine')}}g.globalAlpha=1;
+ if(lab.frenzy){g.globalAlpha=.11+.03*Math.sin(now*.005);g.fillStyle=`hsl(${now*.06%360},90%,60%)`;g.fillRect(0,0,view.c.width,view.c.height);g.globalAlpha=1}
+ if(lab.set.size<6&&!lab.hand&&lab.t-lab.touch>40&&Q.idea){g.textAlign='center';g.fillStyle='#e9ecffcc';g.font=`600 ${15*D}px system-ui,sans-serif`;const w=lab.touch?['Now pick the other one','and pour it on top']:['Hold your finger here','to pour '+low(Q.ink)];w.forEach((s,k)=>g.fillText(s,X(lab.cx),Y(lab.y0+34)+k*21*D))}
+ if(Q.flash>.01){g.globalAlpha=Q.flash;g.fillStyle=Q.fc||'#fff';g.fillRect(0,0,view.c.width,view.c.height);g.globalAlpha=1;Q.flash*=.86}
+}
+$('hmad').onclick=()=>startMad(false);$('mbook').onclick=notebook;
+$('mhot').onclick=()=>{lab.tool=lab.tool==='hot'?'':'hot';note(5,0,.05);madHud()};$('mcold').onclick=()=>{lab.tool=lab.tool==='cold'?'':'cold';note(9,0,.05);madHud()};
+$('mempty').onclick=()=>{lab.empty();lab.tool='';Q.flash=.12;Q.fc='#ffffff';note(-5,0,.07,.2);madHud()};
+$('mzap').onpointerdown=()=>{lab.hand={zap:1,k:Q.ink,x:0,y:0}};for(const t of['pointerup','pointercancel','pointerleave'])$('mzap').addEventListener(t,()=>{if(lab?.hand?.zap)lab.hand=null});
+$('mover').onclick=()=>{if(lab.overload()){Q.shake=16;Q.flash=.4;Q.fc='#ff7ad9';chord([0,3,6,9,12,15,18,21,24],.05,.1);buzz([60,30,60]);madHud()}};
+if($('home').hidden===false)home();
 </script>
-<script>const BUILD='70c0f6b936';</script><script>
+<script>const BUILD='098ee7e0f8';</script><script>
 'use strict';
 // Only in the installed or hosted version: offline play, the Install button and updates that arrive by themselves.
 let installAsk=null;
@@ -2294,10 +3399,10 @@ async function lookForUpdate(){
   // Take the new page only once the server really has it, then save the game, swap and carry on where you were.
   const r=await fetch('./?fresh='+v,{cache:'reload'}),t=await r.clone().text();if(!r.ok||!t.includes("BUILD='"+v+"'"))return;
   updating=true;await(await caches.open('flux-app')).put('./',r);
-  if($('home').hidden){lab?await saveLab():await auto();if(P.bad){updating=false;return}try{sessionStorage.setItem('flux.back',lab?'play':'box')}catch{}}
+  if($('home').hidden){lab?await saveLab():await auto();if(P.bad){updating=false;return}try{sessionStorage.setItem('flux.back',lab?.mad?'mad':lab?'play':'box')}catch{}}
   location.reload()
  }catch{updating=false}}
 setInterval(()=>{if(!document.hidden)lookForUpdate()},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)lookForUpdate()});lookForUpdate();
-try{const b=sessionStorage.getItem('flux.back');sessionStorage.removeItem('flux.back');if(b){b==='play'?startPlay(false).then(()=>tip('Updated to the newest version')):startSandbox()}}catch{}
+try{const b=sessionStorage.getItem('flux.back');sessionStorage.removeItem('flux.back');if(b){b==='box'?startSandbox():(b==='mad'?startMad:startPlay)(false).then(()=>tip('Updated to the newest version'))}}catch{}
 </script></body></html>
