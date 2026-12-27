@@ -47,7 +47,7 @@ dialog{border:0;border-radius:16px;background:#171527;color:var(--ink);padding:0
 #pm{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}#pr{display:block;font-size:12px;color:var(--dim)}#pgoal{width:200px;font-size:12px;color:#e6e8f6;text-shadow:0 1px 3px #000}#pgoal div{height:6px;border-radius:3px;background:#0008;margin-top:4px;overflow:hidden}#pbar{display:block;height:100%;background:var(--hi);border-radius:3px}
 #pe{pointer-events:auto;height:40px;padding:0 14px;border-radius:20px;background:#ffd45e;color:#2b1d00;font-weight:700}#pe:disabled{background:var(--panel);color:var(--dim)}#pe.on{background:#ff8a3c}
 body:not(.mad) #mad,body:not(.mad) #mdock,body.mad #play,body.mad #pdock,body.mad #midea[hidden],body:not(.mad) #mgoal{display:none!important}
-body.play #top,body.play #rail,body.play #brush,body.play #dock>*:not(#pdock):not(#mdock):not(#odock),body.play #info,body.play #found,body.play #ctl .ic:not([aria-label=Sound]):not([aria-label=Settings]){display:none!important}#pdock{display:none}body.play #pdock{display:flex;justify-content:space-between;gap:10px;min-height:58px;align-items:center}
+body.play #top,body.play #rail,body.play #brush,body.play #dock>*:not(#pdock):not(#mdock):not(#odock):not(#ptdock),body.play #info,body.play #found,body.play #ctl .ic:not([aria-label=Sound]):not([aria-label=Settings]){display:none!important}#pdock{display:none}body.play #pdock{display:flex;justify-content:space-between;gap:10px;min-height:58px;align-items:center}
 #pmats,#pshop,#panel .row{display:flex;gap:6px}#pmats button,#panel .row>button:not(.sh):not(.pb){width:64px;height:54px;border-radius:9px;display:grid;justify-items:center;align-content:center;gap:4px;font-size:12px;border:2px solid transparent}#pmats canvas,#panel canvas{width:44px;height:20px;border-radius:4px;image-rendering:pixelated}#pmats svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}#pmats button[aria-pressed=true],#panel button[aria-pressed=true]{border-color:var(--hi)!important;background:#ffffff14}
 .sh{position:relative;min-width:128px;max-width:190px;min-height:54px;border-radius:10px;background:#6cf0c22b;text-align:left;padding:6px 10px!important;line-height:1.2}.sh b,.sh small{display:block}.sh small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px;color:#c3c7dd}.sh i{font-style:normal;font-weight:700;color:var(--hi);font-size:13px}.sh:disabled{background:#ffffff0d}.sh:disabled i{color:var(--dim)}.sh[aria-pressed=true]{outline:2px solid var(--hi)}.pb{height:54px;padding:0 14px!important;border-radius:10px;background:#ffffff14}
 #news,#panel{position:fixed;left:50%;transform:translateX(-50%);background:#171527f7;border-radius:14px;padding:12px 16px;z-index:3}#news{top:calc(64px + var(--t));width:min(380px,86vw);display:grid;gap:4px;box-shadow:0 0 0 2px #6cf0c255,0 10px 40px #0009}#news b{font-size:18px}#news small{color:var(--hi)}#news span{color:#cfd2e6}#news button{justify-self:end;height:40px;padding:0 18px;border-radius:10px;background:var(--hi);color:#08241b;font-weight:700}
@@ -62,7 +62,7 @@ body.play #top,body.play #rail,body.play #brush,body.play #dock>*:not(#pdock):no
 #mtools{display:flex;gap:5px}#mtools button{flex:1;height:38px;border-radius:9px;background:#ffffff12;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}#mhot[aria-pressed=true]{background:#e2552b!important;color:#fff}#mcold[aria-pressed=true]{background:#3f8fe0!important;color:#fff}#mzap:active{background:#8a6be0!important}#mempty.on{animation:pul .5s infinite alternate}
 #mshelf{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x}#mshelf::-webkit-scrollbar{display:none}#mshelf button{position:relative;flex:none;width:58px;height:48px;border-radius:9px;display:grid;justify-items:center;align-content:center;gap:3px;font-size:10.5px;line-height:1.05;border:2px solid transparent;opacity:.5}#mshelf button.sec{opacity:1}#mshelf button.sec::after{content:'';position:absolute;top:3px;right:5px;width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 6px var(--c)}#mshelf button[aria-pressed=true]{border-color:var(--hi);background:#ffffff14;opacity:1}#mshelf canvas{width:36px;height:15px;border-radius:3px;image-rendering:pixelated}
 #mcard{position:fixed;top:calc(104px + var(--t));left:50%;transform:translateX(-50%);z-index:4;width:min(270px,80vw);display:grid;justify-items:center;gap:3px;text-align:center;background:#12101ff2;border-radius:16px;padding:12px 14px;box-shadow:0 0 0 2px var(--c),0 0 40px color-mix(in srgb,var(--c) 55%,transparent);animation:card .28s cubic-bezier(.2,1.6,.4,1)}#mcard small{color:var(--c);font-weight:700}#mcard canvas{width:96px;height:38px;border-radius:7px;image-rendering:pixelated;margin:4px 0}#mcard b{font-size:20px;line-height:1.1}#mcard span{font-size:12.5px;color:#c9cce0}#mcard i{font-style:normal;font-weight:800;color:#ffe07a;font-size:17px}
-#mgift{position:fixed;inset:auto 8px calc(210px + var(--b));margin:auto;max-width:440px;z-index:4;background:#171527f7;border-radius:16px;padding:14px;display:grid;justify-items:center;gap:3px;box-shadow:0 0 0 2px #ffcf4a88,0 20px 60px #000c;animation:card .28s}#mgift>b{font-size:18px}#mgift>span{color:var(--dim);font-size:13px}body.mad #tip{top:calc(250px + var(--t))}#midea{width:max-content}body.one #play,body.one #pdock,body.one #gbar,body:not(.one) #one,body:not(.one) #odock{display:none!important}#dock>#odock{display:flex}
+#mgift{position:fixed;inset:auto 8px calc(210px + var(--b));margin:auto;max-width:440px;z-index:4;background:#171527f7;border-radius:16px;padding:14px;display:grid;justify-items:center;gap:3px;box-shadow:0 0 0 2px #ffcf4a88,0 20px 60px #000c;animation:card .28s}#mgift>b{font-size:18px}#mgift>span{color:var(--dim);font-size:13px}body.mad #tip{top:calc(250px + var(--t))}#midea{width:max-content}body.one #play,body.one #pdock,body.one #gbar,body:not(.one) #one,body:not(.one) #odock{display:none!important}#dock>#odock{display:flex}body.pit #play,body.pit #pdock,body.pit #gbar,body:not(.pit) #pit,body:not(.pit) #ptdock{display:none!important}#pit{position:fixed;top:calc(8px + var(--t));left:0;right:0;pointer-events:none}#ptm{position:absolute;left:14px;font-size:20px}#pit div{margin:50px auto 0;width:min(330px,90vw);display:grid;justify-items:center;gap:4px;text-align:center}#ptn{font-size:19px}#ptw{font-size:13.5px;color:#c9cce0}#pit i{width:220px;height:10px;border-radius:5px;background:#ffffff1c;overflow:hidden;margin-top:4px}#ptb{display:block;height:100%;background:#ffcf4a}#ptc{font-size:12.5px;color:#ffcf4a;font-weight:600}#ptx{height:44px;width:100%;border-radius:10px;background:#ffffff12;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:600}#ptx svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}#mshelf button.all{opacity:1}#mgoal .why{color:#c9cce0!important;font-size:12.5px;max-width:300px;text-align:center;line-height:1.25}
 #one{position:fixed;top:calc(8px + var(--t));left:calc(14px + var(--l));display:grid;pointer-events:none;text-shadow:0 1px 6px #000}#om{font-size:27px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}#or{font-size:14px;color:var(--hi);font-weight:600}#ol{font-size:12.5px;color:var(--dim)}
 #odock{flex-direction:column;gap:6px}#olab{position:relative;display:flex;align-items:center;gap:10px;min-height:50px;border-radius:12px;padding:6px 12px;background:#ffffff10;text-align:left;overflow:hidden;isolation:isolate}#olab svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex:none}#olab span{flex:1;min-width:0;display:grid}#olab b{font-size:15px}#olab small{font-size:12px;color:#ffffffa8}#olab i{font-style:normal;font-weight:800;font-size:15px}#olab u{position:absolute;inset:0 auto 0 0;background:#8f4dff55;z-index:-1}#olab.on{background:linear-gradient(120deg,#8f4dff,#ff4fa8)}#olab.on u{display:none}#olab.ev{background:linear-gradient(120deg,#ffb02e,#ff4fa8)}
 #ohd{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--dim)}#oamt{height:30px;padding:0 14px;border-radius:15px;background:#ffffff14;color:var(--hi);font-weight:700;font-size:12.5px}
@@ -97,12 +97,12 @@ body.play #pdock{min-height:102px;gap:5px}#pshop{min-height:46px;gap:5px}#pshop 
 <div id="ctl" class="bar"></div><div id="rail" class="bar"></div>
 <div id="brush" class="bar"><button class="ic" id="bp" aria-label="Bigger brush"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><span id="sz"></span><button class="ic" id="bm" aria-label="Smaller brush"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div>
 <div id="tip" hidden></div><div id="found" role="status" hidden></div>
-<div id="dock" class="bar"><div id="tabs"></div><div id="mats"></div><div id="odock"><button id="olab" hidden><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-6 10a1.5 1.5 0 0 0 1.3 2h13.4a1.5 1.5 0 0 0 1.300-2L14 9V3M7 15h10"/></svg><span><b></b><small></small></span><i></i><u id="olp"></u></button><div id="ohd" hidden><span>Droppers</span><button id="oamt">Buy 1</button></div><div id="olist"></div></div><div id="mdock"><button id="mover" disabled><span id="mov"></span><span id="movt"></span></button><div id="mshop"></div><div id="mtools"><button id="mcold" hidden><svg viewBox="0 0 24 24"><path d="M12 3v18M4 7l16 10M20 7 4 17"/></svg><span>Chill</span></button><button id="mhot" hidden><svg viewBox="0 0 24 24"><path d="M12 3q5 5 5 10a5 5 0 0 1-10 0q0-3 2-5 1 3 3 3 1-4 0-8"/></svg><span>Heat</span></button><button id="mzap" hidden><svg viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg><span>Zap</span></button><button id="mback"><svg viewBox="0 0 24 24"><path d="M10 6l-6 6 6 6M4 12h16"/></svg><span>Core</span></button><button id="mempty"><svg viewBox="0 0 24 24"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/></svg><span>Empty</span></button></div><div id="mshelf"></div></div><div id="pdock"><div id="pmats"></div><div id="pshop"></div></div></div>
+<div id="dock" class="bar"><div id="tabs"></div><div id="mats"></div><div id="ptdock"><button id="ptx"><svg viewBox="0 0 24 24"><path d="M10 6l-6 6 6 6M4 12h16"/></svg><span>Core</span></button></div><div id="odock"><button id="olab" hidden><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-6 10a1.5 1.5 0 0 0 1.3 2h13.4a1.5 1.5 0 0 0 1.300-2L14 9V3M7 15h10"/></svg><span><b></b><small></small></span><i></i><u id="olp"></u></button><div id="ohd" hidden><span>Droppers</span><button id="oamt">Buy 1</button></div><div id="olist"></div></div><div id="mdock"><button id="mover" disabled><span id="mov"></span><span id="movt"></span></button><div id="mshop"></div><div id="mtools"><button id="mcold" hidden><svg viewBox="0 0 24 24"><path d="M12 3v18M4 7l16 10M20 7 4 17"/></svg><span>Chill</span></button><button id="mhot" hidden><svg viewBox="0 0 24 24"><path d="M12 3q5 5 5 10a5 5 0 0 1-10 0q0-3 2-5 1 3 3 3 1-4 0-8"/></svg><span>Heat</span></button><button id="mzap" hidden><svg viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg><span>Zap</span></button><button id="mback"><svg viewBox="0 0 24 24"><path d="M10 6l-6 6 6 6M4 12h16"/></svg><span>Core</span></button><button id="mempty"><svg viewBox="0 0 24 24"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/></svg><span>Empty</span></button></div><div id="mshelf"></div></div><div id="pdock"><div id="pmats"></div><div id="pshop"></div></div></div>
 <dialog id="dlg"><div class="hd"><h2 id="dt"></h2><button class="close" id="dx">Close</button></div><div class="bd" id="db"></div></dialog>
 <div id="play"><div id="pcore" class="bar"><span id="pl">1</span><span><span id="pm">$0</span><span id="pr"></span></span></div><div id="pgoal"><span id="pn"></span><div><span id="pbar"></span></div></div><button id="pe" hidden></button></div>
 <div id="news" role="status" hidden></div><div id="panel" hidden></div><div id="gbar" hidden></div>
 <div id="mad"><div class="bar" id="mcash"><span><span id="mm">$0</span><span id="mr"></span></span></div><span id="mx">×1.0</span><button id="mbook" aria-label="Notebook"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><b id="mn">4</b></button></div>
-<div id="one"><b id="om">$0</b><span id="or"></span><small id="ol"></small></div><div id="midea" hidden></div><div id="mgoal"></div><div id="mcard" role="status" hidden></div><div id="mgift" hidden></div>
+<div id="pit"><b id="ptm"></b><div><b id="ptn"></b><span id="ptw"></span><i><u id="ptb"></u></i><small id="ptc"></small></div></div><div id="one"><b id="om">$0</b><span id="or"></span><small id="ol"></small></div><div id="midea" hidden></div><div id="mgoal"></div><div id="mcard" role="status" hidden></div><div id="mgift" hidden></div>
 <div id="home"><h1>FL<i>U</i>X</h1><div class="hr"><button id="hone" class="hb"><b>Play</b><small>Start with a handful of sand</small></button></div><div id="hcore" hidden><b>Core level 1</b><small></small><div><span id="hcbar"></span></div></div><div class="old">Other modes</div><div class="hr ho"><button id="hmad" class="hb"><b>Mad Scientist</b><small>Mix things. Find out what happens</small></button><button id="hplay" class="hb"><b>Factory</b><small>Start with a handful of sand</small></button><button id="hsand" class="hb"><b>Sandbox</b><small>Every material, no money, no rules</small></button></div><button id="hinst" hidden>Install on this device</button><button id="hnew" hidden>Start Factory again</button></div>
 <div id="boot" hidden>Growing a world…</div>
 <script>
@@ -2794,8 +2794,8 @@ const SETS=[
  ['Jet engine','IRON CHROM','NICKEL RHEN','MIRON MCHROM MSTAINL STAINL MNICKEL MNICHR NICHR MRHEN MSUPERA SUPERA',3400]
 ].map(([name,a,b,c,t])=>({name,start:a.split(' '),extra:b.split(' '),goals:c.split(' '),t}));
 class Mad{
- constructor(save,recipes){
-  this.mad=true;const s=this.s=new Sim(9,224);s.id='mad';s.surf=new Int16Array(s.W);s.ents=[];s.holdTime=true;s.time=.5;s.day=1;s.sky.fill(0);s.wmode=4;s.back.fill(1);
+ constructor(save,recipes,host){
+  this.mad=true;this.host=host;const s=this.s=new Sim(9,224);s.id='mad';s.surf=new Int16Array(s.W);s.ents=[];s.holdTime=true;s.time=.5;s.day=1;s.sky.fill(0);s.wmode=4;s.back.fill(1);
   this.cx=s.W>>1;this.x0=this.cx-(BK.w>>1);this.x1=this.x0+BK.w;this.y1=BK.y;this.y0=BK.y-BK.h;this.fy=BK.y;
   s.rect(this.x0-BK.t,this.y0,BK.t,BK.h+BK.t,M.CASE,true);s.rect(this.x1,this.y0,BK.t,BK.h+BK.t,M.CASE,true);s.rect(this.x0-BK.t,this.y1,BK.w+2*BK.t,BK.t,M.CASE,true);s.rect(this.x0-BK.t,this.y0-BK.t,BK.w+2*BK.t,BK.t,M.CASE,true);s.tops();s.wakeAll();
   this.g={v:2,money:0,found:[],made:0,best:1,up:{},over:0,steady:0,gifts:0,tips:0,n:0,got:null,did:[],...save};if(recipes)this.g.n=99;this.g.v=2;this.g.count??=Math.max(0,this.g.found.length-4);this.g.found=this.g.found.filter(k=>k in M);
@@ -2807,7 +2807,7 @@ class Mad{
   s.on=()=>{}
  }
  // The set on the bench. After the last one everything is open.
- get now(){return SETS[this.g.n]}get free(){return !SETS[this.g.n]}
+ get now(){return this.host?this.host.task:SETS[this.g.n]}get free(){return !this.now}
  begin(){const q=this.now,g=this.g;if(!q){g.got=null;this.book=this.set=new Set(g.found);if(!g.found.length)for(const k of START){this.set.add(k);g.found.push(k)}this.rec=this.all;this.goals=null;return}
   g.got=(g.got??[]).filter(k=>q.start.includes(k)||q.extra.includes(k));for(const k of q.start)if(!g.got.includes(k))g.got.push(k);g.did=g.did.filter(k=>q.goals.includes(k));this.goals=new Set(q.goals);this.set=new Set([...g.got,...g.did]);this.book=new Set(g.found);for(const k of g.got)this.note(k);
   const use=new Set([...q.start,...q.extra,...q.goals]);this.rec=this.all.filter(r=>this.goals.has(r[3])&&use.has(r[0])&&(!r[1]||use.has(r[1]))&&this.reach(r))}
@@ -2899,41 +2899,76 @@ class Mad{
 'use strict';
 // The main game: droppers feed the Core, the Core pays for the lab, the lab makes new droppers.
 // No drawing here, so tests can play it.
-// Each layer has its own few droppers. Finishing a layer melts them all into the Core for good and opens the next.
+// Each age has its own few droppers, and every one has a reason to be there: you dig up what is raw, and make the rest from
+// what you already own. Finishing an age melts its droppers into the Core for good and opens the next.
+// A step either digs (dig: what is in the ground, in: the rock around it) or makes (make: the dropper you get, via: what
+// happens on the way, use: what is on the bench, t: how hot the fire gets).
+const D1=(dig,name,why,rock)=>({dig,name,why,rock}),M1=(make,name,via,use,t,why)=>({make,name,via:via?via.split(' '):[],use:use.split(' '),t,why});
 const LAYERS=[
- {name:'Earth',first:'SAND',unit:1,hue:165,evolve:1.5e9,labs:[['Garden',600,['MUD','COAL']],['Volcano',8e4,['OBSID','BRICK']],['Kitchen',1.2e7,['CARAM','TOAST']]]},
- {name:'Metal',first:'IRONP',unit:1e3,hue:28,evolve:4e14,labs:[['Building site',2e7,['RUST','RCONC']],['Smelter',1.5e10,['BRONZE','STEEL']],['Treasure room',3e12,['ELECTRUM','ROSEG']]]},
- {name:'Fire and glass',first:'GLASS',unit:1e7,hue:290,evolve:5e20,labs:[['Snack bar',1.5e12,['POPC','JAM']],['Coloured fire',1e14,[]],['Stained glass',6e15,['GLASSB','GLASSR']],['Acid lab',3e18,['BRINE','ACID']]]},
- {name:'Deep science',first:'ALUM',unit:1e12,hue:205,evolve:0,labs:[['Deep freeze',4e18,['ICE']],['Aircraft',5e20,['DURAL','MAGNALI']],['Jet engine',3e23,['NICHR','STAINL','SUPERA']]]}];
-const COSTS=[10,160,2200,3.2e4,4.8e5,7.5e6,1.2e8,2e9],BASES=[1,8,60,430,3100,2.3e4,1.75e5,1.4e6],GROW=1.13,STEPS=[10,25,50,75,100];
+ {name:'Stone Age',first:'SAND',unit:1,hue:165,pace:1.6,ramp:1,evolve:6e7,next:'Your brick furnace is hot enough to melt metal out of rock.',steps:[
+  D1('PINEW','Chop some wood','There is a tree right beside your sand pit.','TREE'),
+  D1('FLINT','Dig for flint','Flint makes sparks. With sparks you can light a fire.','DIRT CLAY GRAVEL'),
+  M1('CHARC','Make charcoal','','PINEW FIRE SAND',0,'Set the wood alight. What is left over is charcoal.'),
+  D1('CLAY','Dig for clay','Soft clay sits under the topsoil.','DIRT SAND GRAVEL'),
+  M1('BRICK','Bake bricks','','CLAY SAND PINEW',750,'Charcoal burns hotter than wood. Bake the clay with it.')]},
+ {name:'Bronze Age',first:'MALAC',open:D1('MALAC','Dig for copper ore','Green stones, not far below your clay.','DIRT GRAVEL STONE'),unit:1e3,hue:28,pace:12,ramp:1.7,evolve:3e13,next:'Your furnace now runs hotter still, hot enough for iron.',steps:[
+  M1('COPPER','Smelt copper','MCOPP','MALAC SAND',1200,'Heat the green ore until copper runs out, then let it cool.'),
+  D1('CASSI','Dig for tin ore','Tin hides in dark, heavy stones.','GRAVEL STONE GRANIT'),
+  M1('TIN','Smelt tin','MTIN','CASSI MALAC',1200,'Tin comes out of its ore just like copper did.'),
+  M1('BRONZE','Make bronze','MCOPP MTIN MBRONZE','COPPER TIN SAND',1200,'Copper and tin are both soft. Melted together they are not.'),
+  D1('GOLDO','Dig for gold','Yellow specks in the hard rock.','STONE GRANIT GRANIT'),
+  M1('GOLD','Smelt gold','MGOLD','GOLDO SAND',1200,'Melt the gold out of the rock and let it set.')]},
+ {name:'Iron Age',first:'HEMAT',open:D1('HEMAT','Dig for iron ore','The red rock everybody walked straight past.','DIRT STONE STONE'),unit:1e7,hue:8,pace:80,ramp:2.6,evolve:5e18,next:'With steel machines you can reach metals nobody could melt before.',steps:[
+  M1('IRON','Smelt iron','MIRON','HEMAT COPPER',1650,'Red rock is rusty iron. It needs far more heat than copper.'),
+  M1('CASTI','Cast iron','MIRON MCASTI','IRON CHARC SAND',1650,'Melt iron and stir plenty of charcoal into it.'),
+  D1('COAL','Dig for coal','Black seams, deeper than the ore.','STONE SHALE SHALE'),
+  M1('STEEL','Forge steel','','IRON COAL SAND',1650,'Heat iron with a little coal. It comes out harder than both.'),
+  M1('GLASS','Melt glass','MGLASS','SAND COAL COPPER',1650,'The fire can finally melt plain sand.')]},
+ {name:'Machine Age',first:'BAUX',open:D1('BAUX','Dig for bauxite','A reddish clay with something light hidden in it.','DIRT CLAY STONE'),unit:1e12,hue:205,pace:200,ramp:2.4,evolve:2e25,next:'Now for the metals that jets and rockets are made of.',steps:[
+  M1('ALUM','Smelt aluminium','MALUM','BAUX SAND',2050,'Bauxite looks like dirt, but there is a light metal in it.'),
+  M1('DURAL','Aircraft metal','MALUM MCOPP MDURAL','ALUM COPPER IRON',2050,'Aluminium is light but weak. A bit of copper fixes that.'),
+  D1('CHROI','Dig for chrome ore','Heavy black rock, a long way down.','BASALT GRANIT GRANIT'),
+  M1('STAINL','Stainless steel','MCHROM MIRON MSTAINL','CHROI IRON COPPER',2050,'Iron rusts. Melt chrome into it and it never will.'),
+  D1('PENTL','Dig for nickel ore','Bronze coloured rock beside the chrome.','BASALT BASALT GRANIT'),
+  M1('NICHR','Heating wire','MNICKEL MCHROM MNICHR','PENTL CHROI IRON',2050,'Nickel and chrome together glow red and never burn out.')]},
+ {name:'Space Age',first:'RUTIL',open:D1('RUTIL','Dig for titanium ore','Dark red crystals in the hardest ground yet.','STONE BASALT BASALT'),unit:1e18,hue:285,pace:500,ramp:3.2,evolve:0,steps:[
+  M1('TITAN','Smelt titanium','MTITAN','RUTIL IRON',3700,'As strong as steel and half the weight.'),
+  D1('WOLFR','Dig for tungsten ore','The heaviest rock you have dug so far.','BASALT OBSID BASALT'),
+  M1('TUNG','Smelt tungsten','MTUNG','WOLFR IRON',3700,'No metal is harder to melt.'),
+  M1('TCARB','Drill tips','MTUNG','TUNG CHARC COPPER',3700,'Melt tungsten with charcoal. The result cuts through anything.'),
+  D1('RHEN','Dig for rhenium','One of the rarest metals on Earth. Your new drill can reach it.','OBSID OBSID BASALT'),
+  M1('SUPERA','Superalloy','MRHEN MNICKEL MSUPERA','RHEN PENTL COPPER',3700,'Rhenium and nickel. Jet engines run white hot on it.')]}];
+const COSTS=[10,160,2200,3.2e4,4.8e5,7.5e6,1.2e8,2e9],BASES=[1,8,60,430,3100,2.3e4,1.75e5,1.4e6],GROW=1.13,BY=k=>k.dig??k.make,STEPS=[10,25,50,75,100];
 const steps=l=>STEPS.filter(s=>l>=s).length+(l>100?Math.floor((l-100)/50):0),nextStep=l=>STEPS.find(s=>l<s)??100+50*(Math.floor((l-100)/50)+1);
 const OH=208,OW=100,OFY=202;// world height, chamber width, Core floor
 class One{
  constructor(save){
   this.main=true;const s=this.s=new Sim(8,OH);s.id='one';s.surf=new Int16Array(s.W);s.ents=[];s.holdTime=true;s.time=.5;s.day=1;s.sky.fill(0);s.wmode=4;s.back.fill(1);
   this.cx=s.W>>1;this.x0=this.cx-(OW>>1);this.x1=this.x0+OW;this.fy=OFY;s.rect(this.x0-60,OFY,OW+120,4,M.CASE,true);s.rect(this.x0-3,4,3,OFY,M.CASE,true);s.rect(this.x1,4,3,OFY,M.CASE,true);s.tops();s.wakeAll();
-  this.g={v:1,money:0,layer:0,drops:{},labs:0,boost:1,earned:0,best:0,gold:0,mad:null,...save};
+  this.g={v:2,money:0,layer:0,drops:{},labs:0,earned:0,best:0,gold:0,mad:null,...save};
   if(!LAYERS[this.g.layer])this.g.layer=0;this.g.drops[this.L.first]??=0;for(const k of Object.keys(this.g.drops))if(!this.keys().includes(k))delete this.g.drops[k];
   this.t=0;this.hand=null;this.hold=0;this.fever=0;this.golds=null;this.nextGold=2400;this.acc={};this.pops=[];this.shine=0;this.eaten=0;this.hacc=0;this.vac=0;this.lumps=[]}
  get L(){return LAYERS[this.g.layer]}
- // Every dropper this layer can have, in order: the first one, then what each finished lab gave.
- keys(all){const l=[this.L.first];this.L.labs.forEach(([,,d],k)=>{if(all||k<this.g.labs)l.push(...d)});return l}
+ // Every dropper this age can have, in order: the first one, then one for each finished step.
+ keys(all){const l=all||!this.opening?[this.L.first]:[];this.L.steps.forEach((q,k)=>{if(all||k<this.g.labs)l.push(BY(q))});return l}
  slot(k){return this.keys(true).indexOf(k)}
  lv(k){return this.g.drops[k]||0}
- get core(){return 3**this.g.layer*this.g.boost}
+ get core(){return 3**this.g.layer}
  makes(k){const l=this.lv(k);return BASES[this.slot(k)]*this.L.unit*l*2**steps(l)*this.core}
  get rate(){let r=0;for(const k of this.keys())r+=this.makes(k);return r}
  get power(){return this.fever?5:1}
  cost(k,n=1){const l=this.lv(k);return COSTS[this.slot(k)]*this.L.unit*GROW**l*(GROW**n-1)/(GROW-1)}
  most(k){const l=this.lv(k),c=COSTS[this.slot(k)]*this.L.unit*GROW**l;return Math.max(0,Math.floor(Math.log(1+this.g.money*(GROW-1)/c)/Math.log(GROW)+1e-9))}
  buy(k,n=1){const c=this.cost(k,n);if(n<1||!this.keys().includes(k)||this.g.money<c)return 0;const a=steps(this.lv(k));this.g.money-=c;this.g.drops[k]=this.lv(k)+n;return steps(this.lv(k))>a?2:1}
- // The lab: pay for the next set, then finish it to get its droppers.
- get lab(){return this.L.labs[this.g.labs]}
- get labSet(){return this.lab?SETS.findIndex(q=>q.name===this.lab[0]):-1}
- openLab(){const l=this.lab;if(!l||this.g.paid||this.g.money<l[1])return false;this.g.money-=l[1];this.g.paid=true;return true}
- finishLab(){const l=this.lab;if(!l||!this.g.paid)return null;this.g.paid=false;this.g.labs++;if(!l[2].length)this.g.boost*=3;return l[2]}
- get canEvolve(){return !!this.L.evolve&&!this.lab&&this.g.money>=this.L.evolve}
- evolve(){if(!this.canEvolve)return false;const g=this.g;g.layer++;g.labs=0;g.paid=false;g.drops={[this.L.first]:0};g.money=COSTS[0]*this.L.unit*1.5;this.empty();this.lumps=[];this.golds=null;this.hold=0;return true}
+ // The next step: pay for it, then dig it up or make it yourself.
+ get opening(){return !!this.L.open&&!this.g.dug} // each new age starts by digging up its ore
+ get step(){return this.opening?this.L.open:this.L.steps[this.g.labs]}
+ get stepCost(){return this.opening?0:this.step?Math.round(COSTS[this.g.labs+1]*this.L.unit*this.L.pace*(this.g.labs?this.L.ramp**this.g.labs:.6)):0}
+ get task(){const q=this.step;return q?.make?{name:q.name,start:q.use,extra:[],goals:[...q.via,q.make],t:q.t,why:q.why}:undefined}
+ start(){const c=this.stepCost;if(!this.step||this.g.paid||this.g.money<c)return false;this.g.money-=c;this.g.paid=true;return true}
+ finish(){const q=this.step;if(!q||!this.g.paid)return null;this.g.paid=false;if(this.opening)this.g.dug=true;else this.g.labs++;return BY(q)}
+ get canEvolve(){return !!this.L.evolve&&!this.step&&this.g.money>=this.L.evolve}
+ evolve(){if(!this.canEvolve)return false;const g=this.g;g.layer++;g.labs=0;g.dug=false;g.paid=true;g.drops={[this.L.first]:0};g.money=COSTS[0]*this.L.unit*1.5;this.empty();this.lumps=[];this.golds=null;this.hold=0;return true}
  pay(v){this.g.money+=v;this.g.earned+=v}
  // Pouring by hand always beats waiting: a fixed amount to begin with, then a share of what the droppers make.
  handRate(){return Math.max(3*this.L.unit*this.core,this.rate*.35)*(1+this.hold/300)}
@@ -2965,6 +3000,32 @@ class One{
   if(!this.golds&&this.t>this.nextGold&&this.rate>0)this.golds={x:this.x0+14+rnd()*(OW-28),y:(this.ny??22)+4,t:0};
   if(this.golds){const p=this.golds;p.t++;p.y+=.16;p.x+=Math.sin(p.t*.05)*.25;if(p.y>OFY-16){this.golds=null;this.nextGold=this.t+1800}}
   for(const p of this.pops)p.t--;this.pops=this.pops.filter(p=>p.t>0)}
+}
+// Digging: a pit full of rock with the thing you want hidden in it. Drag to dig. Everything left loose really falls.
+const PNEED=420;
+class Pit{
+ constructor(host){
+  this.pit=true;this.host=host;const q=this.q=host.step,s=this.s=new Sim(9,224);s.id='pit';s.surf=new Int16Array(s.W);s.ents=[];s.holdTime=true;s.time=.5;s.day=1;s.sky.fill(0);s.wmode=4;s.back.fill(1);
+  this.cx=s.W>>1;this.x0=this.cx-48;this.x1=this.x0+96;this.y1=204;this.y0=84;this.want=M[q.dig];this.got=0;this.t=0;this.hand=null;this.bits=[];this.tree=q.rock==='TREE';this.fog=new Uint8Array(24*30);
+  s.rect(this.x0-3,40,3,167,M.CASE,true);s.rect(this.x1,40,3,167,M.CASE,true);s.rect(this.x0-3,204,102,3,M.CASE,true);
+  const set=(x,y,t)=>{if(x>=this.x0&&x<this.x1&&y<this.y1&&y>44)s.put(s.i(x,y),t)};
+  if(this.tree){for(let y=190;y<204;y++)for(let x=this.x0;x<this.x1;x++)set(x,y,M.DIRT);
+   for(const[x,y,r]of[[0,82,17],[-19,94,13],[19,92,14],[-9,72,12],[11,70,12]])for(let b=-r;b<=r;b++)for(let a=-r;a<=r;a++)if(a*a+b*b<r*r-rnd()*r*3)set(this.cx+x+a,y+b,M.LEAF);
+   for(let y=84;y<192;y++){const w=4+(y>180?(y-180)>>2:0);for(let a=-w;a<=w;a++)set(this.cx+a+(Math.sin(y*.05)*2|0),y,this.want)}
+   for(const d of[-1,1])for(let k=0;k<20;k++)for(let a=0;a<4;a++)set(this.cx+d*k,112-k+a+(d>0?8:0),this.want)}
+  else{const r=q.rock.split(' ').map(k=>M[k]);for(let y=this.y0;y<this.y1;y++)for(let x=this.x0;x<this.x1;x++){const e=(y-this.y0+Math.sin(x*.09)*5+Math.sin(x*.23+2)*3)/40;set(x,y,r[Math.max(0,Math.min(2,e|0))])}
+   this.veins=[];for(let k=0;k<4;k++){const X=this.x0+14+((k*2+1)*(96-28)/8)+(rnd()*10-5),Y=this.y0+[42,72,96,60][(k+(rnd()*4|0))%4]+(rnd()*12-6);this.veins.push([X,Y]);const a0=rnd()*3;for(let n=0;n<4;n++){const x=X+Math.cos(a0)*n*4-6,y=Y+Math.sin(a0)*n*2-3,R=5+rnd()*2;for(let b=-7;b<=7;b++)for(let a=-7;a<=7;a++)if(a*a+b*b<R*R)set(x+a|0,y+b|0,this.want)}}this.fog.fill(1);for(let x=0;x<24;x++)for(let y=0;y<4;y++)this.fog[y*24+x]=0}
+  s.tops();s.wakeAll()}
+ get done(){return this.got>=PNEED}
+ get part(){return Math.min(1,this.got/PNEED)}
+ tick(){
+  const s=this.s,h=this.host;this.t++;h.earn();
+  if(this.hand&&!this.done){const R=5+Math.min(3,h.g.layer),X=Math.round(this.hand.x),Y=Math.round(this.hand.y);this.hits=0;
+   for(let b=-R;b<=R;b++)for(let a=-R;a<=R;a++){if(a*a+b*b>R*R)continue;const x=X+a,y=Y+b;if(x<this.x0||x>=this.x1||y<45||y>=this.y1)continue;const i=s.i(x,y),t=s.m[i];if(!t||t===M.CASE||rnd()>.05)continue;s.put(i,0);s.queue.push(i);this.hits++;if(t===this.want)this.got++;if(rnd()<.35&&this.bits.length<160)this.bits.push({x,y,k:t,vx:rnd()*2-1,vy:-rnd()*1.6,t:40,w:t===this.want})}
+   if(!this.tree)for(let y=0;y<30;y++)for(let x=0;x<24;x++)if(this.fog[y*24+x]&&Math.hypot(this.x0+x*4+2-X,this.y0+y*4+2-Y)<R+7)this.fog[y*24+x]=0}
+  for(const p of this.bits){p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.t--}this.bits=this.bits.filter(p=>p.t>0);
+  // Never a dead end: if what is left could not fill the bar, what you have is enough.
+  if(this.t%30===0&&!this.done){let n=0;for(let y=45;y<this.y1;y++)for(let x=this.x0;x<this.x1;x++)if(s.m[s.i(x,y)]===this.want)n++;if(n+this.got<PNEED)this.got+=Math.ceil((PNEED-this.got-n))}}
 }
 </script><script>
 'use strict';
@@ -3433,7 +3494,8 @@ function madDown(e){if(Q.gift)return;P.pour=true;madMove(e)}
 function madMove(e){if(!P.pour)return;const c=view.cell(e.clientX,e.clientY);lab.hand={k:Q.ink,x:c[0],y:c[1]-(e.pointerType==='touch'?Math.round(26/view.z):0)}}
 function madUp(){P.pour=false;lab.hand=null}
 // ---- What to try
-const nm=k=>MAT[M[k]].name,low=k=>nm(k).replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase());
+const NAMES={COPPER:'Copper',MALAC:'Copper ore',CASSI:'Tin ore',HEMAT:'Iron ore',BAUX:'Bauxite',CHROI:'Chrome ore',PENTL:'Nickel ore',RUTIL:'Titanium ore',WOLFR:'Tungsten ore',PINEW:'Wood',NICHR:'Heating wire'};
+const nm=k=>lab&&(lab.main||lab.host)&&NAMES[k]||MAT[M[k]].name,low=k=>nm(k).replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase());
 const T0=a=>MAT[M[a]].T>60?`Pour ${low(a)} and let it set`:`Pour ${low(a)} and wait`;
 function ideaText(r){const[a,b,T]=r,deg=Math.abs(T)>999?T.toLocaleString('en'):T;return T>0?(b?`Heat ${low(a)} and ${low(b)} together`:`Heat ${low(a)} past ${deg} °C`):T<0?`Chill ${low(a)} below ${deg} °C`:b==='FIRE'?`Set fire to ${low(a)}`:a==='FIRE'?`Set fire to ${low(b)}`:b?`Mix ${low(a)} with ${low(b)}`:T0(a)}
 function newIdea(){const was=Q.idea;for(let k=0;k<6;k++){Q.idea=lab.idea();if(Q.idea!==was)break}Q.ideaAt=lab.t;Q.isig=''}
@@ -3443,21 +3505,21 @@ function madHud(){
  const x=lab.mult();$('mx').textContent='×'+x.toFixed(x<10?1:0);$('mx').style.setProperty('--p',Math.min(1,(x-1)/9));$('mx').classList.toggle('on',x>1.25);
  $('mov').style.width=(lab.frenzy?lab.frenzy/4.8:g.over)+'%';const ov=$('mover');ov.disabled=g.over<100||!!lab.frenzy;$('movt').textContent=lab.frenzy?'OVERLOAD ×5':g.over>=100?'Overload ready. Tap!':'Overload '+(g.over|0)+'%';ov.classList.toggle('on',g.over>=100||!!lab.frenzy);
  // Ideas come by themselves early on, and later when you have been stuck for a bit.
- if(Q.idea&&(lab.set.has(Q.idea[3])||!lab.can(Q.idea)||!lab.reach(Q.idea)))Q.idea=null;const wait=lab.free?900:g.n?420:0;
+ if(Q.idea&&(lab.set.has(Q.idea[3])||!lab.can(Q.idea)||!lab.reach(Q.idea)))Q.idea=null;const wait=lab.host?(lab.host.g.layer||lab.host.g.labs>2?1500:240):lab.free?900:g.n?420:0;
  if(!Q.idea&&lab.t-lab.lastFind>=(wait||90)&&!Q.gift&&!lab.done)newIdea();
- const is=Q.idea?Q.idea.join():'none';if(is!==Q.isig){Q.isig=is;const b=$('midea');b.replaceChildren();b.hidden=!Q.idea;if(Q.idea){for(const k of[Q.idea[0],Q.idea[1]].filter(Boolean)){const q=document.createElement('button');q.className='is';q.append(sw(M[k]));q.setAttribute('aria-label','Pick '+nm(k));q.onclick=()=>pickInk(k);b.append(q)}el(b,'span','',ideaText(Q.idea));const r=el(b,'button','ir','Another');r.onclick=()=>{newIdea();madHud()}}}
+ const is=Q.idea?Q.idea.join():'none';if(is!==Q.isig){Q.isig=is;const b=$('midea');b.replaceChildren();b.hidden=!Q.idea&&!lab.host||lab.done;if(!Q.idea&&lab.host){const r=el(b,'button','ir','Need a hint?');r.onclick=()=>{newIdea();madHud()}}if(Q.idea){for(const k of[Q.idea[0],Q.idea[1]].filter(Boolean)){const q=document.createElement('button');q.className='is';q.append(sw(M[k]));q.setAttribute('aria-label','Pick '+nm(k));q.onclick=()=>pickInk(k);b.append(q)}el(b,'span','',ideaText(Q.idea));const r=el(b,'button','ir','Another');r.onclick=()=>{newIdea();madHud()}}}
  // Tools
  const T=lab.temp|0,h=$('mhot'),c=$('mcold');h.hidden=lab.hot<50;c.hidden=lab.chill>-9;$('mzap').hidden=!lab.lv('spark');h.setAttribute('aria-pressed',lab.tool==='hot');c.setAttribute('aria-pressed',lab.tool==='cold');h.lastChild.textContent=lab.tool==='hot'?T.toLocaleString('en')+'°':'Heat';c.lastChild.textContent=lab.tool==='cold'?T+'°':'Chill';if(lab.t%30<6)$('mempty').classList.toggle('on',lab.full()>.6);
  // Shelf: ingredients with secrets left come first
  const sec=lab.secrets(),sig=n+Q.ink+g.n+[...sec].join();if(sig!==Q.sig){const grew=Q.n!==n;Q.sig=sig;Q.n=n;const keep=$('mshelf').scrollLeft,l=(lab.free?g.found.filter(k=>sec.has(k)).slice(-14):[...lab.set].filter(k=>sec.has(k)||g.got.includes(k)));if(!l.includes(Q.ink))l.push(Q.ink);
-  $('mshelf').replaceChildren(...l.map(k=>{const b=matBtn(MAT[M[k]],()=>pickInk(k));b.setAttribute('aria-pressed',Q.ink===k);if(sec.has(k))b.classList.add('sec');b.style.setProperty('--c',TC[tierOf(k)]);return b}));$('mshelf').scrollLeft=grew?0:keep}
+  $('mshelf').replaceChildren(...l.map(k=>{const b=matBtn(MAT[M[k]],()=>pickInk(k));b.setAttribute('aria-pressed',Q.ink===k);if(lab.host)b.classList.add('all');else if(sec.has(k))b.classList.add('sec');b.lastChild.textContent=nm(k);b.style.setProperty('--c',TC[tierOf(k)]);return b}));$('mshelf').scrollLeft=grew?0:keep}
  goals();
  const shop=lab.shop(),ss=shop.map(s=>s.k+s.cost+(g.money>=s.cost)).join();if(ss!==Q.shop){Q.shop=ss;$('mshop').replaceChildren(...shop.map(s=>{const b=document.createElement('button');b.className='sh';el(b,'b','',s.name);el(b,'small','',s.tip);el(b,'i','',money(s.cost));b.disabled=g.money<s.cost;b.onclick=()=>{if(lab.buy(s.k)){chord([0,4,7,12],.05);buzz(15);tip(`<b>${s.name}</b> ${s.k==='burner'&&lab.lv('burner')===1?'is ready. Tap Heat':s.tip}`);madSave();madHud()}};return b}))}
  while(lab.news.length)newFind(lab.news.shift());
  if(lab.side){if($('mcard').hidden)tip(`Also made <b>${low(lab.side)}</b>. It is in your notebook`);lab.side=''}
  if(!Q.gift&&!Q.cards.length&&$('mcard').hidden&&!lab.frenzy){if(lab.done)setDone();else if(lab.giftDue())crate()}}
 // What this set has to make. A question mark is still to find.
-function goals(){const b=$('mgoal'),q=lab.now,sg=q?lab.g.n+lab.g.did.join():'free';if(lab.host&&!q)return;if(sg===Q.gsig)return;Q.gsig=sg;b.replaceChildren();if(!q){el(b,'b','','Free lab');return}el(b,'b','',`${q.name}, ${lab.g.did.length} of ${q.goals.length}`);const r=el(b,'div');for(const k of [...lab.g.did,...q.goals.filter(k=>!lab.g.did.includes(k))]){const i=el(r,'i');if(lab.g.did.includes(k))i.append(sw(M[k]));else i.textContent='?';if(lab.host?.lab?.[2].includes(k))i.className='dr'}if(lab.host?.lab?.[2].length)el(b,'small','','Gold ones become droppers')}
+function goals(){const b=$('mgoal'),q=lab.now,sg=q?lab.g.n+lab.g.did.join():'free';if(lab.host&&!q)return;if(sg===Q.gsig)return;Q.gsig=sg;b.replaceChildren();if(!q){el(b,'b','','Free lab');return}el(b,'b','',lab.host?q.name:`${q.name}, ${lab.g.did.length} of ${q.goals.length}`);const r=el(b,'div');for(const k of [...lab.g.did,...q.goals.filter(k=>!lab.g.did.includes(k))]){const i=el(r,'i');if(lab.g.did.includes(k))i.append(sw(M[k]));else i.textContent='?';if(lab.host&&q.goals.indexOf(k)===q.goals.length-1)i.className='dr'}if(q.why)el(b,'small','why',q.why)}
 function setDone(){if(lab.host)return labDone();const q=lab.now,nx=SETS[lab.g.n+1],b=$('mgift');Q.gift=[1];madUp();b.replaceChildren();el(b,'b','',q.name+' finished!');const r=el(b,'div','gs');for(const k of q.goals)r.append(sw(M[k]));el(b,'i','','+'+money(lab.prize()));const go=el(b,'button','go',nx?'Next: '+nx.name:'Open the free lab');go.onclick=()=>{const was=lab.hot,cw=lab.chill;lab.next();Core.add(40+lab.g.n*10);lab.core=Core.bonus;Object.assign(Q,{gift:null,idea:null,ink:[...lab.set][0]});b.hidden=true;chord([0,5,9,12,17],.06);if(lab.hot>50&&was<50)tip('<b>You have a burner now.</b> Tap Heat');else if(lab.chill<-9&&cw>-9)tip('<b>You have a freezer now.</b> Tap Chill');madSave();madHud()};b.hidden=false;Q.shake=10;Q.flash=.35;Q.fc='#ffcf4a';for(let k=0;k<120;k++)Q.fx.push({x:lab.cx,y:lab.y0+40,vx:Math.random()*5-2.5,vy:-Math.random()*3.2,t:80+Math.random()*50,c:TC[k&3],s:1.5+Math.random()*2});chord([0,4,7,12,16,19,24,28],.08);buzz([40,40,40,40,120])}
 function pickInk(k){Q.ink=k;note(0,0,.04,.08);if(lab.hand)lab.hand.k=k;madHud();$('mshelf').querySelector('[aria-pressed=true]')?.scrollIntoView({inline:'nearest',block:'nearest'})}
 // ---- A discovery is the big moment
@@ -3501,28 +3563,49 @@ $('mover').onclick=()=>{if(lab.overload()){Q.shake=16;Q.flash=.4;Q.fc='#ff7ad9';
 const O={amt:0,sig:'',fx:[],flash:0,shake:0,rep:0,evo:0};
 const main=()=>lab&&lab.main;let oneGame=null;
 const AMT=[['Buy 1',()=>1],['Buy 10',()=>10],['To next ×2',k=>nextStep(oneGame.lv(k))-oneGame.lv(k)],['Buy max',k=>Math.max(1,oneGame.most(k))]];
-async function oneSave(){if(!oneGame)return;if(lab?.host)oneGame.g.mad=lab.g;try{await db('put','one',{time:Date.now(),g:oneGame.g,inLab:!!lab?.host});P.bad=0}catch{if(!P.bad++)tip('This browser would not save your game. Keep this page open')}}
+async function oneSave(){if(!oneGame)return;if(lab?.host&&lab.mad)oneGame.g.mad=lab.g;try{await db('put','one',{time:Date.now(),g:oneGame.g,inLab:!!lab?.host});P.bad=0}catch{if(!P.bad++)tip('This browser would not save your game. Keep this page open')}}
 async function startOne(fresh){
  let d=null;if(!fresh)try{d=await db('get','one')}catch{}
  // Things found in the older Mad Scientist stay in the notebook.
- oneGame=new One(d?.g);if(!d)try{const m=await db('get','mad');if(m)oneGame.g.mad={found:m.g.found}}catch{}
+ // The first version had other droppers. Its save is kept under another name.
+ if(d&&d.g.v!==2){try{await db('put','one-old',d)}catch{}d={time:Date.now(),g:{layer:Math.min(4,d.g.layer||0),mad:{found:d.g.mad?.found??[]}},fresh:1}}
+ oneGame=new One(d?.g);if(d?.fresh)oneGame.g.money=oneGame.g.layer?COSTS[0]*oneGame.L.unit*1.5:0;if(!d)try{const m=await db('get','mad');if(m)oneGame.g.mad={found:m.g.found}}catch{}
  const away=d?oneGame.away((Date.now()-d.time)/1000):0;$('home').hidden=true;if(store.get('madsnd',1)&&!snd)sound(true);
  if(d?.inLab&&oneGame.g.paid)enterLab();else showCore();
  if(away)tip(`Your droppers made <b>${money(away)}</b> while you were away`);else if(!d)oneSave()}
 function clearPanels(){for(const k of['news','panel','gbar','mcard','mgift'])$(k).hidden=true;$('tip').hidden=true;Q.gift=null;Q.cards=[];P.pour=false;P.ghost=null}
 function showCore(){
- const o=oneGame;clearPanels();document.body.classList.remove('mad');document.body.classList.add('play','one');lab=o;sim=o.s;sim.holdTime=true;speed=1;pause(false);O.sig='';oneHud();size0();fitOne();setTimeout(()=>{size0();fitOne()},60)}
+ const o=oneGame;clearPanels();document.body.classList.remove('mad','pit');document.body.classList.add('play','one');lab=o;sim=o.s;sim.holdTime=true;speed=1;pause(false);O.sig='';oneHud();size0();fitOne();setTimeout(()=>{size0();fitOne()},60)}
+// Do the step you paid for: dig it up, or make it in the beaker.
 function enterLab(){
- const o=oneGame,n=o.labSet;if(n<0)return showCore();clearPanels();const k=o.g.layer*3+o.g.labs,s={...o.g.mad,money:0,n,up:{pour:Math.min(4,k>>1),luck:Math.min(4,k>>1)}};if(o.g.mad?.n!==n){s.got=null;s.did=[]}
- document.body.classList.remove('one');document.body.classList.add('play','mad');lab=new Mad(s);lab.host=o;o.g.mad=lab.g;o.hand=null;sim=lab.s;speed=1;pause(false);
+ const o=oneGame,q=o.step;if(!q)return showCore();clearPanels();o.hand=null;speed=1;pause(false);
+ if(q.dig){document.body.classList.remove('one','mad');document.body.classList.add('play','pit');lab=new Pit(o);sim=lab.s;O.sig='';pitHud();size0();fitPit();setTimeout(()=>{size0();fitPit()},60);return oneSave()}
+ const id=o.g.layer+'-'+o.g.labs,k=o.g.layer+1,s={...o.g.mad,money:0,id,up:{pour:Math.min(4,k),luck:Math.min(4,k)}};if(o.g.mad?.id!==id){s.got=null;s.did=[]}
+ document.body.classList.remove('one','pit');document.body.classList.add('play','mad');lab=new Mad(s,undefined,o);o.g.mad=lab.g;sim=lab.s;
  Object.assign(Q,{ink:[...lab.set][0],sig:'',shop:'x',gsig:'',isig:'',fx:[],idea:null,ideaAt:0,slow:0});madHud();size0();fitMad();setTimeout(()=>{size0();fitMad()},60);oneSave()}
 function fitOne(){const o=lab,h=view.ch-view.pad;view.z=Math.max(h/sim.H,Math.min(view.cw/(OW+6),h/130));view.x=o.cx-view.cw/view.z/2;view.y=OFY+6-h/view.z;view.fit(sim)}
-// The lab is finished: its droppers are ready.
-function labDone(){
- const o=oneGame,q=lab.now,got=o.lab[2],b=$('mgift');Q.gift=[1];madUp();b.replaceChildren();el(b,'b','',q.name+' finished!');
- if(got.length){el(b,'span','',got.length>1?'New droppers for your Core':'A new dropper for your Core');const r=el(b,'div','gs');for(const k of got){const c=el(r,'div');c.style.cssText='display:grid;justify-items:center;gap:4px;font-size:13px;font-weight:600;min-width:80px';c.append(sw(M[k]));el(c,'span','',nm(k))}}else el(b,'i','','Everything earns ×3');
- const go=el(b,'button','go','Back to the Core');go.onclick=()=>{o.finishLab();o.g.mad={...lab.g,got:null,did:[],n:-1};b.hidden=true;Q.gift=null;showCore();chord([0,5,9,12,17],.06);boom1(.3,8,'#ffcf4a');oneSave()};
- b.hidden=false;Q.shake=10;Q.flash=.35;Q.fc='#ffcf4a';for(let k=0;k<120;k++)Q.fx.push({x:lab.cx,y:lab.y0+40,vx:Math.random()*5-2.5,vy:-Math.random()*3.2,t:80+Math.random()*50,c:TC[k&3],s:1.5+Math.random()*2});chord([0,4,7,12,16,19,24,28],.08);buzz([40,40,40,40,120])}
+// The step is done: its dropper is ready.
+function stepDone(k,line){
+ const o=oneGame,b=$('mgift');Q.gift=[1];b.replaceChildren();el(b,'b','',line);const c=el(b,'div','gs');c.append(sw(M[k]));el(b,'b','',nm(k)+' dropper');el(b,'span','','It pours into the Core for you from now on');
+ const go=el(b,'button','go','Back to the Core');go.onclick=()=>{o.finish();if(lab.mad)o.g.mad={...lab.g,got:null,did:[],id:''};b.hidden=true;Q.gift=null;showCore();chord([0,5,9,12,17],.06);boom1(.3,8,'#ffcf4a');oneSave()};
+ b.hidden=false;chord([0,4,7,12,16,19,24,28],.08);buzz([40,40,40,40,120])}
+function labDone(){madUp();stepDone(oneGame.step.make,'You made it!');Q.shake=10;Q.flash=.35;Q.fc='#ffcf4a';for(let k=0;k<120;k++)Q.fx.push({x:lab.cx,y:lab.y0+40,vx:Math.random()*5-2.5,vy:-Math.random()*3.2,t:80+Math.random()*50,c:TC[k&3],s:1.5+Math.random()*2})}
+// ---- The pit
+const pit=()=>lab&&lab.pit;
+function fitPit(){const h=view.ch-view.pad;view.z=Math.max(h/sim.H,Math.min(view.cw/106,h/150));view.x=lab.cx-view.cw/view.z/2;view.y=lab.y1+8-h/view.z;view.fit(sim)}
+function pitHud(){const o=oneGame;$('ptn').textContent=lab.q.name;$('ptw').textContent=lab.q.why;$('ptb').style.width=lab.part*100+'%';$('ptc').textContent=lab.done?'Got enough!':`${nm(lab.q.dig)}, ${Math.floor(lab.part*100)}%`;$('ptm').textContent=money(o.g.money);if(lab.done&&!lab.told){lab.told=1;pitUp();O.shake=9;setTimeout(()=>{if(pit()&&lab.done)stepDone(lab.q.dig,lab.tree?'That is enough wood!':'You found it!')},650)}}
+function pitDown(e){if(Q.gift||lab.done)return;P.pour=true;pitMove(e)}
+function pitMove(e){if(!P.pour)return;const c=view.cell(e.clientX,e.clientY);lab.hand={x:c[0],y:c[1]-(e.pointerType==='touch'?Math.round(14/view.z):0)}}
+function pitUp(){P.pour=false;if(lab)lab.hand=null}
+function drawPit(){
+ const now=performance.now(),g=view.g,D=view.dpr,z=view.z*D,X=x=>(x-view.x)*z,Y=y=>(y-view.y)*z,R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(X(x),Y(y),w*z+.6,h*z+.6)};g.setTransform(1,0,0,1,0,0);
+ if(O.shake>.2){sim.shake=O.shake*.35;O.shake*=.88}else sim.shake=0;
+ // Rock you have not reached yet stays dark, with a glint now and then where the good stuff is
+ if(!lab.tree){for(let y=0;y<30;y++)for(let x=0;x<24;x++)if(lab.fog[y*24+x])R(lab.x0+x*4,lab.y0+y*4,4,4,(x*7+y*13)%5?'#0d0b16e0':'#14111fe0');
+  for(let k=0;k<lab.veins.length;k++){const u=(now*.001+k*1.7)%3.4;if(u<.7){const[vx,vy]=lab.veins[k],s=Math.sin(u/.7*3.14)*3.2,x=vx+Math.sin(k*9+Math.floor(now/3400))*4;if(lab.fog[Math.floor((vy-lab.y0)/4)*24+Math.floor((x-lab.x0)/4)]){R(x-s,vy-.4,s*2,.8,'#fff6cf');R(x-.4,vy-s,.8,s*2,'#fff6cf')}}}}
+ const got=colr(lab.q.dig);for(const p of lab.bits){g.globalAlpha=Math.min(1,p.t/20);if(p.w){const u=1-p.t/40,hx=lab.cx,hy=view.y+120*D/z;R(p.x+(hx-p.x)*u*u,p.y+(hy-p.y)*u*u,1.6,1.6,got)}else R(p.x,p.y,1,1,'#'+MAT[p.k].col)}g.globalAlpha=1;
+ if(lab.hand&&!lab.done){g.strokeStyle='#ffffff90';g.lineWidth=1.5*D;g.beginPath();g.arc(X(lab.hand.x),Y(lab.hand.y),(5+Math.min(3,oneGame.g.layer))*z,0,7);g.stroke();if(lab.hits){O.shake=Math.max(O.shake,1.6);if(now-Q.note>70){Q.note=now;const w=lab.bits.some(b=>b.w&&b.t>36);note(w?PENTA[Math.min(13,lab.part*13|0)]:-19-Math.random()*4,0,w?.05:.04,w?.12:.05,w?'triangle':'square');if(w)buzz(6)}}}
+ else if(!lab.got&&!lab.done){g.textAlign='center';g.fillStyle='#e9ecffdd';g.font=`600 ${16*D}px system-ui,sans-serif`;g.fillText(lab.tree?'Drag over the trunk to chop':'Drag to dig. Watch for the glint',X(lab.cx),Y(lab.tree?212:lab.y0-9))}}
 function boom1(f,s,c){O.flash=Math.max(O.flash,f);O.shake=Math.max(O.shake,s);O.fc=c}
 function sparks(x,y,n,c,v=1.6){for(let k=0;k<n;k++){const a=Math.random()*6.283,u=.3+Math.random()*v;O.fx.push({x,y,vx:Math.cos(a)*u,vy:Math.sin(a)*u-.5,t:35+Math.random()*40,c:k%4?c:'#fff',s:1+Math.random()*1.5})}}
 const colr=k=>'#'+(MAT[M[k]].col??'cccccc');
@@ -3533,10 +3616,10 @@ function buyOne(k){const o=oneGame,n=AMT[O.amt][1](k),r=o.buy(k,n);if(!r){note(-
 function oneHud(){
  const o=oneGame,g=o.g;$('om').textContent=money(g.money);const r=o.rate*o.power;$('or').textContent=r>0?money(r)+' a second'+(o.fever?'  ×5':''):'';$('ol').textContent=g.layer?`${o.L.name}, everything ×${Math.round(o.core).toLocaleString('en')}`:'';
  // The lab button, or the next layer once every lab is done
- const lb=$('olab'),l=o.lab,show=!!l&&(g.paid||g.labs>0||g.layer>0||o.lv('SAND')>=5)||!l&&!!o.L.evolve;if(lb.hidden===show){lb.hidden=!show}
- if(show){const[b,s]=[lb.querySelector('b'),lb.querySelector('small')],i=lb.querySelector('i'),c=l?l[1]:o.L.evolve,ok=l?g.paid||g.money>=c:o.canEvolve;
-  b.textContent=l?(g.paid?'Back to the lab':'Lab: '+l[0]):'Evolve the Core';s.textContent=l?(g.paid?`${l[0]}, ${g.mad?.n===o.labSet?g.mad.did.length:0} of ${SETS[o.labSet].goals.length} made`:l[2].length?`Mix things to make ${l[2].length} new dropper${l[2].length>1?'s':''}`:'Finish it and everything earns ×3'):`Opens ${LAYERS[g.layer+1].name}. Everything earns ×3`;
-  i.textContent=g.paid&&l?'':money(c);lb.classList.toggle('on',ok&&!!l);lb.classList.toggle('ev',ok&&!l);$('olp').style.width=Math.min(100,g.money/c*100)+'%'}
+ const lb=$('olab'),l=o.step,show=!!l&&(g.paid||g.labs>0||g.layer>0||o.lv('SAND')>=5)||!l&&!!o.L.evolve;if(lb.hidden===show){lb.hidden=!show}
+ if(show){const[b,s]=[lb.querySelector('b'),lb.querySelector('small')],i=lb.querySelector('i'),c=l?o.stepCost:o.L.evolve,ok=l?g.paid||g.money>=c:o.canEvolve;
+  b.textContent=l?l.name:'Enter the '+LAYERS[g.layer+1].name;s.textContent=l?(g.paid&&!o.opening?'Paid. Tap to carry on':l.why):o.L.next;
+  i.textContent=g.paid&&l||!c?'':money(c);lb.classList.toggle('on',ok&&!!l);lb.classList.toggle('ev',ok&&!l);$('olp').style.width=Math.min(100,g.money/c*100)+'%'}
  $('ohd').hidden=o.keys().length<2&&o.lv(o.L.first)<10;
  const keys=o.keys(),sig=keys.join();if(sig!==O.sig){O.sig=sig;$('olist').replaceChildren(...[...keys].reverse().map(k=>{
    const d=document.createElement('div');d.className='dr';d.dataset.k=k;d.append(sw(M[k]));const n=el(d,'div','nm');el(n,'b','','');el(n,'small','','');el(el(n,'em'),'u');const b=el(d,'button','by');el(b,'b','','');el(b,'span','','');
@@ -3546,10 +3629,10 @@ function oneHud(){
   b.textContent=nm(k)+(lv?'  '+lv:'');s.textContent=lv?`${money(o.makes(k))} a second, ×2 at ${nx}`:'New dropper';d.querySelector('u').style.width=(lv-Math.min(lv,pv>100?100+50*Math.floor((lv-100)/50):pv))/(nx-(pv>100?100+50*Math.floor((lv-100)/50):pv))*100+'%';
   y.classList.toggle('ok',g.money>=c);y.firstChild.textContent=money(c);y.lastChild.textContent=lv?'+'+n:'Buy';y.setAttribute('aria-label',`Buy ${nm(k)} for ${money(c)}`)}}
 $('oamt').onclick=()=>{O.amt=(O.amt+1)%AMT.length;$('oamt').textContent=AMT[O.amt][0];note(4,0,.04,.06);oneHud()};
-$('olab').onclick=()=>{const o=oneGame;if(o.lab){if(o.g.paid)return enterLab();if(o.openLab()){chord([0,7,12],.06);enterLab()}else note(-7,0,.03,.07);return}
+$('olab').onclick=()=>{const o=oneGame;if(o.step){if(o.g.paid)return enterLab();if(o.start()){chord([0,7,12],.06);enterLab()}else note(-7,0,.03,.07);return}
  if(!o.canEvolve){note(-7,0,.03,.07);return}
- const b=$('mgift');b.replaceChildren();el(b,'b','','Evolve the Core?');el(b,'span','',`Your ${o.L.name} droppers and money melt into it. From then on everything earns ×3, and you start on ${LAYERS[o.g.layer+1].name}. Your notebook stays.`).style.textAlign='center';const y=el(b,'button','go','Evolve');y.onclick=()=>{b.hidden=true;evolveNow()};const n=el(b,'button','','Not yet');n.style.cssText='height:40px;width:100%;color:var(--dim)';n.onclick=()=>b.hidden=true;b.hidden=false};
-function evolveNow(){const o=oneGame;if(!o.evolve())return;O.evo=150;boom1(.6,18,'#ffffff');for(let k=0;k<5;k++)sparks(o.cx,OFY-8,60,`hsl(${o.L.hue+k*12},95%,70%)`,4.5);chord([0,7,12,16,19,24,28,31],.11,.1);buzz([80,40,80,40,200]);O.sig='';tip(`<b>${o.L.name}.</b> Buy your first ${nm(o.L.first).toLowerCase()} dropper`);oneSave();oneHud()}
+ const b=$('mgift');b.replaceChildren();el(b,'b','',`Enter the ${LAYERS[o.g.layer+1].name}?`);el(b,'span','',`${o.L.next} Your ${o.L.name} droppers and money melt into the Core, and everything earns ×3 from then on.`).style.textAlign='center';const y=el(b,'button','go','Let’s go');y.onclick=()=>{b.hidden=true;evolveNow()};const n=el(b,'button','','Not yet');n.style.cssText='height:40px;width:100%;color:var(--dim)';n.onclick=()=>b.hidden=true;b.hidden=false};
+function evolveNow(){const o=oneGame;if(!o.evolve())return;O.evo=150;boom1(.6,18,'#ffffff');for(let k=0;k<5;k++)sparks(o.cx,OFY-8,60,`hsl(${o.L.hue+k*12},95%,70%)`,4.5);chord([0,7,12,16,19,24,28,31],.11,.1);buzz([80,40,80,40,200]);O.sig='';tip(`<b>Welcome to the ${o.L.name}</b>`);oneSave();oneHud();setTimeout(()=>{if(main()&&oneGame===o&&o.opening)enterLab()},2600)}
 // ---- Touch
 function oneDown(e){if(!$('mgift').hidden)return;const o=oneGame,p=o.golds;
  if(p&&Math.hypot((p.x-view.x)*view.z-e.clientX,(p.y-view.y)*view.z-e.clientY)<44){const r=o.grab();sparks(r.x,r.y,90,'#ffcf4a',3);boom1(.25,9,'#ffcf4a');buzz([30,30,60]);if(r.fever){chord([0,3,6,9,12,15,18,21,24],.05,.1);tip('<b>Gold rush!</b> Everything pays ×5')}else{chord([0,7,12,19,24],.06);o.pops.push({v:r.v,x:Math.max(o.x0+18,Math.min(o.x1-18,r.x)),y:r.y,t:70,big:1})}oneHud();return}
@@ -3577,20 +3660,20 @@ function drawOne(){
  if(O.flash>.01){g.globalAlpha=O.flash;g.fillStyle=O.fc||'#fff';g.fillRect(0,0,view.c.width,view.c.height);g.globalAlpha=1;O.flash*=.87}}
 function oneMenu(b){
  const c=(t,s)=>{const x=el(b,'button','card','');el(x,'b','',t);x.sm=el(x,'small','',s);return x};c('Back to the title','Your game is saved').onclick=()=>{$('dlg').close();home()};
- el(b,'h3','','How to play');const p=el(b,'p');p.style.cssText='margin:0 0 12px;color:var(--dim)';p.textContent=lab.host?'Pick an ingredient, then hold your finger in the beaker. Make everything on the list to finish the lab. The Core button takes you back at any time, and your droppers keep earning.':'Hold your finger to pour by hand. Buy droppers and they pour by themselves. The lab makes new droppers. Tap the golden drops. When every lab in a layer is done, evolve the Core to open the next one.';
+ el(b,'h3','','How to play');const p=el(b,'p');p.style.cssText='margin:0 0 12px;color:var(--dim)';p.textContent=lab.pit?'Drag your finger to dig. The glints show where the good stuff is. The Core button takes you back, and your droppers keep earning.':lab.host?'Pick an ingredient, then hold your finger in the beaker. Make everything on the list to finish the lab. The Core button takes you back at any time, and your droppers keep earning.':'Hold your finger to pour by hand. Buy droppers and they pour by themselves. Dig up raw materials, then make better ones out of them. Each one becomes a dropper. Tap the golden drops. When an age is finished, move on to the next one.';
  if(self.setScreen)sel(b,'Hold the phone','ori',[['portrait','Upright'],['landscape','Sideways']],store.get('screen','portrait'),v=>{store.set('screen',v);setScreen()});
- const r=c('Start this game again','Erases your droppers and labs');r.onclick=()=>{if(!r.dataset.s){r.dataset.s=1;r.sm.textContent='Tap again to erase it';return}$('dlg').close();document.body.classList.remove('mad');startOne(true).then(oneSave)}}
+ const r=c('Start this game again','Erases your droppers and ages');r.onclick=()=>{if(!r.dataset.s){r.dataset.s=1;r.sm.textContent='Tap again to erase it';return}$('dlg').close();document.body.classList.remove('mad','pit');startOne(true).then(oneSave)}}
 // Send the shared hooks here when this game is open.
 {const w={fitPlay,hud,stat,drawPlay,home,startMad,startPlay,startSandbox};
- fitPlay=()=>main()?fitOne():w.fitPlay();hud=()=>main()?oneHud():w.hud();stat=()=>{if(!main())w.stat()};drawPlay=()=>main()?drawOne():w.drawPlay();
- for(const k of['startMad','startPlay','startSandbox']){const f=w[k],g=a=>{oneGame=null;document.body.classList.remove('one');return f(a)};if(k==='startMad')startMad=g;else if(k==='startPlay')startPlay=g;else startSandbox=g}
- home=()=>{w.home();db('get','one').then(d=>{$('hone').querySelector('b').textContent=d?'Continue':'Play';$('hone').querySelector('small').textContent=d?`${LAYERS[d.g.layer]?.name??''}, ${money(d.g.money)}`:'Start with a handful of sand'}).catch(()=>{})};
- const pi={...playInput};playInput.down=e=>main()?oneDown(e):pi.down(e);playInput.move=e=>main()?oneMove(e):pi.move(e);playInput.up=c=>main()?oneUp():pi.up(c)}
-$('hone').onclick=()=>startOne(false);$('mback').onclick=()=>{oneGame.g.mad=lab.g;showCore();oneSave()};
-new ResizeObserver(()=>{if(main())fitOne()}).observe($('dock'));
+ fitPlay=()=>main()?fitOne():pit()?fitPit():w.fitPlay();hud=()=>main()?oneHud():pit()?pitHud():w.hud();stat=()=>{if(!main()&&!pit())w.stat()};drawPlay=()=>main()?drawOne():pit()?drawPit():w.drawPlay();
+ for(const k of['startMad','startPlay','startSandbox']){const f=w[k],g=a=>{oneGame=null;document.body.classList.remove('one','pit');return f(a)};if(k==='startMad')startMad=g;else if(k==='startPlay')startPlay=g;else startSandbox=g}
+ home=()=>{w.home();document.body.classList.remove('pit');db('get','one').then(d=>{$('hone').querySelector('b').textContent=d?'Continue':'Play';$('hone').querySelector('small').textContent=d?`${LAYERS[d.g.layer]?.name??''}, ${money(d.g.money)}`:'Start with a handful of sand'}).catch(()=>{})};
+ const pi={...playInput};playInput.down=e=>main()?oneDown(e):pit()?pitDown(e):pi.down(e);playInput.move=e=>main()?oneMove(e):pit()?pitMove(e):pi.move(e);playInput.up=c=>main()?oneUp():pit()?pitUp():pi.up(c)}
+$('hone').onclick=()=>startOne(false);$('mback').onclick=$('ptx').onclick=()=>{if(lab.mad)oneGame.g.mad=lab.g;showCore();oneSave()};
+new ResizeObserver(()=>{if(main())fitOne();else if(pit())fitPit()}).observe($('dock'));
 home();
 </script>
-<script>const BUILD='2516105b13';</script><script>
+<script>const BUILD='bf1db99793';</script><script>
 'use strict';
 // Only in the installed or hosted version: offline play, the Install button and updates that arrive by themselves.
 let installAsk=null;
