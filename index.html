@@ -51,6 +51,7 @@ body.play #top,body.play #rail,body.play #brush,body.play #dock>*:not(#pdock),bo
 .sh{position:relative;min-width:128px;max-width:190px;min-height:54px;border-radius:10px;background:#6cf0c22b;text-align:left;padding:6px 10px!important;line-height:1.2}.sh b,.sh small{display:block}.sh small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px;color:#c3c7dd}.sh i{font-style:normal;font-weight:700;color:var(--hi);font-size:13px}.sh:disabled{background:#ffffff0d}.sh:disabled i{color:var(--dim)}.sh[aria-pressed=true]{outline:2px solid var(--hi)}.pb{height:54px;padding:0 14px!important;border-radius:10px;background:#ffffff14}
 #news,#panel{position:fixed;left:50%;transform:translateX(-50%);background:#171527f7;border-radius:14px;padding:12px 16px;z-index:3}#news{top:calc(64px + var(--t));width:min(380px,86vw);display:grid;gap:4px;box-shadow:0 0 0 2px #6cf0c255,0 10px 40px #0009}#news b{font-size:18px}#news small{color:var(--hi)}#news span{color:#cfd2e6}#news button{justify-self:end;height:40px;padding:0 18px;border-radius:10px;background:var(--hi);color:#08241b;font-weight:700}
 #panel{transform:none;bottom:calc(74px + var(--b));display:grid;gap:8px;width:236px;padding:12px;background:#171527e8}#panel .sh{flex:1 1 100%;max-width:none}#panel .pb{height:42px;flex:1 1 auto;padding:0 8px!important}body.play #tip{top:calc(62px + var(--t));bottom:auto}body.play #tip{color:var(--ink)}#panel>span{color:#cfd2e6;font-size:13px;max-width:520px}#panel .row{flex-wrap:wrap}
+#gbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(74px + var(--b));display:flex;align-items:center;gap:8px;background:#171527f2;border-radius:14px;padding:8px;z-index:3;white-space:nowrap}#gbar span{padding:0 6px;font-size:13px;color:#cfd2e6}#gbar button{height:44px;padding:0 16px!important;border-radius:10px;font-weight:600}#gbar .ok{background:var(--hi);color:#08241b}
 #home{position:fixed;inset:0;z-index:5;display:grid;place-content:center;justify-items:center;gap:12px;background:radial-gradient(circle at 50% 120%,#1c4a4a,#0a0914 62%)}#home h1{margin:0 0 10px;font-size:64px;letter-spacing:.02em;line-height:1}#home h1 i{font-style:normal;color:var(--hi)}#home .hb{width:260px;padding:14px 18px;border-radius:14px;background:#ffffff14;text-align:left}#home .hb b{display:block;font-size:19px}#home .hb small{color:var(--dim);font-size:13px}#hplay{background:var(--hi)!important;color:#08241b}#hplay small{color:#0d4433!important}#hinst{height:44px;padding:0 20px;border-radius:12px;background:#ffd45e;color:#2b1d00;font-weight:700}#hnew{color:var(--dim);height:36px;padding:0 12px}#home .hr{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 @media(max-width:700px){#pgoal{width:120px}.sh small{display:none}.sh{min-width:92px}}
 @media(orientation:portrait){
@@ -65,6 +66,7 @@ body.play #pdock{flex-direction:column-reverse;align-items:stretch;gap:8px;min-h
 body.play #pdock{min-height:102px;gap:5px}#pshop{min-height:46px;gap:5px}#pshop .sh{min-height:46px;padding:4px 8px!important;border-radius:9px}#pshop .sh b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#pshop .sh small{display:none}#pshop .sh i{font-size:12.5px}
 #pmats{gap:4px}#pmats button{height:46px;font-size:11px;gap:2px;max-width:58px}#pmats canvas{width:34px;height:15px}#pmats svg{width:17px;height:17px}
 #panel{padding:10px;gap:6px;bottom:calc(122px + var(--b))}#panel .sh{flex:1 1 40%;min-height:42px}#panel .sh small{display:none}#panel .pb{height:42px;font-size:13px;flex:1 1 20%}#panel .row>button:not(.sh):not(.pb){height:46px;width:56px}
+#gbar{bottom:calc(120px + var(--b));left:8px;right:8px;transform:none}#gbar span{flex:1}#gbar button{padding:0 12px!important;font-size:13.5px}
 #news{padding:10px 14px}#news b{font-size:16px}#news span{font-size:13.5px}#news button{height:38px}
 #dock{padding:3px 6px calc(5px + var(--b))}#tabs button{height:28px;padding:0 9px;font-size:12.5px}#mats button{width:58px;height:44px;font-size:11px}#mats button canvas{width:36px;height:15px}#rail .ic{width:36px;height:33px}#brush .ic{width:34px;height:33px}#where{font-size:13px}#top{height:40px}}
 </style></head><body>
@@ -77,7 +79,7 @@ body.play #pdock{min-height:102px;gap:5px}#pshop{min-height:46px;gap:5px}#pshop 
 <div id="dock" class="bar"><div id="tabs"></div><div id="mats"></div><div id="pdock"><div id="pmats"></div><div id="pshop"></div></div></div>
 <dialog id="dlg"><div class="hd"><h2 id="dt"></h2><button class="close" id="dx">Close</button></div><div class="bd" id="db"></div></dialog>
 <div id="play"><div id="pcore" class="bar"><span id="pl">1</span><span><span id="pm">$0</span><span id="pr"></span></span></div><div id="pgoal"><span id="pn"></span><div><span id="pbar"></span></div></div><button id="pe" hidden></button></div>
-<div id="news" role="status" hidden></div><div id="panel" hidden></div>
+<div id="news" role="status" hidden></div><div id="panel" hidden></div><div id="gbar" hidden></div>
 <div id="home"><h1>FL<i>U</i>X</h1><div class="hr"><button id="hplay" class="hb"><b>Play</b><small>Start with a handful of sand</small></button><button id="hsand" class="hb"><b>Sandbox</b><small>Every material, no money, no rules</small></button></div><button id="hinst" hidden>Install on this device</button><button id="hnew" hidden>Start again</button></div>
 <div id="boot" hidden>Growing a world…</div>
 <script>
@@ -1727,29 +1729,33 @@ const PRICE={SAND:.2,WSAND:.6,GBEAD:3.2,COAL:.2,KAOLIN:.2,PBEAD:12};
 const LEVELS=[
  {at:0},
  {at:450,name:'Sand hopper',text:'It drops sand for you, so your finger can rest.'},
- {at:2500,name:'Water and the mister',text:'Wet sand is worth three times as much. Put a mister under a hopper.'},
+ {at:2500,name:'Mister',text:'It wets sand, and wet sand pays three times as much. Put it under a hopper.'},
  {at:9000,name:'Energy',text:'Different reactions close together build a combo and pay energy. Spend it on Overdrive.'},
  {at:28000,name:'Kiln',text:'Turns wet sand into glass beads. Put it under a mister.',era:'Discovery'},
- {at:95000,name:'Coal and fire',text:'A hot kiln works up to three times faster. Pour coal in its side trays, then light it.'},
+ {at:95000,name:'Coal',text:'Pick coal, then hold your finger on a kiln. It burns by itself and the kiln runs up to three times faster.'},
  {at:230000,name:'More land and conveyors',text:'Buy the rock beside you and start a second line.'},
- {at:450000,name:'China clay',text:'Set a hopper to clay. A really hot kiln fires it into porcelain.',era:'Industrial'},
+ {at:450000,name:'China clay',text:'Set a hopper to clay. A kiln burning coal fires it into porcelain.',era:'Industrial'},
  {at:900000,name:'That is everything so far',text:'You have reached the end of this build. Keep growing if you like.',end:1}
 ];
-const HAND=[['SAND',1],['WATER',3],['COAL',6],['FIRE',6],['KAOLIN',8]];
+const HAND=[['SAND',1],['COAL',6],['KAOLIN',8]];
 const DEF={
  hopper:{name:'Sand hopper',tip:'Drops sand by itself',lv:2,w:13,h:8,cost:200,grow:3,max:6,rate:20},
- mister:{name:'Mister',tip:'Wets falling sand',lv:3,w:29,tray:7,h:8,cost:1500,grow:3,max:4,rate:45},
- kiln:{name:'Kiln',tip:'Wet sand to glass',lv:5,w:29,tray:7,h:10,cost:9000,grow:3,max:4,rate:30},
+ mister:{name:'Mister',tip:'Wets falling sand',lv:3,w:15,h:8,cost:1500,grow:3,max:4,rate:45},
+ kiln:{name:'Kiln',tip:'Wet sand to glass',lv:5,w:15,h:10,cost:9000,grow:3,max:4,rate:30},
  conveyor:{name:'Conveyor',tip:'Carries things sideways',lv:7,w:30,h:3,cost:3000,grow:1.5,max:8,rate:0}
 };
 const LANDS=[{w:170},{w:290,cost:90000},{w:430,cost:400000}];
 const LABH=320,TOP=48; // tall enough to fill an upright phone; machines stay clear of the money at the top
+const g60=L=>L.g.time%60===0;
 class Lab{
  constructor(sim,save){
   this.s=sim??Lab.world();const s=this.s;this.cx=s.W>>1;this.fy=s.H-15;
   // Labs from before the room grew taller: keep every machine at the same height above the Core.
   if(save&&(save.h??132)!==s.H){const d=s.H-(save.h??132);save={...save,mach:(save.mach||[]).map(m=>({...m,y:m.y+d}))}}
-  this.g={v:1,money:0,earned:0,lv:1,energy:0,pour:0,land:0,mach:[],steady:0,time:0,sold:0,seen:[],...save,h:s.H};
+  // Version 1 had side trays on two machines. Take them off without shifting the machine itself.
+  if(save&&(save.v??1)<2){save={...save,v:2,mach:(save.mach||[]).map(m=>m.k==='mister'||m.k==='kiln'?{...m,x:m.x+7}:m)};
+   for(let i=0;i<s.n;i++){const t=s.m[i];if(t===M.CASE||t===M.CONVR||t===M.CONVL){s.m[i]=0;s.f[i]=0;s.T[i]=20}}s.wakeAll()}
+  this.g={v:2,money:0,earned:0,lv:1,energy:0,pour:0,land:0,mach:[],steady:0,time:0,sold:0,seen:[],...save,h:s.H};
   this.rate=this.g.steady;this.sec=0;this.quietT=0;this.hand=null;this.combo=[];this.over=0;this.pops=[];this.news=[];this.cool={};this.acc=0;this.shine=0;
   s.on=(e,i)=>this.event(e,i);for(const m of this.g.mach)this.init(m)
  }
@@ -1785,12 +1791,15 @@ class Lab{
  upgrade(m){const c=this.upCost(m);if(this.g.money<c||m.lv>=8||!DEF[m.k].rate)return false;this.g.money-=c;m.paid+=c;m.lv++;return true}
  sell(m){this.clear(m);this.g.money+=m.paid;this.g.mach.splice(this.g.mach.indexOf(m),1)}
  flip(m){m.dir=-m.dir;this.stamp(m)}
- // The side trays are left out, so you can pour straight into them.
- at(x,y){return this.g.mach.find(m=>x>=m.x-1+(DEF[m.k].tray+2||0)&&x<=m.x+DEF[m.k].w-(DEF[m.k].tray+2||0)&&y>=m.y-3&&y<=m.y+DEF[m.k].h)}
- init(m){Object.defineProperties(m,{q:{value:[],writable:true},t:{value:0,writable:true},heat:{value:20,writable:true},wet:{value:0,writable:true},busy:{value:0,writable:true}});this.stamp(m)}
- cells(m,f){const d=DEF[m.k],s=this.s,T=d.tray||0;for(let y=0;y<d.h;y++)for(let x=T;x<d.w-T;x++)f(s.i(m.x+x,m.y+y));
-  if(T){for(let y=1;y<=2;y++){f(s.i(m.x+T,m.y-y));f(s.i(m.x+d.w-1-T,m.y-y))}
-   for(let x=0;x<T;x++){f(s.i(m.x+x,m.y+d.h-1));f(s.i(m.x+d.w-1-x,m.y+d.h-1))}for(let y=2;y<=6;y++){f(s.i(m.x,m.y+d.h-y));f(s.i(m.x+d.w-1,m.y+d.h-y))}}}
+ at(x,y,pad=2){return this.g.mach.find(m=>x>=m.x-pad&&x<=m.x+DEF[m.k].w+pad&&y>=m.y-2-pad&&y<=m.y+DEF[m.k].h+pad)}
+ // Pull a machine onto the centre line of the Core or of another machine when it is close.
+ line(k,x,skip){const w=DEF[k].w>>1,c=x+w;let best=null,d=7;for(const t of[this.cx,...this.g.mach.filter(m=>m!==skip&&m.k!=='conveyor').map(m=>m.x+(DEF[m.k].w>>1))])if(Math.abs(t-c)<d){d=Math.abs(t-c);best=t}return best}
+ // A sensible first spot: hoppers up high, everything else just under the lowest machine of the line that lacks one.
+ suggest(k){const d=DEF[k],c=x=>x-(d.w>>1);let x=this.cx,y=this.fy-230;if(k==='hopper'){const free=[0,-50,50].find(o=>!this.g.mach.some(m=>Math.abs(m.x+(DEF[m.k].w>>1)-this.cx-o)<14));x+=free??0}
+  else if(k!=='conveyor'){const need=k==='kiln'?'mister':'hopper',cen=m=>m.x+(DEF[m.k].w>>1),l=this.g.mach.find(m=>m.k===need&&!this.g.mach.some(q=>q.k===k&&Math.abs(cen(q)-cen(m))<10))??this.g.mach.find(m=>m.k===need);if(l){x=cen(l);y=l.y+DEF[need].h+34}else y=this.fy-120}
+  else y=this.fy-30;return this.snap(k,c(x),Math.round(y))}
+ init(m){Object.defineProperties(m,{q:{value:[],writable:true},t:{value:0,writable:true},heat:{value:20,writable:true},fuel:{value:0,writable:true},busy:{value:0,writable:true}});this.stamp(m)}
+ cells(m,f){const d=DEF[m.k],s=this.s;for(let y=0;y<d.h;y++)for(let x=0;x<d.w;x++)f(s.i(m.x+x,m.y+y));if(m.k==='mister'||m.k==='kiln')for(let y=1;y<=2;y++){f(s.i(m.x,m.y-y));f(s.i(m.x+d.w-1,m.y-y))}}
  stamp(m){const s=this.s,t=m.k==='conveyor'?(m.dir>0?M.CONVR:M.CONVL):M.CASE;this.cells(m,i=>{if(s.m[i]!==t){s.put(i,t);s.f[i]=ANCHOR}})}
  clear(m){const s=this.s;this.cells(m,i=>s.put(i,0))}
  event(e){const v={'Combustion':2,'Boiling':2,'Wet sand':1,'Smothered fire':1,'Drying out':2,'Molten glass':4,'Charcoal':2}[e];if(v)this.react(e,v)}
@@ -1803,6 +1812,8 @@ class Lab{
   const s=this.s,g=this.g,W=s.W;g.time++;if(this.over)this.over--;this.shine*=.97;
   // The Core swallows whatever reaches it and pays for what has a price.
   for(let y=5;y<9;y++)for(let x=this.cx-22+y;x<=this.cx+22-y;x++){const i=s.i(x,this.fy+y),t=s.m[i];if(!t||KD[t]===1)continue;const p=PRICE[MAT[t].key];s.put(i,0);if(p){this.earn(p,x);g.sold++}}
+  // Whatever lands on the floor is drawn along it to the Core, so nothing is wasted.
+  for(let y=1;y<=12;y++){const r=s.i(0,this.fy-y);for(const d of[1,-1])for(let x=this.cx-d*20,e=d>0?this.x0:this.x1-1;d>0?x>=e:x<=e;x-=d){const i=r+x,t=s.m[i];if(t&&KD[t]>=2&&KD[t]<4&&s.m[i+d]===0&&(y===1||s.m[i+W]!==0))s.swap(i,i+d)}}
   // Your finger
   if(this.hand){this.quietT=g.time;const h=this.hand,t=M[h.mat];
    if(h.erase){for(let y=-4;y<=4;y++)for(let x=-4;x<=4;x++){if(x*x+y*y>17)continue;const X=h.x+x,Y=h.y+y;if(X<1||Y<1||X>=W-1||Y>=s.H-1)continue;const i=s.i(X,Y),u=s.m[i];if(u&&KD[u]>=2)s.put(i,0)}}
@@ -1818,19 +1829,22 @@ class Lab{
  run(m){
   const s=this.s,d=DEF[m.k],mid=m.x+(d.w>>1),oy=m.y+d.h;if(!d.rate)return;
   const emit=t=>{for(let k=0;k<7;k++){const i=s.i(mid-2+(rnd()*5|0),oy+(k>3?1:0));if(s.m[i]===0||KD[s.m[i]]>=4){s.put(i,t);s.vy[i]=2;return true}}return false};
-  if(m.k==='hopper'){m.t+=this.rateOf(m)/60;while(m.t>=1){if(!emit(M[m.mat])){m.t=Math.min(m.t,4);break}m.t--;m.busy=20}if(m.busy)m.busy--;return}
+  if(m.k==='hopper'){m.t+=this.rateOf(m)/60;while(m.t>=1){if(!emit(M[m.mat])){m.t=Math.min(m.t,4);break}m.t--;m.busy=20}if(m.busy)m.busy--;
+   // Anything landing on a hopper goes straight through, so a coal hopper can sit under a sand hopper.
+   for(let k=0;k<14&&m.q.length<48;k++){const i=s.i(m.x+(rnd()*d.w|0),m.y-1),t=s.m[i];if(t&&KD[t]>=2&&KD[t]<4){m.q.push(t);s.put(i,0)}}
+   for(let k=0;k<5&&m.q.length;k++)if(emit(m.q[0]))m.q.shift();else break;return}
   // Take grains off the top.
-  if(m.q.length<48)for(let k=0;k<14;k++){const i=s.i(m.x+d.tray+1+(rnd()*(d.w-2-2*d.tray)|0),m.y-1),t=s.m[i];if(t&&KD[t]>=2&&KD[t]<4&&m.q.length<48){m.q.push(t);s.put(i,0)}}
-  // Feel the surroundings: water helps a mister, heat helps a kiln.
-  const q=1+(rnd()*(d.tray-1)|0),p=s.i(rnd()<.5?m.x+q:m.x+d.w-1-q,m.y+d.h-2-(rnd()*4|0));
-  if(m.k==='kiln')m.heat+=(Math.max(20,s.T[p])-m.heat)*(s.T[p]>m.heat?.012:.003);else m.wet+=((WET[s.m[p]]?1:0)-m.wet)*.01;
+  if(m.q.length<48)for(let k=0;k<14;k++){const i=s.i(m.x+1+(rnd()*(d.w-2)|0),m.y-1),t=s.m[i];if(t&&KD[t]>=2&&KD[t]<4&&m.q.length<48){m.q.push(t);s.put(i,0)}}
+  // Coal that lands in a kiln is its fuel. Once the box is full, the rest falls through.
+  if(m.k==='kiln'){for(let k=m.q.length-1;k>=0;k--)if(m.q[k]===M.COAL&&m.fuel<1800){m.fuel+=14;m.q.splice(k,1)}
+   if(m.fuel>0){m.fuel--;if(g60(this))this.react('Coal burning',2)}m.heat+=((m.fuel>0?640:20)-m.heat)*(m.fuel>0?.012:.004)}
   m.t=Math.min(14,m.t+this.rateOf(m)*this.boost(m)/60);if(m.busy)m.busy--;
   while(m.q.length){const t=m.q[0];let o=t,c=.25,ev='',v=0;
    if(m.k==='mister'&&t===M.SAND){o=M.WSAND;c=1;ev='Misted sand';v=1}
    else if(m.k==='kiln'){if(t===M.WSAND){o=M.GBEAD;c=1;ev='Fired glass';v=2}else if(t===M.KAOLIN){if(m.heat>240){o=M.PBEAD;c=1.6;ev='Fired porcelain';v=5}}}
    if(m.t<c||!emit(o))break;m.t-=c;m.q.shift();if(ev){m.busy=20;this.react(ev,v)}}
  }
- boost(m){return m.k==='kiln'?1+Math.max(0,Math.min(2,(m.heat-60)/260)):m.k==='mister'?1+Math.min(1,m.wet*2.5):1}
+ boost(m){return m.k==='kiln'?1+Math.max(0,Math.min(2,(m.heat-60)/260)):1}
  // Money earned while away: half the steady rate, for up to 12 hours. Always the same rule.
  away(sec){const v=Math.floor(this.g.steady*.5*Math.max(0,Math.min(43200,sec)));if(sec>60&&v>0){this.g.money+=v;this.g.earned+=v;const g=this.g;while(LEVELS[g.lv]&&g.earned>=LEVELS[g.lv].at){g.lv++;this.news.push(LEVELS[g.lv-1])}return v}return 0}
 }
@@ -2064,7 +2078,7 @@ function bookMenu(){const all=Object.keys(DISC);open(`Discoveries, ${found.size}
 function sel(b,label,id,opts,val,fn){const r=el(b,'label','rowl');el(r,'span','',label);const s=el(r,'select');s.id=id;for(const[v,n]of opts)s.add(new Option(n,v));s.value=val;s.onchange=()=>fn(s.value)}
 function setMenu(){open('Settings',b=>{
  if(self.setScreen)sel(b,'Hold the phone','ori',[['portrait','Upright'],['landscape','Sideways']],store.get('screen','portrait'),v=>{store.set('screen',v);setScreen()});
- const t=el(b,'button','card','');el(t,'b','','Back to the title');el(t,'small','','Your game is saved');t.onclick=()=>{$('dlg').close();home()};if(lab){el(b,'h3','','How to play');const p=el(b,'p');p.style.cssText='margin:0;color:var(--dim)';p.textContent='Hold to pour. Tap a machine to upgrade, move or sell it. Selling gives back everything you paid. Two fingers move and zoom.';
+ const t=el(b,'button','card','');el(t,'b','','Back to the title');el(t,'small','','Your game is saved');t.onclick=()=>{$('dlg').close();home()};if(lab){el(b,'h3','','How to play');const p=el(b,'p');p.style.cssText='margin:0;color:var(--dim)';p.textContent='Hold to pour. Drag a machine to move it. Tap it to upgrade or sell it. Selling gives back everything you paid. Two fingers move and zoom.';
   el(b,'h3','','Move your game to another device');const c=el(b,'button','card','');el(c,'b','','Copy my game');const cs=el(c,'small','','Then paste it into FLUX on the other device');c.onclick=async()=>{try{await navigator.clipboard.writeText(gameCode());cs.textContent='Copied'}catch{cs.textContent='Copying is blocked here'}};
   const i=el(b,'input');i.id='code';i.placeholder='Paste a game here';i.setAttribute('aria-label','Paste a game');i.autocomplete='off';const u=el(b,'button','card','');el(u,'b','','Use the pasted game');const us=el(u,'small','','Replaces the game you have now');u.onclick=()=>{if(!useCode(i.value))us.textContent='That is not a FLUX game code';else $('dlg').close()};return}
  sel(b,'Speed','spd',[[.25,'Quarter'],[.5,'Half'],[1,'Normal'],[2,'Double']],speed,v=>speed=+v);
@@ -2099,7 +2113,7 @@ const C=$('c');
 C.oncontextmenu=e=>e.preventDefault();
 C.onpointerdown=e=>{
  e.preventDefault();try{C.setPointerCapture(e.pointerId)}catch{}pts.set(e.pointerId,[e.clientX,e.clientY]);if(audio)audio.resume();
- if(pts.size===2){if(lab)playInput.up();else if(pen&&pen.fresh){doUndo()}pen=null;const[p,q]=[...pts.values()];pinch={d:Math.hypot(p[0]-q[0],p[1]-q[1]),x:(p[0]+q[0])/2,y:(p[1]+q[1])/2};return}
+ if(pts.size===2){if(lab)playInput.up(true);else if(pen&&pen.fresh){doUndo()}pen=null;const[p,q]=[...pts.values()];pinch={d:Math.hypot(p[0]-q[0],p[1]-q[1]),x:(p[0]+q[0])/2,y:(p[1]+q[1])/2};return}
  if(pts.size>2)return;
  if(lab){playInput.down(e);return}
  if(tool==='pan'||e.button===1||space){pen={pan:true,p:[e.clientX,e.clientY]};return}
@@ -2111,7 +2125,7 @@ C.onpointermove=e=>{
  if(lab){playInput.move(e);return}
  if(!pen)return;if(pen.pan){view.x-=(e.clientX-pen.p[0])/view.z;view.y-=(e.clientY-pen.p[1])/view.z;view.fit(sim);pen.p=[e.clientX,e.clientY];return}
  const c=view.cell(e.clientX,e.clientY);stroke(pen.c,c,pen.alt);pen.c=c;if(performance.now()-pen.t>140)pen.fresh=false};
-C.onpointerup=C.onpointercancel=e=>{if(lab)playInput.up();pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(!pts.size)pen=null;if(e.pointerType==='touch')hover=null};
+C.onpointerup=C.onpointercancel=e=>{if(lab)playInput.up(e.type==='pointercancel');pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(!pts.size)pen=null;if(e.pointerType==='touch')hover=null};
 C.onpointerleave=e=>{if(!pen)hover=null};
 C.addEventListener('wheel',e=>{e.preventDefault();if(e.shiftKey)setSize(size+(e.deltaY+e.deltaX<0?2:-2));else view.zoomAt(sim,e.clientX,e.clientY,e.deltaY<0?1.15:1/1.15)},{passive:false});
 const held=new Set();
@@ -2172,14 +2186,14 @@ async function startPlay(fresh){
  let d=null;if(!fresh)try{d=await db('get','lab')}catch{}
  let away=0;try{lab=d?openLab(d):new Lab()}catch{lab=new Lab()}
  if(d)away=lab.away((Date.now()-d.time)/1000);
- $('home').hidden=true;document.body.classList.add('play');sim=lab.s;sim.holdTime=true;pause(false);speed=1;P.ghost=null;P.erase=false;P.ink='SAND';P.sig='';P.queue=[];$('news').hidden=true;$('panel').hidden=true;
+ $('home').hidden=true;document.body.classList.add('play');sim=lab.s;sim.holdTime=true;pause(false);speed=1;P.ghost=null;ghostBar();P.erase=false;P.ink='SAND';P.sig='';P.queue=[];$('news').hidden=true;$('panel').hidden=true;
  hud();size0();fitPlay();
  if(away)card1('Welcome back',`Your machines earned ${money(away)} while you were away.`);else if(!d)tip('Hold your finger over the glowing Core to pour sand into it')}
 // A short text that holds the machines, money and Core, but not loose sand.
 const slim=()=>{const{mach,...g}=lab.g;return{...g,mach:mach.map(m=>({k:m.k,x:m.x,y:m.y,lv:m.lv,paid:m.paid,mat:m.mat,dir:m.dir}))}};
 const gameCode=()=>'FLUX1.'+btoa(JSON.stringify(slim()));
 function useCode(c){try{const m=/^FLUX1\.([\w+/=]+)$/.exec(c.trim()),g=JSON.parse(atob(m[1])),n=v=>Number.isFinite(v)&&v>=0;
-  if(g.v!==1||![g.money,g.earned,g.energy,g.steady].every(n)||!LEVELS[g.lv-1]||!LANDS[g.land]||!Array.isArray(g.mach)||!g.mach.every(q=>DEF[q.k]&&n(q.x)&&n(q.y)&&q.lv>=1&&q.lv<=8&&M[q.mat]))return false;
+  if(![1,2].includes(g.v)||![g.money,g.earned,g.energy,g.steady].every(n)||!LEVELS[g.lv-1]||!LANDS[g.land]||!Array.isArray(g.mach)||!g.mach.every(q=>DEF[q.k]&&n(q.x)&&n(q.y)&&q.lv>=1&&q.lv<=8&&M[q.mat]))return false;
   const w=Lab.world();Lab.dig(w,LANDS[g.land].w);lab=new Lab(w,g);sim=lab.s;P.sig='';$('panel').hidden=true;hud();fitPlay();saveLab();tip('Your game is here');return true}catch{return false}}
 function startSandbox(){lab=null;document.body.classList.remove('play');$('home').hidden=true;$('news').hidden=true;$('panel').hidden=true;pause(false);
  boot('Growing a world…',async()=>{let d=null;try{d=await db('get','auto')}catch{}try{use(d?unpackSim(d):buildScene('world'))}catch{use(buildScene('world'))}size0();tip('Draw with one finger. <b>Two fingers</b> move and zoom.')})}
@@ -2195,10 +2209,10 @@ function hud(){
  $('pe').hidden=g.lv<4;if(g.lv>=4){$('pe').disabled=!lab.over&&g.energy<60;$('pe').classList.toggle('on',!!lab.over);$('pe').textContent=lab.over?`Overdrive ${Math.ceil(lab.over/60)}s`:g.energy<60?`Energy ${g.energy|0} of 60`:'Overdrive ready'}
  const mats=lab.mats(),shop=lab.shop(),sig=[mats,P.ink,P.erase,g.lv>1,P.ghost?.k,shop.map(s=>s.k+s.cost+(g.money>=s.cost))].join();
  if(sig!==P.sig){P.sig=sig;
-  $('pmats').replaceChildren(...mats.map(k=>{const b=matBtn(MAT[M[k]],()=>{P.ink=k;P.erase=false;P.ghost=null;hud()});b.setAttribute('aria-pressed',P.ink===k&&!P.erase);return b}));
-  if(g.lv>1){const b=document.createElement('button');b.innerHTML=icon('erase')+'Clean up';b.className='er';b.setAttribute('aria-pressed',P.erase);b.onclick=()=>{P.erase=!P.erase;P.ghost=null;hud()};$('pmats').append(b)}
+  $('pmats').replaceChildren(...mats.map(k=>{const b=matBtn(MAT[M[k]],()=>{P.ink=k;P.erase=false;P.ghost=null;ghostBar();hud()});b.setAttribute('aria-pressed',P.ink===k&&!P.erase);return b}));
+  if(g.lv>1){const b=document.createElement('button');b.innerHTML=icon('erase')+'Clean up';b.className='er';b.setAttribute('aria-pressed',P.erase);b.onclick=()=>{P.erase=!P.erase;P.ghost=null;ghostBar();hud()};$('pmats').append(b)}
   $('pshop').replaceChildren(...shop.map(s=>{const b=document.createElement('button');b.className='sh';const c=s.k==='hopper'&&!s.n&&g.lv>1?' new':'';b.className+=c;el(b,'b','',s.name);el(b,'small','',s.tip);el(b,'i','',money(s.cost));b.disabled=g.money<s.cost;if(P.ghost?.k===s.k)b.setAttribute('aria-pressed',true);
-   b.onclick=()=>{if(DEF[s.k]){P.ghost=P.ghost?.k===s.k?null:{k:s.k};$('panel').hidden=true;if(P.ghost)tip(s.n?'Tap where it should go':{hopper:'Tap above the Core to place it',mister:'Tap under your hopper to place it',kiln:'Tap under your mister to place it'}[s.k]||'Tap where it should go')}else if(lab.buy(s.k)){blip(520);if(s.k==='land'){fitPlay();tip('Drag with two fingers to look around')}}hud()};return b}))}
+   b.onclick=()=>{if(DEF[s.k]){if(P.ghost?.k===s.k){P.ghost=null;ghostBar()}else newGhost(s.k)}else if(lab.buy(s.k)){blip(520);if(s.k==='land'){fitPlay();tip('Drag with two fingers to look around')}}hud()};return b}))}
  if(lab.news.length){P.queue.push(...lab.news.splice(0));blip(740);if($('news').hidden)next()}}
 function blip(f){if(!snd||!audio)return;const t=audio.currentTime,o=audio.createOscillator(),g=audio.createGain();o.type='triangle';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.5,t+.09);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.23)}
 // Tapping a machine shows what it is doing and the few things you can change.
@@ -2207,15 +2221,29 @@ function panel(m){const p=$('panel'),d=DEF[m.k];p.replaceChildren();p.hidden=fal
  if(m.k==='hopper'&&lab.g.lv>=6)for(const k of['SAND','COAL','KAOLIN'])if(lab.mats().includes(k)){const b=matBtn(MAT[M[k]],()=>{m.mat=k;panel(m)});b.setAttribute('aria-pressed',m.mat===k);r.append(b)}
  if(d.rate&&m.lv<8){const b=el(r,'button','sh','');el(b,'b','','Upgrade');el(b,'small','','40% faster');el(b,'i','',money(lab.upCost(m)));P.up=b;b.onclick=()=>{if(lab.upgrade(m)){blip(600);panel(m);hud()}}}else P.up=null;
  if(m.k==='conveyor'){const b=el(r,'button','pb','Turn around');b.onclick=()=>lab.flip(m)}
- const a=el(r,'button','pb','Move');a.onclick=()=>{P.ghost={k:m.k,m};p.hidden=true;tip('Tap the new spot');hud()};const c=el(r,'button','pb','Sell for '+money(m.paid));c.onclick=()=>{lab.sell(m);p.hidden=true;hud()};const x=el(r,'button','pb','Close');x.onclick=()=>p.hidden=true;stat()}
-function stat(){const m=P.sel;if($('panel').hidden||!m)return;const b=lab.boost(m),n=lab.rateOf(m)*b;P.stat.textContent=m.k==='hopper'?`${Math.round(n)} grains a second`:m.k==='mister'?`Up to ${Math.round(n)} grains a second.`+(b>1.05?` Running ${b.toFixed(1)} times faster, it is wet.`:' Fill its side trays with water to double it.'):m.k==='kiln'?`Up to ${Math.round(n)} grains a second at ${m.heat|0} °C.`+(lab.g.lv<6?'':b>1.05?` Running ${b.toFixed(1)} times faster.`:' Burn coal in its side trays to speed it up.')+(lab.g.lv>=8&&m.heat<=240?' Clay needs 240 °C.':''):'Loose things ride along the top.';if(P.up)P.up.disabled=lab.g.money<lab.upCost(m)}
+ const c=el(r,'button','pb','Sell for '+money(m.paid));c.onclick=()=>{lab.sell(m);p.hidden=true;hud()};const x=el(r,'button','pb','Close');x.onclick=()=>p.hidden=true;stat()}
+function stat(){const m=P.sel;if($('panel').hidden||!m)return;const b=lab.boost(m),n=lab.rateOf(m)*b;P.stat.textContent=m.k==='hopper'?`${Math.round(n)} grains a second`:m.k==='mister'?`Wets up to ${Math.round(n)} grains a second`:m.k==='kiln'?`Fires up to ${Math.round(n)} grains a second.`+(lab.g.lv<6?'':m.fuel>0?` Coal for ${Math.ceil(m.fuel/60)} s, ${b.toFixed(1)} times faster.`:' Pick coal, then hold your finger on it to speed it up.'):'Loose things ride along the top.';if(P.up)P.up.disabled=lab.g.money<lab.upCost(m)}
+// Touch: drag a machine to move it, tap it to open it, drag anywhere else to pour.
+// A new machine appears as a ghost. Drag it from anywhere on it, or tap a spot, then press the tick.
+const reach=e=>e.pointerType==='touch'?Math.max(2,Math.round(14/view.z)):2;
+function aim(c){const g=P.ghost,d=DEF[g.k];let x=c[0]-g.ox,y=c[1]-g.oy;x=Math.max(lab.x0,Math.min(lab.x1-d.w,x));y=Math.max(TOP,Math.min(lab.fy-2-d.h,y));
+ const l=lab.line(g.k,x,g.m);g.guide=l;if(l!==null)x=l-(d.w>>1);const o=lab.fits(g.k,x,y,g.m)?[x,y]:lab.snap(g.k,x,y,g.m);if(o){g.x=o[0];g.y=o[1]}g.bad=!o}
+function newGhost(k){const o=lab.suggest(k);if(!o){tip('There is no room. Move or sell something first');return}P.ghost={k,x:o[0],y:o[1],ox:DEF[k].w>>1,oy:DEF[k].h>>1,guide:null};$('panel').hidden=true;
+ // Bring the ghost into view.
+ const sy=(o[1]-view.y)*view.z;if(sy<120||sy>view.ch-view.pad-60){view.y=o[1]-(view.ch-view.pad)*.45/view.z;view.fit(sim)}ghostBar()}
+function ghostBar(){const b=$('gbar'),g=P.ghost;b.hidden=!g||!!g.m;if(b.hidden)return;b.replaceChildren();el(b,'span','','Drag it into place');const n=el(b,'button','pb','Cancel');n.onclick=()=>{P.ghost=null;ghostBar();hud()};const y=el(b,'button','ok','Place for '+money(lab.cost(g.k)));y.onclick=()=>{if(lab.place(g.k,g.x,g.y)){blip(440);navigator.vibrate?.(12)}else tip('Not enough money yet');P.ghost=null;ghostBar();hud()}}
 const playInput={
- down(e){const c=view.cell(e.clientX,e.clientY);if(P.ghost){const d=DEF[P.ghost.k],o=lab.snap(P.ghost.k,c[0]-(d.w>>1),c[1]-(d.h>>1),P.ghost.m);
-   if(!o){tip('There is no room there');return}if(P.ghost.m)lab.move(P.ghost.m,...o);else if(!lab.place(P.ghost.k,...o))tip('Not enough money yet');blip(440);P.ghost=null;hud();return}
-  const m=lab.at(...c);if(m&&!P.erase&&!(P.ink!=='SAND'&&P.ink!=='KAOLIN'&&m!==P.sel&&0)){panel(m);return}
+ down(e){const c=view.cell(e.clientX,e.clientY),r=reach(e);P.from=[e.clientX,e.clientY];
+  if(P.ghost){const g=P.ghost,d=DEF[g.k];if(c[0]>=g.x-r-3&&c[0]<=g.x+d.w+r+3&&c[1]>=g.y-r-3&&c[1]<=g.y+d.h+r+3){g.ox=c[0]-g.x;g.oy=c[1]-g.y}else{g.ox=d.w>>1;g.oy=d.h>>1;aim(c)}P.hold=true;return}
+  const m=!P.erase&&lab.at(...c,r);if(m){P.grab=m;clearTimeout(P.feedT);if(m.k==='kiln'&&P.ink==='COAL')P.feedT=setTimeout(()=>{if(P.grab!==m||P.ghost)return;P.grab=null;P.feed=true;lab.hand={x:m.x+(DEF.kiln.w>>1),y:m.y-8,mat:'COAL'}},220);return}
   $('panel').hidden=true;P.pour=true;this.move(e)},
- move(e){const c=view.cell(e.clientX,e.clientY);P.at=c;if(P.pour)lab.hand={x:c[0],y:c[1],mat:P.ink,erase:P.erase}},
- up(){P.pour=false;lab.hand=null}
+ move(e){const c=view.cell(e.clientX,e.clientY);P.at=c;
+  if(P.grab&&!P.ghost&&Math.hypot(e.clientX-P.from[0],e.clientY-P.from[1])>9){const m=P.grab,f=view.cell(...P.from);P.ghost={k:m.k,m,x:m.x,y:m.y,ox:f[0]-m.x,oy:f[1]-m.y,guide:null};P.hold=true;$('panel').hidden=true;navigator.vibrate?.(8)}
+  if(P.ghost&&P.hold){aim(c);return}
+  if(P.pour)lab.hand={x:c[0],y:c[1],mat:P.ink,erase:P.erase}},
+ up(cancel){clearTimeout(P.feedT);P.feed=false;P.pour=false;lab.hand=null;const g=P.ghost;
+  if(g?.m){if(!cancel&&!g.bad&&(g.x!==g.m.x||g.y!==g.m.y)){lab.move(g.m,g.x,g.y);blip(440);navigator.vibrate?.(12)}P.ghost=null}else if(P.grab&&!P.ghost&&!cancel)panel(P.grab);
+  P.grab=null;P.hold=false}
 };
 // Machines, the Core and floating money, drawn over the pixels.
 function drawPlay(){
@@ -2225,17 +2253,18 @@ function drawPlay(){
  const gr=g.createRadialGradient(X(cx),Y(cy),0,X(cx),Y(cy),z*(18+lab.shine*14));gr.addColorStop(0,`hsla(${H},90%,70%,${.5+lab.shine*.4})`);gr.addColorStop(1,`hsla(${H},90%,60%,0)`);g.fillStyle=gr;g.fillRect(X(cx-34),Y(cy-30),z*68,z*46);
  const n=Math.min(8,3+(lv>>1))*2;for(let k=0;k<n;k++){const a=k/n*6.283+t*.012,b=(k+1)/n*6.283+t*.012,ra=s*(k%2?1:.72),rb=s*(k%2?.72:1);g.fillStyle=`hsl(${H+(k%3)*10},85%,${52+(k*37%30)+lab.shine*12}%)`;g.beginPath();g.moveTo(X(cx),Y(cy));g.lineTo(X(cx+Math.cos(a)*ra*1.25),Y(cy+Math.sin(a)*ra));g.lineTo(X(cx+Math.cos(b)*rb*1.25),Y(cy+Math.sin(b)*rb));g.fill()}
  for(const m of lab.g.mach)body(m.k,m.x,m.y,m);
- function body(k,x,y,m){const d=DEF[k];let w=d.w,h=d.h;
+ function body(k,x,y,m){if(m&&P.ghost?.m===m)g.globalAlpha=.3;bodyIn(k,x,y,m);if(m&&P.ghost?.m===m)g.globalAlpha=1}
+ function bodyIn(k,x,y,m){const d=DEF[k];let w=d.w,h=d.h;
   if(k==='conveyor'){if(!m)R(x,y,w,h,'#8a93a8aa');for(let q=0;q<w;q+=5){const o=((q+(m?m.dir:1)*t*.25)%w+w)%w;R(x+o,y,Math.min(2,w-o),1,'#cfd6e6')}return}
   const c={hopper:['#c79a4e','#8d6630'],mister:['#4c9ed6','#2b6796'],kiln:['#c4633f','#83392a']}[k];
-  if(d.tray){const T=d.tray;for(const e of[0,1]){R(e?x+w-T:x,y+h-1,T,1,c[1]);R(e?x+w-1:x,y+h-6,1,6,c[0])}x+=T;w-=2*T}
   R(x,y,w,h,c[1]);R(x,y,w,1,c[0]);R(x+1,y+1,w-2,h-3,c[0]);R(x+2,y+2,w-4,h-5,'#1a1826');
   if(k!=='hopper'){R(x,y-2,1,2,c[0]);R(x+w-1,y-2,1,2,c[0])}R(x+(w>>1)-2,y+h-1,5,1,'#0d0c14');const on=m?.busy>0;
   if(k==='hopper'){const p=m?MAT[M[m.mat]].col:'e8bd6c';R(x+3,y+3,w-6,h-7,'#'+p)}
   if(k==='mister')for(let q=0;q<6;q++)R(x+3+(q*5+(on?t>>2:0)*3)%(w-6),y+2+(q*3+(on?t>>1:0))%(h-5),1,1,'#9fdcff');
   if(k==='kiln'){const f=m?Math.min(1,(m.heat-20)/500):0;R(x+3,y+3,w-6,h-7,`hsl(${12+f*30},95%,${on?46+f*22+Math.sin(t*.3)*4:24+f*20}%)`)}
   if(m)for(let q=0;q<Math.min(m.lv-1,7);q++)R(x+1+q*1.7,y+h-2,1,1,'#fff3b0')}
- if(P.ghost&&P.at){const k=P.ghost.k,d=DEF[k],o=lab.snap(k,P.at[0]-(d.w>>1),P.at[1]-(d.h>>1),P.ghost.m);if(o){g.globalAlpha=.55;body(k,o[0],o[1]);g.globalAlpha=1}}
+ if(P.ghost){const h=P.ghost,d=DEF[h.k];if(h.guide!==null){g.globalAlpha=.5;for(let y=Math.max(0,view.y|0);y<lab.fy;y+=6)R(h.guide,y,1,3,'#6cf0c2');g.globalAlpha=1}
+  g.globalAlpha=.8;body(h.k,h.x,h.y);g.globalAlpha=1;g.strokeStyle=h.bad?'#ff6a6a':'#6cf0c2';g.lineWidth=2*D;g.strokeRect(X(h.x)-4*D,Y(h.y)-(h.k==='mister'||h.k==='kiln'?2*z:0)-4*D,d.w*z+8*D,(d.h+(h.k==='mister'||h.k==='kiln'?2:0))*z+8*D)}
  g.textAlign='center';g.font=`700 ${15*D}px system-ui,sans-serif`;for(const p of lab.pops){g.globalAlpha=Math.min(1,p.t/30);g.fillStyle='#fff0a8';g.fillText('+'+money(p.v),X(p.x),Y(lab.fy-4-(60-p.t)*.16))}g.globalAlpha=1
 }
 $('hplay').onclick=()=>startPlay(false);$('hsand').onclick=startSandbox;
@@ -2245,7 +2274,7 @@ new ResizeObserver(()=>{const was=view.pad;size0();if(lab&&view.pad!==was){view.
 addEventListener('resize',()=>{if(lab)fitPlay()});
 home();requestAnimationFrame(frame);
 </script>
-<script>const BUILD='6e21260537';</script><script>
+<script>const BUILD='70c0f6b936';</script><script>
 'use strict';
 // Only in the installed or hosted version: offline play, the Install button and updates that arrive by themselves.
 let installAsk=null;
