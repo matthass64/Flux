@@ -53,6 +53,20 @@ body.play #top,body.play #rail,body.play #brush,body.play #dock>*:not(#pdock),bo
 #panel{transform:none;bottom:calc(74px + var(--b));display:grid;gap:8px;width:236px;padding:12px;background:#171527e8}#panel .sh{flex:1 1 100%;max-width:none}#panel .pb{height:42px;flex:1 1 auto;padding:0 8px!important}body.play #tip{top:calc(62px + var(--t));bottom:auto}body.play #tip{color:var(--ink)}#panel>span{color:#cfd2e6;font-size:13px;max-width:520px}#panel .row{flex-wrap:wrap}
 #home{position:fixed;inset:0;z-index:5;display:grid;place-content:center;justify-items:center;gap:12px;background:radial-gradient(circle at 50% 120%,#1c4a4a,#0a0914 62%)}#home h1{margin:0 0 10px;font-size:64px;letter-spacing:.02em;line-height:1}#home h1 i{font-style:normal;color:var(--hi)}#home .hb{width:260px;padding:14px 18px;border-radius:14px;background:#ffffff14;text-align:left}#home .hb b{display:block;font-size:19px}#home .hb small{color:var(--dim);font-size:13px}#hplay{background:var(--hi)!important;color:#08241b}#hplay small{color:#0d4433!important}#hinst{height:44px;padding:0 20px;border-radius:12px;background:#ffd45e;color:#2b1d00;font-weight:700}#hnew{color:var(--dim);height:36px;padding:0 12px}#home .hr{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 @media(max-width:700px){#pgoal{width:120px}.sh small{display:none}.sh{min-width:92px}}
+@media(orientation:portrait){
+#play{right:calc(8px + var(--r));flex-wrap:wrap;gap:6px 10px;justify-content:flex-start}#pgoal{order:3;width:100%;font-size:13px}#pe{order:2;height:36px;padding:0 12px;font-size:13px}
+body.play #pdock{flex-direction:column-reverse;align-items:stretch;gap:8px;min-height:126px;justify-content:flex-start}#pshop:empty::before{content:"Things to buy show up here";color:var(--dim);font-size:13px;align-self:center;padding-left:6px}#pshop{min-height:58px}#pshop .sh{flex:1 1 0;min-width:0;max-width:none;padding:6px 8px!important}#pshop .sh b{font-size:13.5px}#pshop .sh small{display:block;white-space:normal;font-size:11px;line-height:1.15}#pmats button{flex:1 1 0;max-width:72px;width:auto}
+#panel{width:auto;grid-template-columns:1fr;bottom:calc(150px + var(--b))}#news{top:calc(116px + var(--t))}body.play #tip{top:calc(112px + var(--t));max-width:88vw}
+#ctl{top:calc(56px + var(--t))}body.play #ctl{top:calc(8px + var(--t))}#rail{top:calc(108px + var(--t))}#brush{top:calc(108px + var(--t))}#found{top:calc(108px + var(--t))}#info{top:calc(20px + var(--t));left:auto;right:8px;transform:none;max-width:56vw;overflow:hidden;text-overflow:ellipsis}
+#home .hr{flex-direction:column}
+/* Sized for a 360 x 780 screen such as a Galaxy S24: slim, but still at least 40px to tap. */
+#pcore{height:38px;padding:0 12px 0 4px;gap:8px}#pl{width:28px;height:28px;font-size:14px}#pm{font-size:16px}#pr{font-size:11px}#pe{height:32px;font-size:12px}#pgoal{font-size:12px}#pgoal div{height:4px}
+#ctl{height:38px;padding:2px}#ctl .ic{width:36px;height:34px}#ctl .ic svg{width:18px;height:18px}
+body.play #pdock{min-height:102px;gap:5px}#pshop{min-height:46px;gap:5px}#pshop .sh{min-height:46px;padding:4px 8px!important;border-radius:9px}#pshop .sh b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#pshop .sh small{display:none}#pshop .sh i{font-size:12.5px}
+#pmats{gap:4px}#pmats button{height:46px;font-size:11px;gap:2px;max-width:58px}#pmats canvas{width:34px;height:15px}#pmats svg{width:17px;height:17px}
+#panel{padding:10px;gap:6px;bottom:calc(122px + var(--b))}#panel .sh{flex:1 1 40%;min-height:42px}#panel .sh small{display:none}#panel .pb{height:42px;font-size:13px;flex:1 1 20%}#panel .row>button:not(.sh):not(.pb){height:46px;width:56px}
+#news{padding:10px 14px}#news b{font-size:16px}#news span{font-size:13.5px}#news button{height:38px}
+#dock{padding:3px 6px calc(5px + var(--b))}#tabs button{height:28px;padding:0 9px;font-size:12.5px}#mats button{width:58px;height:44px;font-size:11px}#mats button canvas{width:36px;height:15px}#rail .ic{width:36px;height:33px}#brush .ic{width:34px;height:33px}#where{font-size:13px}#top{height:40px}}
 </style></head><body>
 <canvas id="c" aria-label="Simulated pixel world. Draw with one finger or the mouse."></canvas>
 <div id="top" class="bar"><span id="logo">FL<i>U</i>X</span><button id="where"></button></div>
@@ -1729,15 +1743,18 @@ const DEF={
  conveyor:{name:'Conveyor',tip:'Carries things sideways',lv:7,w:30,h:3,cost:3000,grow:1.5,max:8,rate:0}
 };
 const LANDS=[{w:170},{w:290,cost:90000},{w:430,cost:400000}];
+const LABH=320,TOP=48; // tall enough to fill an upright phone; machines stay clear of the money at the top
 class Lab{
  constructor(sim,save){
   this.s=sim??Lab.world();const s=this.s;this.cx=s.W>>1;this.fy=s.H-15;
-  this.g={v:1,money:0,earned:0,lv:1,energy:0,pour:0,land:0,mach:[],steady:0,time:0,sold:0,seen:[],...save};
+  // Labs from before the room grew taller: keep every machine at the same height above the Core.
+  if(save&&(save.h??132)!==s.H){const d=s.H-(save.h??132);save={...save,mach:(save.mach||[]).map(m=>({...m,y:m.y+d}))}}
+  this.g={v:1,money:0,earned:0,lv:1,energy:0,pour:0,land:0,mach:[],steady:0,time:0,sold:0,seen:[],...save,h:s.H};
   this.rate=this.g.steady;this.sec=0;this.quietT=0;this.hand=null;this.combo=[];this.over=0;this.pops=[];this.news=[];this.cool={};this.acc=0;this.shine=0;
   s.on=(e,i)=>this.event(e,i);for(const m of this.g.mach)this.init(m)
  }
  static world(){
-  const s=new Sim(9,132);s.id='play';s.surf=new Int16Array(s.W);s.ents=[];s.holdTime=true;s.time=.36;s.sky.fill(0);s.wmode=4;
+  const s=new Sim(9,LABH);s.id='play';s.surf=new Int16Array(s.W);s.ents=[];s.holdTime=true;s.time=.36;s.sky.fill(0);s.wmode=4;
   const cx=s.W>>1,fy=s.H-15;s.rect(1,1,s.W-2,s.H-2,M.CROCK,true);Lab.dig(s,LANDS[0].w);return s}
  static dig(s,w){
   const cx=s.W>>1,fy=s.H-15,x0=cx-(w>>1);for(let y=1;y<fy;y++)for(let x=x0;x<x0+w;x++)if(s.m[s.i(x,y)]===M.CROCK){s.set(x,y,0);s.back[s.i(x,y)]=1}
@@ -1759,7 +1776,7 @@ class Lab{
   return l.sort((a,b)=>(a.k==='pour'&&g.lv>4?9:a.n)-(b.k==='pour'&&g.lv>4?9:b.n)||a.cost-b.cost).slice(0,3)}
  buy(k){const g=this.g;if(k==='pour'){const c=this.pourCost();if(g.money<c||g.pour>=8)return false;g.money-=c;g.pour++;return true}
   if(k==='land'){const L=LANDS[g.land+1];if(!L||g.money<L.cost)return false;g.money-=L.cost;g.land++;Lab.dig(this.s,L.w);for(const m of g.mach)this.stamp(m);return true}return false}
- fits(k,x,y,skip){const d=DEF[k];if(x<this.x0||x+d.w>this.x1||y<15||y+d.h>this.fy-1)return false;
+ fits(k,x,y,skip){const d=DEF[k];if(x<this.x0||x+d.w>this.x1||y<TOP||y+d.h>this.fy-1)return false;
   return !this.g.mach.some(m=>m!==skip&&x<m.x+DEF[m.k].w+1&&m.x<x+d.w+1&&y<m.y+DEF[m.k].h+3&&m.y<y+d.h+3)}
  // Nearest place the machine fits, so a rough tap is good enough.
  snap(k,x,y,skip){let b=null,bd=1e9;for(let dy=-26;dy<=26;dy++)for(let dx=-26;dx<=26;dx++){const q=dx*dx+dy*dy;if(q<bd&&this.fits(k,x+dx,y+dy,skip)){b=[x+dx,y+dy];bd=q}}return b}
@@ -2046,6 +2063,7 @@ function weatherMenu(){open('Weather and disasters',b=>{
 function bookMenu(){const all=Object.keys(DISC);open(`Discoveries, ${found.size} of ${all.length}`,b=>{el(b,'p','','Things you have seen happen. The rest are hints.').style.margin='0 0 10px';const g=el(b,'div','grid');for(const n of all.sort((a,b)=>found.has(b)-found.has(a))){const y=found.has(n);const c=card(g,y?n:'?',y?'':DISC[n]);c.classList.add(y?'yes':'no')}})}
 function sel(b,label,id,opts,val,fn){const r=el(b,'label','rowl');el(r,'span','',label);const s=el(r,'select');s.id=id;for(const[v,n]of opts)s.add(new Option(n,v));s.value=val;s.onchange=()=>fn(s.value)}
 function setMenu(){open('Settings',b=>{
+ if(self.setScreen)sel(b,'Hold the phone','ori',[['portrait','Upright'],['landscape','Sideways']],store.get('screen','portrait'),v=>{store.set('screen',v);setScreen()});
  const t=el(b,'button','card','');el(t,'b','','Back to the title');el(t,'small','','Your game is saved');t.onclick=()=>{$('dlg').close();home()};if(lab){el(b,'h3','','How to play');const p=el(b,'p');p.style.cssText='margin:0;color:var(--dim)';p.textContent='Hold to pour. Tap a machine to upgrade, move or sell it. Selling gives back everything you paid. Two fingers move and zoom.';
   el(b,'h3','','Move your game to another device');const c=el(b,'button','card','');el(c,'b','','Copy my game');const cs=el(c,'small','','Then paste it into FLUX on the other device');c.onclick=async()=>{try{await navigator.clipboard.writeText(gameCode());cs.textContent='Copied'}catch{cs.textContent='Copying is blocked here'}};
   const i=el(b,'input');i.id='code';i.placeholder='Paste a game here';i.setAttribute('aria-label','Paste a game');i.autocomplete='off';const u=el(b,'button','card','');el(u,'b','','Use the pasted game');const us=el(u,'small','','Replaces the game you have now');u.onclick=()=>{if(!useCode(i.value))us.textContent='That is not a FLUX game code';else $('dlg').close()};return}
@@ -2148,9 +2166,11 @@ async function saveLab(){if(!lab)return;try{await db('put','lab',{v:1,time:Date.
 function home(){
  if(lab)saveLab();$('home').hidden=false;paused=true;
  db('get','lab').then(d=>{$('hplay').querySelector('b').textContent=d?'Continue':'Play';$('hplay').querySelector('small').textContent=d?`Core level ${d.game.lv}, ${money(d.game.money)}`:'Start with a handful of sand';$('hnew').hidden=!d}).catch(()=>{})}
+// A saved world of another height is rebuilt from its machines, and only loose sand is lost.
+function openLab(d){if(d.world.H===LABH)return new Lab(unpackSim(d.world),d.game);const w=Lab.world();Lab.dig(w,LANDS[d.game.land].w);return new Lab(w,d.game)}
 async function startPlay(fresh){
  let d=null;if(!fresh)try{d=await db('get','lab')}catch{}
- let away=0;try{lab=d?new Lab(unpackSim(d.world),d.game):new Lab()}catch{lab=new Lab()}
+ let away=0;try{lab=d?openLab(d):new Lab()}catch{lab=new Lab()}
  if(d)away=lab.away((Date.now()-d.time)/1000);
  $('home').hidden=true;document.body.classList.add('play');sim=lab.s;sim.holdTime=true;pause(false);speed=1;P.ghost=null;P.erase=false;P.ink='SAND';P.sig='';P.queue=[];$('news').hidden=true;$('panel').hidden=true;
  hud();size0();fitPlay();
@@ -2163,7 +2183,8 @@ function useCode(c){try{const m=/^FLUX1\.([\w+/=]+)$/.exec(c.trim()),g=JSON.pars
   const w=Lab.world();Lab.dig(w,LANDS[g.land].w);lab=new Lab(w,g);sim=lab.s;P.sig='';$('panel').hidden=true;hud();fitPlay();saveLab();tip('Your game is here');return true}catch{return false}}
 function startSandbox(){lab=null;document.body.classList.remove('play');$('home').hidden=true;$('news').hidden=true;$('panel').hidden=true;pause(false);
  boot('Growing a world…',async()=>{let d=null;try{d=await db('get','auto')}catch{}try{use(d?unpackSim(d):buildScene('world'))}catch{use(buildScene('world'))}size0();tip('Draw with one finger. <b>Two fingers</b> move and zoom.')})}
-function fitPlay(){const h=view.ch-view.pad-46;view.z=h/(lab.fy+8);view.x=lab.cx-view.cw/view.z/2;view.y=-46/view.z;view.fit(sim);view.y=Math.max(0,lab.fy+9-(view.ch-view.pad)/view.z)}
+const tall=()=>view.ch>view.cw;
+function fitPlay(){const h=view.ch-view.pad;view.z=tall()?view.cw/174:h/134;view.x=lab.cx-view.cw/view.z/2;view.y=lab.fy+9-h/view.z;view.fit(sim)}
 // One announcement at a time.
 function card1(title,text,era){$('news').replaceChildren();const n=$('news');if(era)el(n,'small','','Your Core has evolved: '+era);el(n,'b','',title);el(n,'span','',text);const b=el(n,'button','','Got it');b.onclick=()=>{n.hidden=true;P.queue.length&&next()};n.hidden=false}
 function next(){const l=P.queue.shift();if(l)card1(l.end?l.name:'New: '+l.name,l.text,l.era)}
@@ -2177,11 +2198,11 @@ function hud(){
   $('pmats').replaceChildren(...mats.map(k=>{const b=matBtn(MAT[M[k]],()=>{P.ink=k;P.erase=false;P.ghost=null;hud()});b.setAttribute('aria-pressed',P.ink===k&&!P.erase);return b}));
   if(g.lv>1){const b=document.createElement('button');b.innerHTML=icon('erase')+'Clean up';b.className='er';b.setAttribute('aria-pressed',P.erase);b.onclick=()=>{P.erase=!P.erase;P.ghost=null;hud()};$('pmats').append(b)}
   $('pshop').replaceChildren(...shop.map(s=>{const b=document.createElement('button');b.className='sh';const c=s.k==='hopper'&&!s.n&&g.lv>1?' new':'';b.className+=c;el(b,'b','',s.name);el(b,'small','',s.tip);el(b,'i','',money(s.cost));b.disabled=g.money<s.cost;if(P.ghost?.k===s.k)b.setAttribute('aria-pressed',true);
-   b.onclick=()=>{if(DEF[s.k]){P.ghost=P.ghost?.k===s.k?null:{k:s.k};$('panel').hidden=true;if(P.ghost)tip(s.n?'Tap where it should go':{hopper:'Tap above the Core to place it',mister:'Tap under your hopper to place it',kiln:'Tap under your mister to place it'}[s.k]||'Tap where it should go')}else if(lab.buy(s.k)){blip(520);if(s.k==='land')fitPlay()}hud()};return b}))}
+   b.onclick=()=>{if(DEF[s.k]){P.ghost=P.ghost?.k===s.k?null:{k:s.k};$('panel').hidden=true;if(P.ghost)tip(s.n?'Tap where it should go':{hopper:'Tap above the Core to place it',mister:'Tap under your hopper to place it',kiln:'Tap under your mister to place it'}[s.k]||'Tap where it should go')}else if(lab.buy(s.k)){blip(520);if(s.k==='land'){fitPlay();tip('Drag with two fingers to look around')}}hud()};return b}))}
  if(lab.news.length){P.queue.push(...lab.news.splice(0));blip(740);if($('news').hidden)next()}}
 function blip(f){if(!snd||!audio)return;const t=audio.currentTime,o=audio.createOscillator(),g=audio.createGain();o.type='triangle';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.5,t+.09);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.23)}
 // Tapping a machine shows what it is doing and the few things you can change.
-function panel(m){const p=$('panel'),d=DEF[m.k];p.replaceChildren();p.hidden=false;P.sel=m;const right=(m.x+d.w/2-view.x)*view.z<view.cw*.5+30;p.style.left=right?'auto':'8px';p.style.right=right?'8px':'auto';el(p,'b','',d.name+(d.rate?', level '+m.lv:''));
+function panel(m){const p=$('panel'),d=DEF[m.k];p.replaceChildren();p.hidden=false;P.sel=m;const right=(m.x+d.w/2-view.x)*view.z<view.cw*.5+30;const up=tall(),low=(m.y-view.y)*view.z>(view.ch-view.pad)*.45;p.style.left=up||!right?'8px':'auto';p.style.right=up||right?'8px':'auto';p.style.top=up&&low?'calc(112px + var(--t))':'';p.style.bottom=up&&low?'auto':'';el(p,'b','',d.name+(d.rate?', level '+m.lv:''));
  P.stat=el(p,'span','','');const r=el(p,'div','row');
  if(m.k==='hopper'&&lab.g.lv>=6)for(const k of['SAND','COAL','KAOLIN'])if(lab.mats().includes(k)){const b=matBtn(MAT[M[k]],()=>{m.mat=k;panel(m)});b.setAttribute('aria-pressed',m.mat===k);r.append(b)}
  if(d.rate&&m.lv<8){const b=el(r,'button','sh','');el(b,'b','','Upgrade');el(b,'small','','40% faster');el(b,'i','',money(lab.upCost(m)));P.up=b;b.onclick=()=>{if(lab.upgrade(m)){blip(600);panel(m);hud()}}}else P.up=null;
@@ -2220,9 +2241,11 @@ function drawPlay(){
 $('hplay').onclick=()=>startPlay(false);$('hsand').onclick=startSandbox;
 $('hnew').onclick=()=>{const b=$('hnew');if(b.dataset.sure){b.dataset.sure='';b.textContent='Start again';startPlay(true)}else{b.dataset.sure=1;b.textContent='Erase this game? Tap again'}};
 $('pe').onclick=()=>{if(lab.overdrive()){blip(880);hud()}};
+new ResizeObserver(()=>{const was=view.pad;size0();if(lab&&view.pad!==was){view.y+=(view.pad-was)/view.z;view.fit(sim)}}).observe($('dock'));
+addEventListener('resize',()=>{if(lab)fitPlay()});
 home();requestAnimationFrame(frame);
 </script>
-<script>const BUILD='f3fb73894f';</script><script>
+<script>const BUILD='6e21260537';</script><script>
 'use strict';
 // Only in the installed or hosted version: offline play, the Install button and updates that arrive by themselves.
 let installAsk=null;
@@ -2231,6 +2254,9 @@ addEventListener('appinstalled',()=>{$('hinst').hidden=true});
 $('hinst').onclick=async()=>{if(!installAsk)return;installAsk.prompt();await installAsk.userChoice;installAsk=null;$('hinst').hidden=true};
 navigator.serviceWorker?.register('./sw.js').catch(()=>{});
 navigator.storage?.persist?.().catch(()=>{});
+// Upright unless you choose otherwise. Works at once, even if the phone still remembers the old setting.
+self.setScreen=()=>{if(matchMedia('(display-mode: fullscreen),(display-mode: standalone)').matches)screen.orientation?.lock?.(store.get('screen','portrait')).catch(()=>{})};
+setScreen();addEventListener('pointerdown',setScreen,{once:true});
 let updating=false,lastLook=0;
 async function lookForUpdate(){
  if(updating||Date.now()-lastLook<20000||P.pour||pen)return;lastLook=Date.now();
