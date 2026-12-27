@@ -46,7 +46,7 @@ dialog{border:0;border-radius:16px;background:#171527;color:var(--ink);padding:0
 #pcore{height:44px;align-items:center;gap:10px;padding:0 14px 0 6px;border-radius:22px}#pl{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--hi);color:#08241b;font-weight:800;font-size:16px}
 #pm{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}#pr{display:block;font-size:12px;color:var(--dim)}#pgoal{width:200px;font-size:12px;color:#e6e8f6;text-shadow:0 1px 3px #000}#pgoal div{height:6px;border-radius:3px;background:#0008;margin-top:4px;overflow:hidden}#pbar{display:block;height:100%;background:var(--hi);border-radius:3px}
 #pe{pointer-events:auto;height:40px;padding:0 14px;border-radius:20px;background:#ffd45e;color:#2b1d00;font-weight:700}#pe:disabled{background:var(--panel);color:var(--dim)}#pe.on{background:#ff8a3c}
-body:not(.mad) #mad,body:not(.mad) #mdock,body.mad #play,body.mad #pdock,body.mad #midea[hidden]{display:none!important}
+body:not(.mad) #mad,body:not(.mad) #mdock,body.mad #play,body.mad #pdock,body.mad #midea[hidden],body:not(.mad) #mgoal{display:none!important}
 body.play #top,body.play #rail,body.play #brush,body.play #dock>*:not(#pdock):not(#mdock),body.play #info,body.play #found,body.play #ctl .ic:not([aria-label=Sound]):not([aria-label=Settings]){display:none!important}#pdock{display:none}body.play #pdock{display:flex;justify-content:space-between;gap:10px;min-height:58px;align-items:center}
 #pmats,#pshop,#panel .row{display:flex;gap:6px}#pmats button,#panel .row>button:not(.sh):not(.pb){width:64px;height:54px;border-radius:9px;display:grid;justify-items:center;align-content:center;gap:4px;font-size:12px;border:2px solid transparent}#pmats canvas,#panel canvas{width:44px;height:20px;border-radius:4px;image-rendering:pixelated}#pmats svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}#pmats button[aria-pressed=true],#panel button[aria-pressed=true]{border-color:var(--hi)!important;background:#ffffff14}
 .sh{position:relative;min-width:128px;max-width:190px;min-height:54px;border-radius:10px;background:#6cf0c22b;text-align:left;padding:6px 10px!important;line-height:1.2}.sh b,.sh small{display:block}.sh small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px;color:#c3c7dd}.sh i{font-style:normal;font-weight:700;color:var(--hi);font-size:13px}.sh:disabled{background:#ffffff0d}.sh:disabled i{color:var(--dim)}.sh[aria-pressed=true]{outline:2px solid var(--hi)}.pb{height:54px;padding:0 14px!important;border-radius:10px;background:#ffffff14}
@@ -62,7 +62,9 @@ body.play #top,body.play #rail,body.play #brush,body.play #dock>*:not(#pdock):no
 #mtools{display:flex;gap:5px}#mtools button{flex:1;height:38px;border-radius:9px;background:#ffffff12;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}#mhot[aria-pressed=true]{background:#e2552b!important;color:#fff}#mcold[aria-pressed=true]{background:#3f8fe0!important;color:#fff}#mzap:active{background:#8a6be0!important}#mempty.on{animation:pul .5s infinite alternate}
 #mshelf{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x}#mshelf::-webkit-scrollbar{display:none}#mshelf button{position:relative;flex:none;width:58px;height:48px;border-radius:9px;display:grid;justify-items:center;align-content:center;gap:3px;font-size:10.5px;line-height:1.05;border:2px solid transparent;opacity:.5}#mshelf button.sec{opacity:1}#mshelf button.sec::after{content:'';position:absolute;top:3px;right:5px;width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 6px var(--c)}#mshelf button[aria-pressed=true]{border-color:var(--hi);background:#ffffff14;opacity:1}#mshelf canvas{width:36px;height:15px;border-radius:3px;image-rendering:pixelated}
 #mcard{position:fixed;top:calc(104px + var(--t));left:50%;transform:translateX(-50%);z-index:4;width:min(270px,80vw);display:grid;justify-items:center;gap:3px;text-align:center;background:#12101ff2;border-radius:16px;padding:12px 14px;box-shadow:0 0 0 2px var(--c),0 0 40px color-mix(in srgb,var(--c) 55%,transparent);animation:card .28s cubic-bezier(.2,1.6,.4,1)}#mcard small{color:var(--c);font-weight:700}#mcard canvas{width:96px;height:38px;border-radius:7px;image-rendering:pixelated;margin:4px 0}#mcard b{font-size:20px;line-height:1.1}#mcard span{font-size:12.5px;color:#c9cce0}#mcard i{font-style:normal;font-weight:800;color:#ffe07a;font-size:17px}
-#mgift{position:fixed;inset:auto 8px calc(210px + var(--b));margin:auto;max-width:440px;z-index:4;background:#171527f7;border-radius:16px;padding:14px;display:grid;justify-items:center;gap:3px;box-shadow:0 0 0 2px #ffcf4a88,0 20px 60px #000c;animation:card .28s}#mgift>b{font-size:18px}#mgift>span{color:var(--dim);font-size:13px}#mgift .gr{display:flex;gap:7px;width:100%;margin-top:8px}#mgift .gr button{flex:1 1 0;min-width:0;border-radius:12px;padding:10px 5px;background:#ffffff10;display:grid;justify-items:center;gap:5px;box-shadow:inset 0 0 0 1.5px var(--c)}#mgift canvas{width:56px;height:24px;border-radius:5px;image-rendering:pixelated}#mgift .gr b{font-size:13.5px;line-height:1.1}#mgift small{font-size:11px;color:var(--c)}
+#mgift{position:fixed;inset:auto 8px calc(210px + var(--b));margin:auto;max-width:440px;z-index:4;background:#171527f7;border-radius:16px;padding:14px;display:grid;justify-items:center;gap:3px;box-shadow:0 0 0 2px #ffcf4a88,0 20px 60px #000c;animation:card .28s}#mgift>b{font-size:18px}#mgift>span{color:var(--dim);font-size:13px}body.mad #tip{top:calc(250px + var(--t))}#midea{width:max-content}#mgoal{position:fixed;top:calc(108px + var(--t));left:8px;right:8px;display:grid;justify-items:center;gap:6px;pointer-events:none}#mgoal b{font-size:15px}#mgoal div{display:flex;gap:4px;justify-content:center;flex-wrap:wrap}#mgoal i{width:31px;height:22px;border-radius:6px;background:#ffffff14;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px;color:#ffffff66;overflow:hidden}#mgoal canvas{width:31px;height:22px;image-rendering:pixelated}
+#mgift .gs{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin:8px 0}#mgift .gs canvas{width:44px;height:24px}#mgift>i{font-style:normal;font-weight:800;color:#ffe07a;font-size:22px}#mgift .go{margin-top:8px;height:46px;width:100%;border-radius:12px;background:linear-gradient(120deg,#8f4dff,#ff4fa8);font-size:16px;font-weight:700}
+#mgift .gr{display:flex;gap:7px;width:100%;margin-top:8px}#mgift .gr button{flex:1 1 0;min-width:0;border-radius:12px;padding:10px 5px;background:#ffffff10;display:grid;justify-items:center;gap:5px;box-shadow:inset 0 0 0 1.5px var(--c)}#mgift canvas{width:56px;height:24px;border-radius:5px;image-rendering:pixelated}#mgift .gr b{font-size:13.5px;line-height:1.1}#mgift small{font-size:11px;color:var(--c)}
 @keyframes card{from{transform:translateX(-50%) scale(.6);opacity:0}}#mgift{--k:0}@keyframes pul{to{filter:brightness(1.45)}}@media(prefers-reduced-motion:reduce){#mcard,#mgift,#mover.on,#mempty.on{animation:none}}
 #hcore{width:260px;margin-bottom:6px;text-align:center}#hcore b{font-size:15px}#hcore small{display:block;color:var(--dim);font-size:12.5px}#hcore div{height:6px;border-radius:3px;background:#ffffff18;margin-top:6px;overflow:hidden}#hcbar{display:block;height:100%;background:var(--hi)}#home #hmad{background:linear-gradient(120deg,#8f4dff,#ff4fa8)}#home #hmad small{color:#ffe3f6}
 #home{position:fixed;inset:0;z-index:5;display:grid;place-content:center;justify-items:center;gap:12px;background:radial-gradient(circle at 50% 120%,#1c4a4a,#0a0914 62%)}#home h1{margin:0 0 10px;font-size:64px;letter-spacing:.02em;line-height:1}#home h1 i{font-style:normal;color:var(--hi)}#home .hb{width:260px;padding:14px 18px;border-radius:14px;background:#ffffff14;text-align:left}#home .hb b{display:block;font-size:19px}#home .hb small{color:var(--dim);font-size:13px}#hinst{height:44px;padding:0 20px;border-radius:12px;background:#ffd45e;color:#2b1d00;font-weight:700}#hnew{color:var(--dim);height:36px;padding:0 12px}#home .hr{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
@@ -94,7 +96,7 @@ body.play #pdock{min-height:102px;gap:5px}#pshop{min-height:46px;gap:5px}#pshop 
 <div id="play"><div id="pcore" class="bar"><span id="pl">1</span><span><span id="pm">$0</span><span id="pr"></span></span></div><div id="pgoal"><span id="pn"></span><div><span id="pbar"></span></div></div><button id="pe" hidden></button></div>
 <div id="news" role="status" hidden></div><div id="panel" hidden></div><div id="gbar" hidden></div>
 <div id="mad"><div class="bar" id="mcash"><span><span id="mm">$0</span><span id="mr"></span></span></div><span id="mx">×1.0</span><button id="mbook" aria-label="Notebook"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><b id="mn">4</b></button></div>
-<div id="midea" hidden></div><div id="mcard" role="status" hidden></div><div id="mgift" hidden></div>
+<div id="midea" hidden></div><div id="mgoal"></div><div id="mcard" role="status" hidden></div><div id="mgift" hidden></div>
 <div id="home"><h1>FL<i>U</i>X</h1><div id="hcore"><b>Core level 1</b><small></small><div><span id="hcbar"></span></div></div><div class="hr"><button id="hmad" class="hb"><b>Mad Scientist</b><small>Mix things. Find out what happens</small></button><button id="hplay" class="hb"><b>Factory</b><small>Start with a handful of sand</small></button><button id="hsand" class="hb"><b>Sandbox</b><small>Every material, no money, no rules</small></button></div><button id="hinst" hidden>Install on this device</button><button id="hnew" hidden>Start again</button></div>
 <div id="boot" hidden>Growing a world…</div>
 <script>
@@ -2769,21 +2771,46 @@ const SHOP2={
  spark:{name:'Lightning rod',tip:()=>'Zap whatever is in the beaker',cost:[12000],from:16},
  helper:{name:'Assistant',tip:n=>n?'Works faster':'Mixes known recipes while you rest',cost:[3000,40000,400000,4e6],from:12}
 };
+// One small set at a time: what you start with, what crates add, what there is to make, and how hot or cold it gets.
+const SETS=[
+ ['Garden','WATER DIRT SAND','SEED WOOD FIRE','MUD WSAND SPROUT COAL ASH',0],
+ ['Volcano','LAVA WATER','ICE CLAY','OBSID STEAM BASALT BRICK',750],
+ ['Kitchen','SUGAR WATER','FLOUR EGG CHOC','SUGARW SYRUP CARAM TOFFEE DOUGH BREAD TOAST EGGC CHOCL',260],
+ ['Snack bar','KERNEL MARSH','FRUIT STEAK CHEESE','POPC MARSHT JAM STEAKC CHEESL',260],
+ ['Coloured fire','FIRE MAGN','LITH BARIU POTAS PROPA','FIREW FIRER FIREG FIREV FIREB',0],
+ ['Building site','CEM WATER','IRON PLASTR CLAY LIME','CONC RUST RCONC PLASTER BRICK QLIME',1150],
+ ['Smelter','IRON COAL','COPPER TIN ZINC','STEEL MIRON MCOPP MTIN MBRONZE BRONZE MZINC MBRASS BRASS',1650],
+ ['Treasure room','GOLD SILVER','COPPER MERC','MGOLD MSILVER MELECTRUM ELECTRUM MCOPP MROSEG ROSEG AMALG',1250],
+ ['Stained glass','GLASS COBALTP','GOLDP CHROMP','MGLASS GLASSB GLASSR GLASSG',1250],
+ ['Acid lab','SULF FIRE','WATER LIME SODIUM','SO2 ACID CO2 HYD BRINE',0],
+ ['Deep freeze','WATER SALT','PROPA AMMO','ICE BRINE LPROP LAMMO',-60],
+ ['Aircraft','ALUM COPPER','MAGN','MALUM MCOPP MDURAL DURAL MMAGN MMAGNALI MAGNALI',1250],
+ ['Jet engine','IRON CHROM','NICKEL RHEN','MIRON MCHROM MSTAINL STAINL MNICKEL MNICHR NICHR MRHEN MSUPERA SUPERA',3400]
+].map(([name,a,b,c,t])=>({name,start:a.split(' '),extra:b.split(' '),goals:c.split(' '),t}));
 class Mad{
  constructor(save,recipes){
   this.mad=true;const s=this.s=new Sim(9,224);s.id='mad';s.surf=new Int16Array(s.W);s.ents=[];s.holdTime=true;s.time=.5;s.day=1;s.sky.fill(0);s.wmode=4;s.back.fill(1);
   this.cx=s.W>>1;this.x0=this.cx-(BK.w>>1);this.x1=this.x0+BK.w;this.y1=BK.y;this.y0=BK.y-BK.h;this.fy=BK.y;
   s.rect(this.x0-BK.t,this.y0,BK.t,BK.h+BK.t,M.CASE,true);s.rect(this.x1,this.y0,BK.t,BK.h+BK.t,M.CASE,true);s.rect(this.x0-BK.t,this.y1,BK.w+2*BK.t,BK.t,M.CASE,true);s.rect(this.x0-BK.t,this.y0-BK.t,BK.w+2*BK.t,BK.t,M.CASE,true);s.tops();s.wakeAll();
-  this.g={v:1,money:0,found:[...START],made:0,best:1,up:{},over:0,steady:0,gifts:0,tips:0,...save};this.g.found=this.g.found.filter(k=>k in M);
-  this.set=new Set(this.g.found);this.rec=recipes??(typeof RECIPES!=='undefined'?RECIPES:allRecipes());
+  this.g={v:2,money:0,found:[],made:0,best:1,up:{},over:0,steady:0,gifts:0,tips:0,n:0,got:null,did:[],...save};if(recipes)this.g.n=99;this.g.v=2;this.g.count??=Math.max(0,this.g.found.length-4);this.g.found=this.g.found.filter(k=>k in M);
+  this.all=recipes??(typeof RECIPES!=='undefined'?RECIPES:allRecipes());this.begin();
   this.t=0;this.temp=20;this.tool='';this.hand=null;this.acc=0;this.streak=0;this.frenzy=0;this.zap=0;this.paid={};this.news=[];this.pops=[];this.sec=0;this.rate=this.g.steady;this.lastFind=0;this.touch=0;this.job=null;this.golds=[];
   this.byPair=null;const self=this,turn=s.turn.bind(s);
   // Every time a cell becomes something else inside the beaker, that is a reaction, and reactions pay.
   s.turn=function(i,t){turn(i,t);if(self.live)self.paidFor(i,t)};
   s.on=()=>{}
  }
+ // The set on the bench. After the last one everything is open.
+ get now(){return SETS[this.g.n]}get free(){return !SETS[this.g.n]}
+ begin(){const q=this.now,g=this.g;if(!q){g.got=null;this.book=this.set=new Set(g.found);if(!g.found.length)for(const k of START){this.set.add(k);g.found.push(k)}this.rec=this.all;this.goals=null;return}
+  g.got=(g.got??[]).filter(k=>q.start.includes(k)||q.extra.includes(k));for(const k of q.start)if(!g.got.includes(k))g.got.push(k);g.did=g.did.filter(k=>q.goals.includes(k));this.goals=new Set(q.goals);this.set=new Set([...g.got,...g.did]);this.book=new Set(g.found);for(const k of g.got)this.note(k);
+  const use=new Set([...q.start,...q.extra,...q.goals]);this.rec=this.all.filter(r=>this.goals.has(r[3])&&use.has(r[0])&&(!r[1]||use.has(r[1]))&&this.reach(r))}
+ note(k){if(!this.book.has(k)){this.book.add(k);this.g.found.push(k)}}
+ get done(){return !!this.goals&&this.g.did.length>=this.goals.size}
+ prize(){return Math.round(400*2.1**Math.min(14,this.g.n))}
+ next(){if(!this.done)return false;const v=this.prize();this.g.money+=v;this.g.n++;this.g.got=null;this.g.did=[];this.begin();this.empty();this.tool='';this.hand=null;this.job=null;this.lastFind=this.t;return v}
  lv(k){return this.g.up[k]||0}
- get hot(){return HOT[this.lv('burner')]}get chill(){return CHILL[this.lv('freezer')]}
+ get hot(){return this.free?Math.max(1350,HOT[this.lv('burner')]):Math.max(0,this.now.t)}get chill(){return this.free?Math.min(-40,CHILL[this.lv('freezer')]):Math.min(0,this.now.t)}
  inside(x,y){return x>=this.x0&&x<this.x1&&y>=this.y0&&y<this.y1}
  can(r){return this.set.has(r[0])&&(!r[1]||this.set.has(r[1]))}
  reach(r){return r[2]===0||r[2]>0&&r[2]<=this.hot||r[2]<0&&r[2]>=this.chill}
@@ -2792,27 +2819,31 @@ class Mad{
  // Ingredients that still have a secret in them.
  secrets(){const o=new Set();for(const r of this.open()){o.add(r[0]);if(r[1])o.add(r[1])}return o}
  mult(){return (1+Math.min(9,this.streak/30))*(this.frenzy?5:1)}
- value(k){return [1,4,16,80][tierOf(k)]*(1+this.set.size*.06)}
+ value(k){return [1,4,16,80][tierOf(k)]*(1+this.g.count*.06)}
  paidFor(i,t){
   const x=i&this.s.W-1,y=i>>this.s.L;if(y<this.y0||x<this.x0||x>=this.x1||t<2)return;const k=MAT[t].key;if(!fair(MAT[t]))return;
   // The same product pays less and less until the beaker is emptied, so mixing something else is always better.
   const n=this.paid[k]=(this.paid[k]||0)+1;if(n>900)return;const v=this.value(k)*.15*Math.max(.08,1-n/500)*this.mult();
   this.earn(v,x,y);this.streak=Math.min(300,this.streak+.55*Math.max(.15,1-n/400));if(!this.frenzy)this.g.over=Math.min(100,this.g.over+.022*Math.max(.1,1-n/500))}
  earn(v,x,y){v*=this.core??1;this.g.money+=v;this.sec+=v;this.pop=(this.pop||0)+v;this.px=x;this.py=y}
- find(k,x,y){if(this.set.has(k))return;this.set.add(k);this.g.found.push(k);const n=this.set.size-START.length,t=tierOf(k),gap=this.t-this.lastFind;this.chain=gap<360?(this.chain||1)+1:1;this.lastFind=this.t;
+ find(k,x,y){
+  // Something that is not part of this set goes into the notebook without a fuss.
+  if(this.goals&&!this.goals.has(k)){if(!this.book.has(k)){this.note(k);this.side=k;const v=Math.round(10+this.g.count*3);this.g.money+=v}return}
+  if(this.set.has(k))return;this.set.add(k);this.note(k);if(this.goals)this.g.did.push(k);else if(this.book!==this.set)this.book.add(k);const n=++this.g.count,t=tierOf(k),gap=this.t-this.lastFind;this.chain=gap<360?(this.chain||1)+1:1;this.lastFind=this.t;
   const bonus=Math.round(30*1.055**Math.min(220,n)*[1,1.6,3,10][t]*Math.min(5,this.chain));this.g.money+=bonus;this.sec+=0;this.news.push({k,t,bonus,x,y,chain:this.chain,n});this.streak=Math.min(300,this.streak+40);if(!this.frenzy)this.g.over=Math.min(100,this.g.over+7)}
  // A new crate: one of three ingredients you could not have made yourself.
- giftDue(){return this.set.size-START.length>=this.nextGift()||this.open().length===0}
+ giftDue(){if(this.goals)return !this.done&&!this.open().length&&this.g.got.length<this.now.start.length+this.now.extra.length;return this.set.size-START.length>=this.nextGift()||this.open().length===0}
  nextGift(){const g=this.g.gifts;return 4+g*5+Math.floor(g*g*.15)}
  offer(){
+  if(this.goals){const l=this.now.extra.filter(k=>!this.set.has(k)).map(k=>{const w=new Set([...this.set,k]);return{k,n:this.rec.filter(r=>!w.has(r[3])&&w.has(r[0])&&(!r[1]||w.has(r[1]))).length}});return l.sort((a,b)=>(b.n>0)-(a.n>0)).slice(0,2)}
   // What one more ingredient leads to, counting everything its products lead to in turn.
   const grow=k=>{const w=new Set(base);if(k)w.add(k);let more=true;while(more){more=false;for(const r of left)if(!w.has(r[3])&&w.has(r[0])&&(!r[1]||w.has(r[1]))){w.add(r[3]);more=true}}return w};
   let base=this.set,left=this.rec.filter(r=>!base.has(r[3])&&this.reach(r));const made=base=grow();left=left.filter(r=>!base.has(r[3]));
   const gain={};for(const r of this.rec){if(this.set.has(r[3])||!this.reach(r))continue;for(const[a,b]of[[r[0],r[1]],[r[1],r[0]]])if(a&&!this.set.has(a)&&!made.has(a)&&(!b||this.set.has(b)||b===a))(gain[a]??=new Set).add(r[3])}
   const l=Object.entries(gain).map(([k])=>({k,n:grow(k).size-base.size-1})).filter(c=>c.n>0).map(c=>({...c,s:Math.min(c.n,14)*.7+rnd()*2.2-tierOf(c.k)*1.2+(this.g.gifts<6&&EASY.includes(c.k)?12-this.g.gifts:0)})).sort((a,b)=>b.s-a.s),o=[];
   for(const c of l){if(o.length>2)break;if(!o.some(q=>MAT[M[q.k]].tray===MAT[M[c.k]].tray&&l.length>8))o.push(c)}for(const c of l)if(o.length<3&&!o.includes(c))o.push(c);return o}
- take(k){this.g.gifts++;if(!this.set.has(k)){this.set.add(k);this.g.found.push(k)}}
- shop(){const n=this.set.size-START.length;return Object.entries(SHOP2).filter(([k,d])=>n>=d.from&&this.lv(k)<d.cost.length).map(([k,d])=>({k,name:d.name+(this.lv(k)?' '+(this.lv(k)+1):''),tip:d.tip(this.lv(k)),cost:d.cost[this.lv(k)]})).sort((a,b)=>a.cost-b.cost).slice(0,3)}
+ take(k){this.g.gifts++;if(this.goals&&!this.g.got.includes(k))this.g.got.push(k);this.set.add(k);this.note(k);if(this.goals)return;if(!this.g.found.includes(k))this.g.found.push(k)}
+ shop(){const n=this.g.count,late=/burner|freezer|spark/;return Object.entries(SHOP2).filter(([k,d])=>n>=d.from&&(this.free||!late.test(k))&&this.lv(k)<d.cost.length).map(([k,d])=>({k,name:d.name+(this.lv(k)?' '+(this.lv(k)+1):''),tip:d.tip(this.lv(k)),cost:d.cost[this.lv(k)]})).sort((a,b)=>a.cost-b.cost).slice(0,2)}
  buy(k){const d=SHOP2[k],c=d?.cost[this.lv(k)];if(c===undefined||this.g.money<c)return false;this.g.money-=c;this.g.up[k]=this.lv(k)+1;return true}
  idea(){const o=this.open();if(!o.length)return null;const w=r=>(r[2]?1:0)+tierOf(r[3])*.5+rnd();return o.map(r=>[w(r),r]).sort((a,b)=>a[0]-b[0])[0][1]}
  pourRate(){return 240*1.4**this.lv('pour')}
@@ -2826,14 +2857,14 @@ class Mad{
    if(this.t%3)return;for(let j=-3;j<=3;j+=2){const a=x+j;let b=y;while(b<this.y1-1){const u=s.m[s.i(a,b)];if(u&&KD[u]<4)break;b++}const i=s.i(a,b),u=s.m[i];if(s.m[s.i(a,b-1)]===0)s.put(s.i(a,b-1),t);if(IGN[u]<1e8){s.T[i]=Math.max(s.T[i],IGN[u]+60);s.heatUp(i);s.wake(i)}}return}
   for(let j=0;j<n;j++)for(let q=0;q<4;q++){const i=s.i(x+(rnd()*11-5|0),y+(rnd()*7-3|0));if(s.m[i]===0||kd!==4&&KD[s.m[i]]>=4){s.put(i,t);if(kd===2||kd===3)s.vy[i]=1;break}}
   // Gold turns up now and then in anything you pour.
-  if(rnd()<n*.0011*(1+this.lv('luck')*.8)){const big=rnd()<.06,v=Math.round((big?12:1)*(12+this.set.size*3)*(1+this.set.size*.05)*(this.frenzy?3:1));this.g.money+=v;this.golds.push({x,y,v,big,t:80})}}
+  if(rnd()<n*.0011*(1+this.lv('luck')*.8)){const big=rnd()<.06,v=Math.round((big?12:1)*(12+this.g.count*3)*(1+this.g.count*.05)*(this.frenzy?3:1));this.g.money+=v;this.golds.push({x,y,v,big,t:80})}}
  overload(){if(this.g.over<100||this.frenzy)return false;this.g.over=0;this.frenzy=480;return true}
  away(sec){const h=this.lv('helper');if(!h||sec<60)return 0;const v=Math.floor(this.g.steady*.5*Math.min(43200,sec));this.g.money+=v;return v}
  tick(){
   const s=this.s,g=this.g;this.t++;this.live=true;
-  if(this.hand){this.touch=this.t;const h=this.hand;this.acc+=this.pourRate()/60;const n=this.acc|0;this.acc-=n;if(h.zap)this.zapAt();else if(this.set.has(h.k))this.drop(h.k,h.x,h.y,n)}
+  if(this.hand){this.touch=this.t;const h=this.hand;this.acc+=this.pourRate()/60;const n=this.acc|0;this.acc-=n;if(h.zap)this.zapAt();else if(this.set.has(h.k)||this.book.has(h.k))this.drop(h.k,h.x,h.y,n)}
   // Overload: everything you own rains into the beaker at once, secrets first.
-  if(this.frenzy){this.frenzy--;if(this.frenzy%40===39||!this.rain){const sec=[...this.secrets()],p=sec.length&&rnd()<.75?sec:g.found;this.rain=[0,1].map(()=>p[rnd()*p.length|0])}
+  if(this.frenzy){this.frenzy--;if(this.frenzy%40===39||!this.rain){const sec=[...this.secrets()],p=sec.length&&rnd()<.75?sec:[...this.set];this.rain=[0,1].map(()=>p[rnd()*p.length|0])}
    for(const k of this.rain)this.drop(k,this.x0+rnd()*BK.w|0,this.y0+8+(rnd()*14|0),1);if(this.full()>.75){const y=this.y1-1;for(let x=this.x0;x<this.x1;x++)for(let b=0;b<3;b++){const i=s.i(x,y-b);if(s.m[i]&&s.m[i]!==M.CASE)s.put(i,0)}}if(!this.frenzy)this.rain=null}
   // Burner and freezer: the whole beaker drifts toward a temperature that itself climbs or falls.
   const goal=this.tool==='hot'?this.hot:this.tool==='cold'?this.chill:20,d=goal-this.temp;this.temp+=Math.sign(d)*Math.min(Math.abs(d),this.tool?Math.max(1.1,Math.abs(this.temp)*.0055):Math.max(2.5,Math.abs(this.temp)*.02));
@@ -3302,7 +3333,7 @@ async function startMad(fresh){
  let d=null;if(!fresh)try{d=await db('get','mad')}catch{}
  lab=new Mad(d?.g);lab.core=Core.bonus;const away=d?lab.away((Date.now()-d.time)/1000):0;
  $('home').hidden=true;document.body.classList.add('play','mad');sim=lab.s;speed=1;pause(false);for(const k of['news','panel','gbar','mcard','mgift'])$(k).hidden=true;
- Object.assign(Q,{ink:lab.set.has(Q.ink)?Q.ink:'WATER',sig:'',shop:'',cards:[],fx:[],idea:null,ideaAt:0,gift:null,slow:0});P.pour=false;P.ghost=null;
+ Object.assign(Q,{ink:lab.set.has(Q.ink)?Q.ink:[...lab.set][0],done:0,gsig:'',sig:'',shop:'',cards:[],fx:[],idea:null,ideaAt:0,gift:null,slow:0});P.pour=false;P.ghost=null;
  if(store.get('madsnd',1)&&!snd)sound(true);madHud();size0();fitMad();setTimeout(fitMad,60);
  if(away)tip(`Your assistant earned <b>${money(away)}</b> while you were away`)}
 const madSave=async()=>{try{await db('put','mad',{time:Date.now(),g:lab.g});P.bad=0}catch{if(!P.bad++)tip('This browser would not save your game. Keep this page open')}};
@@ -3312,7 +3343,7 @@ function fitMad(){const h=view.ch-view.pad;view.z=Math.max(h/sim.H,Math.min(view
  saveLab=()=>mad()?madSave():o.saveLab();fitPlay=()=>mad()?fitMad():o.fitPlay();hud=()=>mad()?madHud():(factoryXp(),o.hud());stat=()=>{if(!mad())o.stat()};drawPlay=()=>mad()?drawMad():o.drawPlay();
  startPlay=async f=>{document.body.classList.remove('mad');$('mcard').hidden=$('mgift').hidden=true;await o.startPlay(f);if(lab)lab.core=Core.bonus};startSandbox=()=>{document.body.classList.remove('mad');$('mcard').hidden=$('mgift').hidden=true;o.startSandbox()};
  home=()=>{o.home();$('mcard').hidden=$('mgift').hidden=true;$('hcore').querySelector('b').textContent='Core level '+Core.lv;$('hcore').querySelector('small').textContent=Core.lv>1?`Every game pays ${Math.round((Core.bonus-1)*100)}% more`:'Every game you play feeds it';$('hcbar').style.width=Core.part*100+'%';
-  db('get','mad').then(d=>{$('hmad').querySelector('small').textContent=d?`${d.g.found.length} substances found, ${money(d.g.money)}`:'Mix things. Find out what happens'}).catch(()=>{})};
+  db('get','mad').then(d=>{$('hmad').querySelector('small').textContent=d?`${SETS[d.g.n||0]?.name??'Free lab'}, ${money(d.g.money)}`:'Mix things. Find out what happens'}).catch(()=>{})};
  const pi={...playInput};
  playInput.down=e=>mad()?madDown(e):pi.down.call(playInput,e);playInput.move=e=>mad()?madMove(e):pi.move.call(playInput,e);playInput.up=c=>mad()?madUp():pi.up.call(playInput,c)}
 function factoryXp(){const l=lab.g.lv;if(l>Core.d.labLv){Core.add(45*(l-Core.d.labLv));Core.d.labLv=l;store.set('core',Core.d)}}
@@ -3327,21 +3358,26 @@ function ideaText(r){const[a,b,T]=r,deg=Math.abs(T)>999?T.toLocaleString('en'):T
 function newIdea(){const was=Q.idea;for(let k=0;k<6;k++){Q.idea=lab.idea();if(Q.idea!==was)break}Q.ideaAt=lab.t;Q.isig=''}
 // ---- The bars
 function madHud(){
- const g=lab.g,n=lab.set.size;$('mm').textContent=money(g.money);$('mr').textContent=lab.rate>=1?money(lab.rate)+' a second':'';$('mn').textContent=n;
+ const g=lab.g,n=lab.set.size;$('mm').textContent=money(g.money);$('mr').textContent=lab.rate>=1?money(lab.rate)+' a second':'';$('mn').textContent=lab.book.size;
  const x=lab.mult();$('mx').textContent='×'+x.toFixed(x<10?1:0);$('mx').style.setProperty('--p',Math.min(1,(x-1)/9));$('mx').classList.toggle('on',x>1.25);
  $('mov').style.width=(lab.frenzy?lab.frenzy/4.8:g.over)+'%';const ov=$('mover');ov.disabled=g.over<100||!!lab.frenzy;$('movt').textContent=lab.frenzy?'OVERLOAD ×5':g.over>=100?'Overload ready. Tap!':'Overload '+(g.over|0)+'%';ov.classList.toggle('on',g.over>=100||!!lab.frenzy);
  // Ideas come by themselves early on, and later when you have been stuck for a bit.
- if(Q.idea&&(lab.set.has(Q.idea[3])||!lab.can(Q.idea)||!lab.reach(Q.idea)))Q.idea=null;const wait=n<9?0:n<25?600:1100;
- if(!Q.idea&&lab.t-lab.lastFind>=(n<9?90:wait)&&!Q.gift)newIdea();
+ if(Q.idea&&(lab.set.has(Q.idea[3])||!lab.can(Q.idea)||!lab.reach(Q.idea)))Q.idea=null;const wait=lab.free?900:g.n?420:0;
+ if(!Q.idea&&lab.t-lab.lastFind>=(wait||90)&&!Q.gift&&!lab.done)newIdea();
  const is=Q.idea?Q.idea.join():'none';if(is!==Q.isig){Q.isig=is;const b=$('midea');b.replaceChildren();b.hidden=!Q.idea;if(Q.idea){for(const k of[Q.idea[0],Q.idea[1]].filter(Boolean)){const q=document.createElement('button');q.className='is';q.append(sw(M[k]));q.setAttribute('aria-label','Pick '+nm(k));q.onclick=()=>pickInk(k);b.append(q)}el(b,'span','',ideaText(Q.idea));const r=el(b,'button','ir','Another');r.onclick=()=>{newIdea();madHud()}}}
  // Tools
- const T=lab.temp|0,h=$('mhot'),c=$('mcold');h.hidden=!lab.lv('burner');c.hidden=!lab.lv('freezer');$('mzap').hidden=!lab.lv('spark');h.setAttribute('aria-pressed',lab.tool==='hot');c.setAttribute('aria-pressed',lab.tool==='cold');h.lastChild.textContent=lab.tool==='hot'?T.toLocaleString('en')+'°':'Heat';c.lastChild.textContent=lab.tool==='cold'?T+'°':'Chill';if(lab.t%30<6)$('mempty').classList.toggle('on',lab.full()>.6);
+ const T=lab.temp|0,h=$('mhot'),c=$('mcold');h.hidden=lab.hot<50;c.hidden=lab.chill>-9;$('mzap').hidden=!lab.lv('spark');h.setAttribute('aria-pressed',lab.tool==='hot');c.setAttribute('aria-pressed',lab.tool==='cold');h.lastChild.textContent=lab.tool==='hot'?T.toLocaleString('en')+'°':'Heat';c.lastChild.textContent=lab.tool==='cold'?T+'°':'Chill';if(lab.t%30<6)$('mempty').classList.toggle('on',lab.full()>.6);
  // Shelf: ingredients with secrets left come first
- const sec=lab.secrets(),sig=n+Q.ink+[...sec].join();if(sig!==Q.sig){const grew=Q.n!==n;Q.sig=sig;Q.n=n;const keep=$('mshelf').scrollLeft,l=[...g.found].reverse().sort((a,b)=>sec.has(b)-sec.has(a));
+ const sec=lab.secrets(),sig=n+Q.ink+g.n+[...sec].join();if(sig!==Q.sig){const grew=Q.n!==n;Q.sig=sig;Q.n=n;const keep=$('mshelf').scrollLeft,l=(lab.free?g.found.filter(k=>sec.has(k)).slice(-14):[...lab.set].filter(k=>sec.has(k)||g.got.includes(k)));if(!l.includes(Q.ink))l.push(Q.ink);
   $('mshelf').replaceChildren(...l.map(k=>{const b=matBtn(MAT[M[k]],()=>pickInk(k));b.setAttribute('aria-pressed',Q.ink===k);if(sec.has(k))b.classList.add('sec');b.style.setProperty('--c',TC[tierOf(k)]);return b}));$('mshelf').scrollLeft=grew?0:keep}
+ goals();
  const shop=lab.shop(),ss=shop.map(s=>s.k+s.cost+(g.money>=s.cost)).join();if(ss!==Q.shop){Q.shop=ss;$('mshop').replaceChildren(...shop.map(s=>{const b=document.createElement('button');b.className='sh';el(b,'b','',s.name);el(b,'small','',s.tip);el(b,'i','',money(s.cost));b.disabled=g.money<s.cost;b.onclick=()=>{if(lab.buy(s.k)){chord([0,4,7,12],.05);buzz(15);tip(`<b>${s.name}</b> ${s.k==='burner'&&lab.lv('burner')===1?'is ready. Tap Heat':s.tip}`);madSave();madHud()}};return b}))}
  while(lab.news.length)newFind(lab.news.shift());
- if(!Q.gift&&!Q.cards.length&&$('mcard').hidden&&!lab.frenzy&&lab.giftDue())crate()}
+ if(lab.side){if($('mcard').hidden)tip(`Also made <b>${low(lab.side)}</b>. It is in your notebook`);lab.side=''}
+ if(!Q.gift&&!Q.cards.length&&$('mcard').hidden&&!lab.frenzy){if(lab.done)setDone();else if(lab.giftDue())crate()}}
+// What this set has to make. A question mark is still to find.
+function goals(){const b=$('mgoal'),q=lab.now,sg=q?lab.g.n+lab.g.did.join():'free';if(sg===Q.gsig)return;Q.gsig=sg;b.replaceChildren();if(!q){el(b,'b','','Free lab');return}el(b,'b','',`${q.name}, ${lab.g.did.length} of ${q.goals.length}`);const r=el(b,'div');for(const k of [...lab.g.did,...q.goals.filter(k=>!lab.g.did.includes(k))]){const i=el(r,'i');if(lab.g.did.includes(k))i.append(sw(M[k]));else i.textContent='?'}}
+function setDone(){const q=lab.now,nx=SETS[lab.g.n+1],b=$('mgift');Q.gift=[1];madUp();b.replaceChildren();el(b,'b','',q.name+' finished!');const r=el(b,'div','gs');for(const k of q.goals)r.append(sw(M[k]));el(b,'i','','+'+money(lab.prize()));const go=el(b,'button','go',nx?'Next: '+nx.name:'Open the free lab');go.onclick=()=>{const was=lab.hot,cw=lab.chill;lab.next();Core.add(40+lab.g.n*10);lab.core=Core.bonus;Object.assign(Q,{gift:null,idea:null,ink:[...lab.set][0]});b.hidden=true;chord([0,5,9,12,17],.06);if(lab.hot>50&&was<50)tip('<b>You have a burner now.</b> Tap Heat');else if(lab.chill<-9&&cw>-9)tip('<b>You have a freezer now.</b> Tap Chill');madSave();madHud()};b.hidden=false;Q.shake=10;Q.flash=.35;Q.fc='#ffcf4a';for(let k=0;k<120;k++)Q.fx.push({x:lab.cx,y:lab.y0+40,vx:Math.random()*5-2.5,vy:-Math.random()*3.2,t:80+Math.random()*50,c:TC[k&3],s:1.5+Math.random()*2});chord([0,4,7,12,16,19,24,28],.08);buzz([40,40,40,40,120])}
 function pickInk(k){Q.ink=k;note(0,0,.04,.08);if(lab.hand)lab.hand.k=k;madHud();$('mshelf').querySelector('[aria-pressed=true]')?.scrollIntoView({inline:'nearest',block:'nearest'})}
 // ---- A discovery is the big moment
 function newFind(f){
@@ -3353,9 +3389,9 @@ function nextCard(){const f=Q.cards.shift(),b=$('mcard');if(!f){b.hidden=true;re
  b.replaceChildren();b.style.setProperty('--c',TC[f.t]);el(b,'small','',(f.chain>1?`Chain ×${f.chain}  `:'')+TIER[f.t]+' discovery');const s=sw(M[f.k]);b.append(s);el(b,'b','',nm(f.k));el(b,'span','',MAT[M[f.k]].tip||'');el(b,'i','','+'+money(f.bonus));b.hidden=false;b.style.animation='none';b.offsetWidth;b.style.animation='';
  clearTimeout(Q.ct);Q.ct=setTimeout(nextCard,Q.cards.length?900:1900+f.t*500);b.onclick=()=>{clearTimeout(Q.ct);nextCard()}}
 // ---- Pick one of three crates
-function crate(){const o=lab.offer();if(!o.length)return;Q.gift=o;madUp();const b=$('mgift');b.replaceChildren();el(b,'b','',lab.g.gifts?'New crate! Pick one':'Your first crate! Pick one');el(b,'span','','You cannot make these yourself');const r=el(b,'div','gr');chord([0,5,9,12],.08,.07);buzz(25);
- for(const c of o){const q=el(r,'button','','');q.style.setProperty('--c',TC[tierOf(c.k)]);q.append(sw(M[c.k]));el(q,'b','',nm(c.k));el(q,'small','',c.n===1?'Leads to 1 new thing':'Leads to '+c.n+' new things');q.onclick=()=>{lab.take(c.k);Q.gift=null;b.hidden=true;Q.ink=c.k;Q.idea=null;lab.lastFind=lab.t-60;chord([0,7,12],.05);buzz(15);madSave();madHud()}}b.hidden=false}
-function notebook(){const n=lab.set.size,all=new Set(lab.rec.flatMap(r=>[r[0],r[1],r[3]]).filter(Boolean)),left=new Set(lab.open().map(r=>r[3])).size;open(`Notebook, ${n} of ${all.size}`,b=>{const p=el(b,'p','',left?`${left} more can be found with what you have right now.`:'Nothing more to find with what you have. A crate is on its way.');p.style.margin='0 0 10px';
+function crate(){const o=lab.offer();if(!o.length)return;Q.gift=o;madUp();const b=$('mgift');b.replaceChildren();el(b,'b','',lab.g.gifts?'New ingredient':'Your first crate');el(b,'span','',o.length>1?'Pick one. The other comes later':'For this set');const r=el(b,'div','gr');chord([0,5,9,12],.08,.07);buzz(25);
+ for(const c of o){const q=el(r,'button','','');q.style.setProperty('--c',TC[tierOf(c.k)]);q.append(sw(M[c.k]));el(q,'b','',nm(c.k));el(q,'small','',lab.goals?'':c.n===1?'Leads to 1 new thing':'Leads to '+c.n+' new things');q.onclick=()=>{lab.take(c.k);Q.gift=null;b.hidden=true;Q.ink=c.k;Q.idea=null;lab.lastFind=lab.t-60;chord([0,7,12],.05);buzz(15);madSave();madHud()}}b.hidden=false}
+function notebook(){const all=new Set(lab.all.flatMap(r=>[r[0],r[1],r[3]]).filter(Boolean));open(`Notebook, ${lab.book.size} of ${all.size}`,b=>{const p=el(b,'p','','Everything you have ever made or been given. Tap one to pour it.');p.style.margin='0 0 10px';
  for(let t=3;t>=0;t--){const l=lab.g.found.filter(k=>tierOf(k)===t);if(!l.length)continue;const h=el(b,'h3','',`${TIER[t]}, ${l.length}`);h.style.color=TC[t];const g=el(b,'div','mg');for(const k of l)g.append(matBtn(MAT[M[k]],()=>{$('dlg').close();pickInk(k);tip(`<b>${nm(k)}</b> ${MAT[M[k]].tip||''}`)}))}})}
 // ---- Drawn over the pixels
 function drawMad(){
@@ -3367,9 +3403,9 @@ function drawMad(){
  if(lab.tool==='hot'){for(let k=0;k<13;k++){const f=2+Math.abs(Math.sin(now*.011+k*1.9))*5*(.5+warm);R(lab.x0+4+k*7,lab.y1+BK.t+6-f,4,f,k%2?'#ff9a3c':'#5aa8ff')}}
  if(lab.golds.length)for(const q of lab.golds){const u=1-q.t/80;g.globalAlpha=Math.min(1,q.t/25);g.fillStyle=q.big?`hsl(${(now*.5)%360},95%,70%)`:'#ffd75e';for(let k=0;k<(q.big?16:7);k++){const an=k/(q.big?16:7)*6.283,r=u*(q.big?26:12);g.fillRect(X(q.x+Math.cos(an)*r),Y(q.y+Math.sin(an)*r),z*(q.big?2:1.3),z*(q.big?2:1.3))}g.textAlign='center';g.font=`800 ${(q.big?24:16)*D}px system-ui,sans-serif`;g.fillText((q.big?'JACKPOT ':'Gold ')+money(q.v),X(q.big?lab.cx:Math.max(lab.x0+16,Math.min(lab.x1-16,q.x))),Y(q.y-6-u*14));if(q.t===79&&!q.rang){q.rang=1;chord(q.big?[0,7,12,16,19,24,28]:[12,19],q.big?.08:.05,.08);if(q.big){Q.shake=14;Q.flash=.6;Q.fc='#ffcf4a';buzz([30,30,30,30,90])}}g.globalAlpha=1}
  for(const p of Q.fx){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.t--;g.globalAlpha=Math.min(1,p.t/30);R(p.x,p.y,p.s,p.s,p.c)}g.globalAlpha=1;Q.fx=Q.fx.filter(p=>p.t>0);if(Q.fx.length>500)Q.fx.splice(0,Q.fx.length-500);
- g.textAlign='center';for(const p of lab.pops){const m=Math.min(1,p.v/(40+lab.set.size*14));g.globalAlpha=Math.min(1,p.t/22);g.font=`800 ${(12+m*9)*D}px system-ui,sans-serif`;g.fillStyle=m>.6?'#ffe07a':'#fff3c4';g.fillText('+'+money(p.v),X(p.x),Y(p.y-(44-p.t)*.35));if(p.t>=43&&!p.rang&&now-Q.note>75){p.rang=1;Q.note=now;note(PENTA[Math.min(13,lab.streak/22|0)]+12,0,.035,.12,'sine')}}g.globalAlpha=1;
+ g.textAlign='center';for(const p of lab.pops){const m=Math.min(1,p.v/(40+lab.g.count*14));g.globalAlpha=Math.min(1,p.t/22);g.font=`800 ${(12+m*9)*D}px system-ui,sans-serif`;g.fillStyle=m>.6?'#ffe07a':'#fff3c4';g.fillText('+'+money(p.v),X(p.x),Y(p.y-(44-p.t)*.35));if(p.t>=43&&!p.rang&&now-Q.note>75){p.rang=1;Q.note=now;note(PENTA[Math.min(13,lab.streak/22|0)]+12,0,.035,.12,'sine')}}g.globalAlpha=1;
  if(lab.frenzy){g.globalAlpha=.11+.03*Math.sin(now*.005);g.fillStyle=`hsl(${now*.06%360},90%,60%)`;g.fillRect(0,0,view.c.width,view.c.height);g.globalAlpha=1}
- if(lab.set.size<6&&!lab.hand&&lab.t-lab.touch>40&&Q.idea){g.textAlign='center';g.fillStyle='#e9ecffcc';g.font=`600 ${15*D}px system-ui,sans-serif`;const w=lab.touch?['Now pick the other one','and pour it on top']:['Hold your finger here','to pour '+low(Q.ink)];w.forEach((s,k)=>g.fillText(s,X(lab.cx),Y(lab.y0+34)+k*21*D))}
+ if(!lab.g.n&&lab.g.did.length<2&&!lab.hand&&lab.t-lab.touch>40&&Q.idea){g.textAlign='center';g.fillStyle='#e9ecffcc';g.font=`600 ${15*D}px system-ui,sans-serif`;const w=lab.touch?['Now pick the other one','and pour it on top']:['Hold your finger here','to pour '+low(Q.ink)];w.forEach((s,k)=>g.fillText(s,X(lab.cx),Y(lab.y0+34)+k*21*D))}
  if(Q.flash>.01){g.globalAlpha=Q.flash;g.fillStyle=Q.fc||'#fff';g.fillRect(0,0,view.c.width,view.c.height);g.globalAlpha=1;Q.flash*=.86}
 }
 $('hmad').onclick=()=>startMad(false);$('mbook').onclick=notebook;
@@ -3379,7 +3415,7 @@ $('mzap').onpointerdown=()=>{lab.hand={zap:1,k:Q.ink,x:0,y:0}};for(const t of['p
 $('mover').onclick=()=>{if(lab.overload()){Q.shake=16;Q.flash=.4;Q.fc='#ff7ad9';chord([0,3,6,9,12,15,18,21,24],.05,.1);buzz([60,30,60]);madHud()}};
 if($('home').hidden===false)home();
 </script>
-<script>const BUILD='098ee7e0f8';</script><script>
+<script>const BUILD='8310b4fa3e';</script><script>
 'use strict';
 // Only in the installed or hosted version: offline play, the Install button and updates that arrive by themselves.
 let installAsk=null;
