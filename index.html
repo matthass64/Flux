@@ -47,7 +47,7 @@ dialog{border:0;border-radius:16px;background:#171527;color:var(--ink);padding:0
 #pm{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}#pr{display:block;font-size:12px;color:var(--dim)}#pgoal{width:200px;font-size:12px;color:#e6e8f6;text-shadow:0 1px 3px #000}#pgoal div{height:6px;border-radius:3px;background:#0008;margin-top:4px;overflow:hidden}#pbar{display:block;height:100%;background:var(--hi);border-radius:3px}
 #pe{pointer-events:auto;height:40px;padding:0 14px;border-radius:20px;background:#ffd45e;color:#2b1d00;font-weight:700}#pe:disabled{background:var(--panel);color:var(--dim)}#pe.on{background:#ff8a3c}
 body:not(.mad) #mad,body:not(.mad) #mdock,body.mad #play,body.mad #pdock,body.mad #midea[hidden],body:not(.mad) #mgoal{display:none!important}
-body.play #top,body.play #rail,body.play #brush,body.play #dock>*:not(#pdock):not(#mdock),body.play #info,body.play #found,body.play #ctl .ic:not([aria-label=Sound]):not([aria-label=Settings]){display:none!important}#pdock{display:none}body.play #pdock{display:flex;justify-content:space-between;gap:10px;min-height:58px;align-items:center}
+body.play #top,body.play #rail,body.play #brush,body.play #dock>*:not(#pdock):not(#mdock):not(#odock),body.play #info,body.play #found,body.play #ctl .ic:not([aria-label=Sound]):not([aria-label=Settings]){display:none!important}#pdock{display:none}body.play #pdock{display:flex;justify-content:space-between;gap:10px;min-height:58px;align-items:center}
 #pmats,#pshop,#panel .row{display:flex;gap:6px}#pmats button,#panel .row>button:not(.sh):not(.pb){width:64px;height:54px;border-radius:9px;display:grid;justify-items:center;align-content:center;gap:4px;font-size:12px;border:2px solid transparent}#pmats canvas,#panel canvas{width:44px;height:20px;border-radius:4px;image-rendering:pixelated}#pmats svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}#pmats button[aria-pressed=true],#panel button[aria-pressed=true]{border-color:var(--hi)!important;background:#ffffff14}
 .sh{position:relative;min-width:128px;max-width:190px;min-height:54px;border-radius:10px;background:#6cf0c22b;text-align:left;padding:6px 10px!important;line-height:1.2}.sh b,.sh small{display:block}.sh small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px;color:#c3c7dd}.sh i{font-style:normal;font-weight:700;color:var(--hi);font-size:13px}.sh:disabled{background:#ffffff0d}.sh:disabled i{color:var(--dim)}.sh[aria-pressed=true]{outline:2px solid var(--hi)}.pb{height:54px;padding:0 14px!important;border-radius:10px;background:#ffffff14}
 #news,#panel{position:fixed;left:50%;transform:translateX(-50%);background:#171527f7;border-radius:14px;padding:12px 16px;z-index:3}#news{top:calc(64px + var(--t));width:min(380px,86vw);display:grid;gap:4px;box-shadow:0 0 0 2px #6cf0c255,0 10px 40px #0009}#news b{font-size:18px}#news small{color:var(--hi)}#news span{color:#cfd2e6}#news button{justify-self:end;height:40px;padding:0 18px;border-radius:10px;background:var(--hi);color:#08241b;font-weight:700}
@@ -62,11 +62,17 @@ body.play #top,body.play #rail,body.play #brush,body.play #dock>*:not(#pdock):no
 #mtools{display:flex;gap:5px}#mtools button{flex:1;height:38px;border-radius:9px;background:#ffffff12;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}#mhot[aria-pressed=true]{background:#e2552b!important;color:#fff}#mcold[aria-pressed=true]{background:#3f8fe0!important;color:#fff}#mzap:active{background:#8a6be0!important}#mempty.on{animation:pul .5s infinite alternate}
 #mshelf{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x}#mshelf::-webkit-scrollbar{display:none}#mshelf button{position:relative;flex:none;width:58px;height:48px;border-radius:9px;display:grid;justify-items:center;align-content:center;gap:3px;font-size:10.5px;line-height:1.05;border:2px solid transparent;opacity:.5}#mshelf button.sec{opacity:1}#mshelf button.sec::after{content:'';position:absolute;top:3px;right:5px;width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 6px var(--c)}#mshelf button[aria-pressed=true]{border-color:var(--hi);background:#ffffff14;opacity:1}#mshelf canvas{width:36px;height:15px;border-radius:3px;image-rendering:pixelated}
 #mcard{position:fixed;top:calc(104px + var(--t));left:50%;transform:translateX(-50%);z-index:4;width:min(270px,80vw);display:grid;justify-items:center;gap:3px;text-align:center;background:#12101ff2;border-radius:16px;padding:12px 14px;box-shadow:0 0 0 2px var(--c),0 0 40px color-mix(in srgb,var(--c) 55%,transparent);animation:card .28s cubic-bezier(.2,1.6,.4,1)}#mcard small{color:var(--c);font-weight:700}#mcard canvas{width:96px;height:38px;border-radius:7px;image-rendering:pixelated;margin:4px 0}#mcard b{font-size:20px;line-height:1.1}#mcard span{font-size:12.5px;color:#c9cce0}#mcard i{font-style:normal;font-weight:800;color:#ffe07a;font-size:17px}
-#mgift{position:fixed;inset:auto 8px calc(210px + var(--b));margin:auto;max-width:440px;z-index:4;background:#171527f7;border-radius:16px;padding:14px;display:grid;justify-items:center;gap:3px;box-shadow:0 0 0 2px #ffcf4a88,0 20px 60px #000c;animation:card .28s}#mgift>b{font-size:18px}#mgift>span{color:var(--dim);font-size:13px}body.mad #tip{top:calc(250px + var(--t))}#midea{width:max-content}#mgoal{position:fixed;top:calc(108px + var(--t));left:8px;right:8px;display:grid;justify-items:center;gap:6px;pointer-events:none}#mgoal b{font-size:15px}#mgoal div{display:flex;gap:4px;justify-content:center;flex-wrap:wrap}#mgoal i{width:31px;height:22px;border-radius:6px;background:#ffffff14;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px;color:#ffffff66;overflow:hidden}#mgoal canvas{width:31px;height:22px;image-rendering:pixelated}
+#mgift{position:fixed;inset:auto 8px calc(210px + var(--b));margin:auto;max-width:440px;z-index:4;background:#171527f7;border-radius:16px;padding:14px;display:grid;justify-items:center;gap:3px;box-shadow:0 0 0 2px #ffcf4a88,0 20px 60px #000c;animation:card .28s}#mgift>b{font-size:18px}#mgift>span{color:var(--dim);font-size:13px}body.mad #tip{top:calc(250px + var(--t))}#midea{width:max-content}body.one #play,body.one #pdock,body.one #gbar,body:not(.one) #one,body:not(.one) #odock{display:none!important}#dock>#odock{display:flex}
+#one{position:fixed;top:calc(8px + var(--t));left:calc(14px + var(--l));display:grid;pointer-events:none;text-shadow:0 1px 6px #000}#om{font-size:27px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}#or{font-size:14px;color:var(--hi);font-weight:600}#ol{font-size:12.5px;color:var(--dim)}
+#odock{flex-direction:column;gap:6px}#olab{position:relative;display:flex;align-items:center;gap:10px;min-height:50px;border-radius:12px;padding:6px 12px;background:#ffffff10;text-align:left;overflow:hidden;isolation:isolate}#olab svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex:none}#olab span{flex:1;min-width:0;display:grid}#olab b{font-size:15px}#olab small{font-size:12px;color:#ffffffa8}#olab i{font-style:normal;font-weight:800;font-size:15px}#olab u{position:absolute;inset:0 auto 0 0;background:#8f4dff55;z-index:-1}#olab.on{background:linear-gradient(120deg,#8f4dff,#ff4fa8)}#olab.on u{display:none}#olab.ev{background:linear-gradient(120deg,#ffb02e,#ff4fa8)}
+#ohd{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--dim)}#oamt{height:30px;padding:0 14px;border-radius:15px;background:#ffffff14;color:var(--hi);font-weight:700;font-size:12.5px}
+#olist{display:flex;flex-direction:column;gap:5px;max-height:min(214px,30vh);overflow-y:auto;scrollbar-width:none;touch-action:pan-y}#olist::-webkit-scrollbar{display:none}#olist .dr{flex:none;display:flex;align-items:center;gap:9px;height:50px;border-radius:11px;background:#ffffff0d;padding:0 5px 0 10px}#olist canvas{width:34px;height:26px;border-radius:6px;image-rendering:pixelated;flex:none}#olist .nm{flex:1;min-width:0;display:grid;gap:3px}#olist .nm b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#olist .nm small{font-size:11.5px;color:var(--dim);white-space:nowrap}#olist .nm em{display:block;height:4px;border-radius:2px;background:#ffffff18;overflow:hidden}#olist .nm em u{display:block;height:100%;background:var(--hi)}#olist .by{width:104px;height:42px;border-radius:9px;background:#ffffff10;color:#ffffff70;display:grid;align-content:center;justify-items:center;font-size:11px;line-height:1.15;touch-action:manipulation}#olist .by b{font-size:14.5px}#olist .by.ok{background:var(--hi);color:#08241b}
+#mgoal small{font-size:11.5px;color:#ffcf4a}#mgoal i.dr{box-shadow:inset 0 0 0 2px #ffcf4a;color:#ffcf4a}#home #hone{background:var(--hi);color:#08241b;width:260px}#home #hone small{color:#0d4433}#home #hone b{font-size:21px}#home .old{font-size:12.5px;color:var(--dim);margin:8px 0 -2px}
+#mgoal{position:fixed;top:calc(108px + var(--t));left:8px;right:8px;display:grid;justify-items:center;gap:6px;pointer-events:none}#mgoal b{font-size:15px}#mgoal div{display:flex;gap:4px;justify-content:center;flex-wrap:wrap}#mgoal i{width:31px;height:22px;border-radius:6px;background:#ffffff14;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px;color:#ffffff66;overflow:hidden}#mgoal canvas{width:31px;height:22px;image-rendering:pixelated}
 #mgift .gs{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin:8px 0}#mgift .gs canvas{width:44px;height:24px}#mgift>i{font-style:normal;font-weight:800;color:#ffe07a;font-size:22px}#mgift .go{margin-top:8px;height:46px;width:100%;border-radius:12px;background:linear-gradient(120deg,#8f4dff,#ff4fa8);font-size:16px;font-weight:700}
 #mgift .gr{display:flex;gap:7px;width:100%;margin-top:8px}#mgift .gr button{flex:1 1 0;min-width:0;border-radius:12px;padding:10px 5px;background:#ffffff10;display:grid;justify-items:center;gap:5px;box-shadow:inset 0 0 0 1.5px var(--c)}#mgift canvas{width:56px;height:24px;border-radius:5px;image-rendering:pixelated}#mgift .gr b{font-size:13.5px;line-height:1.1}#mgift small{font-size:11px;color:var(--c)}
 @keyframes card{from{transform:translateX(-50%) scale(.6);opacity:0}}#mgift{--k:0}@keyframes pul{to{filter:brightness(1.45)}}@media(prefers-reduced-motion:reduce){#mcard,#mgift,#mover.on,#mempty.on{animation:none}}
-#hcore{width:260px;margin-bottom:6px;text-align:center}#hcore b{font-size:15px}#hcore small{display:block;color:var(--dim);font-size:12.5px}#hcore div{height:6px;border-radius:3px;background:#ffffff18;margin-top:6px;overflow:hidden}#hcbar{display:block;height:100%;background:var(--hi)}#home #hmad{background:linear-gradient(120deg,#8f4dff,#ff4fa8)}#home #hmad small{color:#ffe3f6}
+#hcore{width:260px;margin-bottom:6px;text-align:center}#hcore b{font-size:15px}#hcore small{display:block;color:var(--dim);font-size:12.5px}#hcore div{height:6px;border-radius:3px;background:#ffffff18;margin-top:6px;overflow:hidden}#hcbar{display:block;height:100%;background:var(--hi)}
 #home{position:fixed;inset:0;z-index:5;display:grid;place-content:center;justify-items:center;gap:12px;background:radial-gradient(circle at 50% 120%,#1c4a4a,#0a0914 62%)}#home h1{margin:0 0 10px;font-size:64px;letter-spacing:.02em;line-height:1}#home h1 i{font-style:normal;color:var(--hi)}#home .hb{width:260px;padding:14px 18px;border-radius:14px;background:#ffffff14;text-align:left}#home .hb b{display:block;font-size:19px}#home .hb small{color:var(--dim);font-size:13px}#hinst{height:44px;padding:0 20px;border-radius:12px;background:#ffd45e;color:#2b1d00;font-weight:700}#hnew{color:var(--dim);height:36px;padding:0 12px}#home .hr{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 @media(max-width:700px){#pgoal{width:120px}.sh small{display:none}.sh{min-width:92px}}
 @media(orientation:portrait){
@@ -74,7 +80,7 @@ body.play #top,body.play #rail,body.play #brush,body.play #dock>*:not(#pdock):no
 body.play #pdock{flex-direction:column-reverse;align-items:stretch;gap:8px;min-height:126px;justify-content:flex-start}#pshop:empty::before{content:"Things to buy show up here";color:var(--dim);font-size:13px;align-self:center;padding-left:6px}#pshop{min-height:58px}#pshop .sh{flex:1 1 0;min-width:0;max-width:none;padding:6px 8px!important}#pshop .sh b{font-size:13.5px}#pshop .sh small{display:block;white-space:normal;font-size:11px;line-height:1.15}#pmats button{flex:1 1 0;max-width:72px;width:auto}
 #panel{width:auto;grid-template-columns:1fr;bottom:calc(150px + var(--b))}#news{top:calc(116px + var(--t))}body.play #tip{top:calc(112px + var(--t));max-width:88vw}
 #ctl{top:calc(56px + var(--t))}body.play #ctl{top:calc(8px + var(--t))}#rail{top:calc(108px + var(--t))}#brush{top:calc(108px + var(--t))}#found{top:calc(108px + var(--t))}#info{top:calc(20px + var(--t));left:auto;right:8px;transform:none;max-width:56vw;overflow:hidden;text-overflow:ellipsis}
-#home .hr{flex-direction:column}
+#home .hr{flex-direction:column}#home .ho{gap:7px}#home .ho .hb{padding:9px 16px;border-radius:11px}#home .ho .hb b{font-size:15px}#home .ho .hb small{font-size:12px}
 /* Sized for a 360 x 780 screen such as a Galaxy S24: slim, but still at least 40px to tap. */
 #pcore{height:38px;padding:0 12px 0 4px;gap:8px}#pl{width:28px;height:28px;font-size:14px}#pm{font-size:16px}#pr{font-size:11px}#pe{height:32px;font-size:12px}#pgoal{font-size:12px}#pgoal div{height:4px}
 #ctl{height:38px;padding:2px}#ctl .ic{width:36px;height:34px}#ctl .ic svg{width:18px;height:18px}
@@ -91,13 +97,13 @@ body.play #pdock{min-height:102px;gap:5px}#pshop{min-height:46px;gap:5px}#pshop 
 <div id="ctl" class="bar"></div><div id="rail" class="bar"></div>
 <div id="brush" class="bar"><button class="ic" id="bp" aria-label="Bigger brush"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><span id="sz"></span><button class="ic" id="bm" aria-label="Smaller brush"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div>
 <div id="tip" hidden></div><div id="found" role="status" hidden></div>
-<div id="dock" class="bar"><div id="tabs"></div><div id="mats"></div><div id="mdock"><button id="mover" disabled><span id="mov"></span><span id="movt"></span></button><div id="mshop"></div><div id="mtools"><button id="mcold" hidden><svg viewBox="0 0 24 24"><path d="M12 3v18M4 7l16 10M20 7 4 17"/></svg><span>Chill</span></button><button id="mhot" hidden><svg viewBox="0 0 24 24"><path d="M12 3q5 5 5 10a5 5 0 0 1-10 0q0-3 2-5 1 3 3 3 1-4 0-8"/></svg><span>Heat</span></button><button id="mzap" hidden><svg viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg><span>Zap</span></button><button id="mempty"><svg viewBox="0 0 24 24"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/></svg><span>Empty</span></button></div><div id="mshelf"></div></div><div id="pdock"><div id="pmats"></div><div id="pshop"></div></div></div>
+<div id="dock" class="bar"><div id="tabs"></div><div id="mats"></div><div id="odock"><button id="olab" hidden><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-6 10a1.5 1.5 0 0 0 1.3 2h13.4a1.5 1.5 0 0 0 1.300-2L14 9V3M7 15h10"/></svg><span><b></b><small></small></span><i></i><u id="olp"></u></button><div id="ohd" hidden><span>Droppers</span><button id="oamt">Buy 1</button></div><div id="olist"></div></div><div id="mdock"><button id="mover" disabled><span id="mov"></span><span id="movt"></span></button><div id="mshop"></div><div id="mtools"><button id="mcold" hidden><svg viewBox="0 0 24 24"><path d="M12 3v18M4 7l16 10M20 7 4 17"/></svg><span>Chill</span></button><button id="mhot" hidden><svg viewBox="0 0 24 24"><path d="M12 3q5 5 5 10a5 5 0 0 1-10 0q0-3 2-5 1 3 3 3 1-4 0-8"/></svg><span>Heat</span></button><button id="mzap" hidden><svg viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg><span>Zap</span></button><button id="mback"><svg viewBox="0 0 24 24"><path d="M10 6l-6 6 6 6M4 12h16"/></svg><span>Core</span></button><button id="mempty"><svg viewBox="0 0 24 24"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/></svg><span>Empty</span></button></div><div id="mshelf"></div></div><div id="pdock"><div id="pmats"></div><div id="pshop"></div></div></div>
 <dialog id="dlg"><div class="hd"><h2 id="dt"></h2><button class="close" id="dx">Close</button></div><div class="bd" id="db"></div></dialog>
 <div id="play"><div id="pcore" class="bar"><span id="pl">1</span><span><span id="pm">$0</span><span id="pr"></span></span></div><div id="pgoal"><span id="pn"></span><div><span id="pbar"></span></div></div><button id="pe" hidden></button></div>
 <div id="news" role="status" hidden></div><div id="panel" hidden></div><div id="gbar" hidden></div>
 <div id="mad"><div class="bar" id="mcash"><span><span id="mm">$0</span><span id="mr"></span></span></div><span id="mx">×1.0</span><button id="mbook" aria-label="Notebook"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><b id="mn">4</b></button></div>
-<div id="midea" hidden></div><div id="mgoal"></div><div id="mcard" role="status" hidden></div><div id="mgift" hidden></div>
-<div id="home"><h1>FL<i>U</i>X</h1><div id="hcore"><b>Core level 1</b><small></small><div><span id="hcbar"></span></div></div><div class="hr"><button id="hmad" class="hb"><b>Mad Scientist</b><small>Mix things. Find out what happens</small></button><button id="hplay" class="hb"><b>Factory</b><small>Start with a handful of sand</small></button><button id="hsand" class="hb"><b>Sandbox</b><small>Every material, no money, no rules</small></button></div><button id="hinst" hidden>Install on this device</button><button id="hnew" hidden>Start again</button></div>
+<div id="one"><b id="om">$0</b><span id="or"></span><small id="ol"></small></div><div id="midea" hidden></div><div id="mgoal"></div><div id="mcard" role="status" hidden></div><div id="mgift" hidden></div>
+<div id="home"><h1>FL<i>U</i>X</h1><div class="hr"><button id="hone" class="hb"><b>Play</b><small>Start with a handful of sand</small></button></div><div id="hcore" hidden><b>Core level 1</b><small></small><div><span id="hcbar"></span></div></div><div class="old">Other modes</div><div class="hr ho"><button id="hmad" class="hb"><b>Mad Scientist</b><small>Mix things. Find out what happens</small></button><button id="hplay" class="hb"><b>Factory</b><small>Start with a handful of sand</small></button><button id="hsand" class="hb"><b>Sandbox</b><small>Every material, no money, no rules</small></button></div><button id="hinst" hidden>Install on this device</button><button id="hnew" hidden>Start Factory again</button></div>
 <div id="boot" hidden>Growing a world…</div>
 <script>
 'use strict';
@@ -2825,12 +2831,15 @@ class Mad{
   // The same product pays less and less until the beaker is emptied, so mixing something else is always better.
   const n=this.paid[k]=(this.paid[k]||0)+1;if(n>900)return;const v=this.value(k)*.15*Math.max(.08,1-n/500)*this.mult();
   this.earn(v,x,y);this.streak=Math.min(300,this.streak+.55*Math.max(.15,1-n/400));if(!this.frenzy)this.g.over=Math.min(100,this.g.over+.022*Math.max(.1,1-n/500))}
- earn(v,x,y){v*=this.core??1;this.g.money+=v;this.sec+=v;this.pop=(this.pop||0)+v;this.px=x;this.py=y}
+ cash(v){if(this.host)this.host.pay(v);else this.g.money+=v}
+ // Inside the main game everything pays in seconds of what your droppers make.
+ get sec1(){const h=this.host;return Math.max(3*h.L.unit*h.core,h.rate)}
+ earn(v,x,y){v*=this.host?this.sec1*.04/(1+this.g.count*.06):this.core??1;this.cash(v);this.sec+=v;this.pop=(this.pop||0)+v;this.px=x;this.py=y}
  find(k,x,y){
   // Something that is not part of this set goes into the notebook without a fuss.
-  if(this.goals&&!this.goals.has(k)){if(!this.book.has(k)){this.note(k);this.side=k;const v=Math.round(10+this.g.count*3);this.g.money+=v}return}
+  if(this.goals&&!this.goals.has(k)){if(!this.book.has(k)){this.note(k);this.side=k;this.cash(this.host?this.sec1*2:Math.round(10+this.g.count*3))}return}
   if(this.set.has(k))return;this.set.add(k);this.note(k);if(this.goals)this.g.did.push(k);else if(this.book!==this.set)this.book.add(k);const n=++this.g.count,t=tierOf(k),gap=this.t-this.lastFind;this.chain=gap<360?(this.chain||1)+1:1;this.lastFind=this.t;
-  const bonus=Math.round(30*1.055**Math.min(220,n)*[1,1.6,3,10][t]*Math.min(5,this.chain));this.g.money+=bonus;this.sec+=0;this.news.push({k,t,bonus,x,y,chain:this.chain,n});this.streak=Math.min(300,this.streak+40);if(!this.frenzy)this.g.over=Math.min(100,this.g.over+7)}
+  const bonus=this.host?Math.round(this.sec1*20*[1,1.5,2.5,6][t]*Math.min(3,this.chain)):Math.round(30*1.055**Math.min(220,n)*[1,1.6,3,10][t]*Math.min(5,this.chain));this.cash(bonus);this.sec+=0;this.news.push({k,t,bonus,x,y,chain:this.chain,n});this.streak=Math.min(300,this.streak+40);if(!this.frenzy)this.g.over=Math.min(100,this.g.over+7)}
  // A new crate: one of three ingredients you could not have made yourself.
  giftDue(){if(this.goals)return !this.done&&!this.open().length&&this.g.got.length<this.now.start.length+this.now.extra.length;return this.set.size-START.length>=this.nextGift()||this.open().length===0}
  nextGift(){const g=this.g.gifts;return 4+g*5+Math.floor(g*g*.15)}
@@ -2843,7 +2852,7 @@ class Mad{
   const l=Object.entries(gain).map(([k])=>({k,n:grow(k).size-base.size-1})).filter(c=>c.n>0).map(c=>({...c,s:Math.min(c.n,14)*.7+rnd()*2.2-tierOf(c.k)*1.2+(this.g.gifts<6&&EASY.includes(c.k)?12-this.g.gifts:0)})).sort((a,b)=>b.s-a.s),o=[];
   for(const c of l){if(o.length>2)break;if(!o.some(q=>MAT[M[q.k]].tray===MAT[M[c.k]].tray&&l.length>8))o.push(c)}for(const c of l)if(o.length<3&&!o.includes(c))o.push(c);return o}
  take(k){this.g.gifts++;if(this.goals&&!this.g.got.includes(k))this.g.got.push(k);this.set.add(k);this.note(k);if(this.goals)return;if(!this.g.found.includes(k))this.g.found.push(k)}
- shop(){const n=this.g.count,late=/burner|freezer|spark/;return Object.entries(SHOP2).filter(([k,d])=>n>=d.from&&(this.free||!late.test(k))&&this.lv(k)<d.cost.length).map(([k,d])=>({k,name:d.name+(this.lv(k)?' '+(this.lv(k)+1):''),tip:d.tip(this.lv(k)),cost:d.cost[this.lv(k)]})).sort((a,b)=>a.cost-b.cost).slice(0,2)}
+ shop(){if(this.host)return[];const n=this.g.count,late=/burner|freezer|spark/;return Object.entries(SHOP2).filter(([k,d])=>n>=d.from&&(this.free||!late.test(k))&&this.lv(k)<d.cost.length).map(([k,d])=>({k,name:d.name+(this.lv(k)?' '+(this.lv(k)+1):''),tip:d.tip(this.lv(k)),cost:d.cost[this.lv(k)]})).sort((a,b)=>a.cost-b.cost).slice(0,2)}
  buy(k){const d=SHOP2[k],c=d?.cost[this.lv(k)];if(c===undefined||this.g.money<c)return false;this.g.money-=c;this.g.up[k]=this.lv(k)+1;return true}
  idea(){const o=this.open();if(!o.length)return null;const w=r=>(r[2]?1:0)+tierOf(r[3])*.5+rnd();return o.map(r=>[w(r),r]).sort((a,b)=>a[0]-b[0])[0][1]}
  pourRate(){return 240*1.4**this.lv('pour')}
@@ -2857,11 +2866,11 @@ class Mad{
    if(this.t%3)return;for(let j=-3;j<=3;j+=2){const a=x+j;let b=y;while(b<this.y1-1){const u=s.m[s.i(a,b)];if(u&&KD[u]<4)break;b++}const i=s.i(a,b),u=s.m[i];if(s.m[s.i(a,b-1)]===0)s.put(s.i(a,b-1),t);if(IGN[u]<1e8){s.T[i]=Math.max(s.T[i],IGN[u]+60);s.heatUp(i);s.wake(i)}}return}
   for(let j=0;j<n;j++)for(let q=0;q<4;q++){const i=s.i(x+(rnd()*11-5|0),y+(rnd()*7-3|0));if(s.m[i]===0||kd!==4&&KD[s.m[i]]>=4){s.put(i,t);if(kd===2||kd===3)s.vy[i]=1;break}}
   // Gold turns up now and then in anything you pour.
-  if(rnd()<n*.0011*(1+this.lv('luck')*.8)){const big=rnd()<.06,v=Math.round((big?12:1)*(12+this.g.count*3)*(1+this.g.count*.05)*(this.frenzy?3:1));this.g.money+=v;this.golds.push({x,y,v,big,t:80})}}
+  if(rnd()<n*.0011*(1+this.lv('luck')*.8)){const big=rnd()<.06;let v=Math.round((big?12:1)*(12+this.g.count*3)*(1+this.g.count*.05)*(this.frenzy?3:1));if(this.host)v=Math.round(this.sec1*(big?60:6));this.cash(v);this.golds.push({x,y,v,big,t:80})}}
  overload(){if(this.g.over<100||this.frenzy)return false;this.g.over=0;this.frenzy=480;return true}
  away(sec){const h=this.lv('helper');if(!h||sec<60)return 0;const v=Math.floor(this.g.steady*.5*Math.min(43200,sec));this.g.money+=v;return v}
  tick(){
-  const s=this.s,g=this.g;this.t++;this.live=true;
+  const s=this.s,g=this.g;this.t++;this.live=true;this.host?.earn();
   if(this.hand){this.touch=this.t;const h=this.hand;this.acc+=this.pourRate()/60;const n=this.acc|0;this.acc-=n;if(h.zap)this.zapAt();else if(this.set.has(h.k)||this.book.has(h.k))this.drop(h.k,h.x,h.y,n)}
   // Overload: everything you own rains into the beaker at once, secrets first.
   if(this.frenzy){this.frenzy--;if(this.frenzy%40===39||!this.rain){const sec=[...this.secrets()],p=sec.length&&rnd()<.75?sec:[...this.set];this.rain=[0,1].map(()=>p[rnd()*p.length|0])}
@@ -2885,6 +2894,77 @@ class Mad{
  assist(){const h=this.lv('helper');if(!h||this.t-this.touch<420||this.frenzy)return;
   if(!this.job||this.job.t<=0){if(this.full()>.55)this.empty();const l=this.rec.filter(r=>this.set.has(r[3])&&this.can(r)&&r[2]===0&&r[1]&&!/^(TNT|NITRO|DYNA|BLASTG|MININGC|PUTTY)$/.test(r[0]+r[1]));if(!l.length)return;const r=l[rnd()*l.length|0];this.job={r,t:300}}
   const j=this.job;j.t--;if(j.t>160&&this.t%(5-h)===0)this.drop(j.t>230?j.r[0]:j.r[1],this.cx+Math.sin(j.t*.1)*30|0,this.y0+10,3)}
+}
+</script><script>
+'use strict';
+// The main game: droppers feed the Core, the Core pays for the lab, the lab makes new droppers.
+// No drawing here, so tests can play it.
+// Each layer has its own few droppers. Finishing a layer melts them all into the Core for good and opens the next.
+const LAYERS=[
+ {name:'Earth',first:'SAND',unit:1,hue:165,evolve:1.5e9,labs:[['Garden',600,['MUD','COAL']],['Volcano',8e4,['OBSID','BRICK']],['Kitchen',1.2e7,['CARAM','TOAST']]]},
+ {name:'Metal',first:'IRONP',unit:1e3,hue:28,evolve:4e14,labs:[['Building site',2e7,['RUST','RCONC']],['Smelter',1.5e10,['BRONZE','STEEL']],['Treasure room',3e12,['ELECTRUM','ROSEG']]]},
+ {name:'Fire and glass',first:'GLASS',unit:1e7,hue:290,evolve:5e20,labs:[['Snack bar',1.5e12,['POPC','JAM']],['Coloured fire',1e14,[]],['Stained glass',6e15,['GLASSB','GLASSR']],['Acid lab',3e18,['BRINE','ACID']]]},
+ {name:'Deep science',first:'ALUM',unit:1e12,hue:205,evolve:0,labs:[['Deep freeze',4e18,['ICE']],['Aircraft',5e20,['DURAL','MAGNALI']],['Jet engine',3e23,['NICHR','STAINL','SUPERA']]]}];
+const COSTS=[10,160,2200,3.2e4,4.8e5,7.5e6,1.2e8,2e9],BASES=[1,8,60,430,3100,2.3e4,1.75e5,1.4e6],GROW=1.13,STEPS=[10,25,50,75,100];
+const steps=l=>STEPS.filter(s=>l>=s).length+(l>100?Math.floor((l-100)/50):0),nextStep=l=>STEPS.find(s=>l<s)??100+50*(Math.floor((l-100)/50)+1);
+const OH=208,OW=100,OFY=202;// world height, chamber width, Core floor
+class One{
+ constructor(save){
+  this.main=true;const s=this.s=new Sim(8,OH);s.id='one';s.surf=new Int16Array(s.W);s.ents=[];s.holdTime=true;s.time=.5;s.day=1;s.sky.fill(0);s.wmode=4;s.back.fill(1);
+  this.cx=s.W>>1;this.x0=this.cx-(OW>>1);this.x1=this.x0+OW;this.fy=OFY;s.rect(this.x0-60,OFY,OW+120,4,M.CASE,true);s.rect(this.x0-3,4,3,OFY,M.CASE,true);s.rect(this.x1,4,3,OFY,M.CASE,true);s.tops();s.wakeAll();
+  this.g={v:1,money:0,layer:0,drops:{},labs:0,boost:1,earned:0,best:0,gold:0,mad:null,...save};
+  if(!LAYERS[this.g.layer])this.g.layer=0;this.g.drops[this.L.first]??=0;for(const k of Object.keys(this.g.drops))if(!this.keys().includes(k))delete this.g.drops[k];
+  this.t=0;this.hand=null;this.hold=0;this.fever=0;this.golds=null;this.nextGold=2400;this.acc={};this.pops=[];this.shine=0;this.eaten=0;this.hacc=0;this.vac=0;this.lumps=[]}
+ get L(){return LAYERS[this.g.layer]}
+ // Every dropper this layer can have, in order: the first one, then what each finished lab gave.
+ keys(all){const l=[this.L.first];this.L.labs.forEach(([,,d],k)=>{if(all||k<this.g.labs)l.push(...d)});return l}
+ slot(k){return this.keys(true).indexOf(k)}
+ lv(k){return this.g.drops[k]||0}
+ get core(){return 3**this.g.layer*this.g.boost}
+ makes(k){const l=this.lv(k);return BASES[this.slot(k)]*this.L.unit*l*2**steps(l)*this.core}
+ get rate(){let r=0;for(const k of this.keys())r+=this.makes(k);return r}
+ get power(){return this.fever?5:1}
+ cost(k,n=1){const l=this.lv(k);return COSTS[this.slot(k)]*this.L.unit*GROW**l*(GROW**n-1)/(GROW-1)}
+ most(k){const l=this.lv(k),c=COSTS[this.slot(k)]*this.L.unit*GROW**l;return Math.max(0,Math.floor(Math.log(1+this.g.money*(GROW-1)/c)/Math.log(GROW)+1e-9))}
+ buy(k,n=1){const c=this.cost(k,n);if(n<1||!this.keys().includes(k)||this.g.money<c)return 0;const a=steps(this.lv(k));this.g.money-=c;this.g.drops[k]=this.lv(k)+n;return steps(this.lv(k))>a?2:1}
+ // The lab: pay for the next set, then finish it to get its droppers.
+ get lab(){return this.L.labs[this.g.labs]}
+ get labSet(){return this.lab?SETS.findIndex(q=>q.name===this.lab[0]):-1}
+ openLab(){const l=this.lab;if(!l||this.g.paid||this.g.money<l[1])return false;this.g.money-=l[1];this.g.paid=true;return true}
+ finishLab(){const l=this.lab;if(!l||!this.g.paid)return null;this.g.paid=false;this.g.labs++;if(!l[2].length)this.g.boost*=3;return l[2]}
+ get canEvolve(){return !!this.L.evolve&&!this.lab&&this.g.money>=this.L.evolve}
+ evolve(){if(!this.canEvolve)return false;const g=this.g;g.layer++;g.labs=0;g.paid=false;g.drops={[this.L.first]:0};g.money=COSTS[0]*this.L.unit*1.5;this.empty();this.lumps=[];this.golds=null;this.hold=0;return true}
+ pay(v){this.g.money+=v;this.g.earned+=v}
+ // Pouring by hand always beats waiting: a fixed amount to begin with, then a share of what the droppers make.
+ handRate(){return Math.max(3*this.L.unit*this.core,this.rate*.35)*(1+this.hold/300)}
+ earn(){this.pay(this.rate*this.power/60);if(this.fever)this.fever--}
+ away(sec){if(sec<60)return 0;const v=Math.floor(this.rate*.5*Math.min(43200,sec));this.pay(v);return v}
+ grab(){if(!this.golds)return null;const p=this.golds;this.golds=null;this.nextGold=this.t+2700+rnd()*2400;this.g.gold++;if(this.g.gold%3===0){this.fever=720;return{fever:true,...p}}const v=Math.max(20*this.L.unit*this.core,this.rate*45);this.pay(v);return{v,...p}}
+ empty(){const s=this.s;for(let y=1;y<s.H-1;y++)for(let x=1;x<s.W-1;x++){const i=s.i(x,y);if(s.m[i]!==M.CASE)s.put(i,0);s.T[i]=20}s.booms=[];s.queue=[];s.P.fill(0);s.U.fill(0);s.V.fill(0)}
+ best(){return this.keys().filter(k=>this.lv(k)).pop()??this.L.first}
+ // Where a dropper hangs, and how much it visibly pours each second.
+ x(k){const l=this.keys(),i=l.indexOf(k);return Math.round(this.x0+OW*(i+.5)/l.length)}
+ flow(k){const l=this.lv(k);return l?Math.min(110,12+l*1.8+steps(l)*8):0}
+ spill(k,x,y,w){const s=this.s,t=M[k],kd=KD[t];
+  // Solid things fall as tumbling lumps of their own, so they never jam against each other.
+  if(kd===1){if(this.lumps.length<90)this.lumps.push({k,x:x+(rnd()*w*2-w)*.6,y,vy:.6,vx:rnd()*.2-.1,s:3+(rnd()*2|0),a:rnd()*6,va:rnd()*.12-.06});return 14}
+  const i=s.i(x+(rnd()*w*2-w|0),y+(rnd()*3|0));if(s.m[i]===0||KD[s.m[i]]>=4){s.put(i,t);s.vy[i]=1}return 1}
+ tick(){
+  const s=this.s;this.t++;this.earn();
+  for(const k of this.keys()){let a=(this.acc[k]??rnd()*14)+this.flow(k)*(this.fever?2:1)/60;const need=KD[M[k]]===1?14:1;while(a>=need)a-=this.spill(k,this.x(k),(this.ny??22)+4,2);this.acc[k]=a}
+  if(this.hand){this.hold=Math.min(600,this.hold+1);const v=this.handRate()*this.power/60;this.pay(v);this.vac+=v;this.hacc+=1.6+this.hold/250;const k=this.best(),need=KD[M[k]]===1?14:1,x=Math.max(this.x0+6,Math.min(this.x1-6,this.hand.x)),y=Math.max(30,Math.min(OFY-24,this.hand.y));while(this.hacc>=need)this.hacc-=this.spill(k,x+(rnd()*5-2|0),y,4);
+   if(this.t%24===0){this.pops.push({v:this.vac,x:x+(rnd()*24-12),y:y-4,t:44});this.vac=0;if(this.pops.length>6)this.pops.shift()}}
+  else this.hold=Math.max(0,this.hold-2);
+  // The Core swallows what reaches it: at once near the middle, slowly at the edges, and gas that gathers at the top.
+  let n=0;for(let y=OFY-13;y<OFY;y++)for(let x=this.x0;x<this.x1;x++){const i=s.i(x,y),t=s.m[i];if(!t||t===M.CASE)continue;const d=Math.hypot(x-this.cx,(y-OFY)*1.3);if(d<13||y>OFY-3&&rnd()<.16||rnd()<.012){s.put(i,0);s.wake(i);n++}}
+  if(this.t%4===0)for(let y=5;y<(this.ny??22)-6;y++)for(let x=this.x0;x<this.x1;x++){const i=s.i(x,y);if(s.m[i]&&s.m[i]!==M.CASE)s.put(i,0)}
+  // Never let the chamber fill up.
+  if(this.t%30===0)for(let y=60;y<OFY-40;y++)for(let x=this.x0;x<this.x1;x++){const i=s.i(x,y),q=KD[s.m[i]];if(s.m[i]&&q>=4&&rnd()<.25)s.put(i,0)}
+  for(const l of this.lumps){l.vy=Math.min(3.2,l.vy+.045);l.y+=l.vy;l.x+=l.vx+(this.cx-l.x)*.0025*l.vy;l.a+=l.va;if(l.y>OFY-6-Math.max(0,7-Math.abs(l.x-this.cx)*.5)){l.hit=1;n+=6;this.hits?.push(l)}}this.lumps=this.lumps.filter(l=>!l.hit);
+  this.eaten+=n;this.shine+=(Math.min(1,n/9)-this.shine)*.08;
+  if(!this.golds&&this.t>this.nextGold&&this.rate>0)this.golds={x:this.x0+14+rnd()*(OW-28),y:(this.ny??22)+4,t:0};
+  if(this.golds){const p=this.golds;p.t++;p.y+=.16;p.x+=Math.sin(p.t*.05)*.25;if(p.y>OFY-16){this.golds=null;this.nextGold=this.t+1800}}
+  for(const p of this.pops)p.t--;this.pops=this.pops.filter(p=>p.t>0)}
 }
 </script><script>
 'use strict';
@@ -3115,6 +3195,7 @@ function weatherMenu(){open('Weather and disasters',b=>{
 function bookMenu(){const all=Object.keys(DISC);open(`Discoveries, ${found.size} of ${all.length}`,b=>{el(b,'p','','Things you have seen happen. The rest are hints.').style.margin='0 0 10px';const g=el(b,'div','grid');for(const n of all.sort((a,b)=>found.has(b)-found.has(a))){const y=found.has(n);const c=card(g,y?n:'?',y?'':DISC[n]);c.classList.add(y?'yes':'no')}})}
 function sel(b,label,id,opts,val,fn){const r=el(b,'label','rowl');el(r,'span','',label);const s=el(r,'select');s.id=id;for(const[v,n]of opts)s.add(new Option(n,v));s.value=val;s.onchange=()=>fn(s.value)}
 function setMenu(){open('Settings',b=>{
+ if(lab?.main||lab?.host){oneMenu(b);return}
  if(lab?.mad){const t=el(b,'button','card','');el(t,'b','','Back to the title');el(t,'small','','Your game is saved');t.onclick=()=>{$('dlg').close();home()};el(b,'h3','','How to play');const p=el(b,'p');p.style.cssText='margin:0 0 12px;color:var(--dim)';p.textContent='Pick an ingredient, then hold your finger in the beaker. A dot means it still has something to find. Empty the beaker when it fills up or stops paying. Fill the Overload bar for a burst of everything at once.';if(self.setScreen)sel(b,'Hold the phone','ori',[['portrait','Upright'],['landscape','Sideways']],store.get('screen','portrait'),v=>{store.set('screen',v);setScreen()});const r=el(b,'button','card','');el(r,'b','','Start Mad Scientist again');const rs=el(r,'small','','Forgets everything you found here');r.onclick=()=>{if(!r.dataset.s){r.dataset.s=1;rs.textContent='Tap again to erase it';return}$('dlg').close();startMad(true).then(()=>saveLab())};return}
  if(self.setScreen)sel(b,'Hold the phone','ori',[['portrait','Upright'],['landscape','Sideways']],store.get('screen','portrait'),v=>{store.set('screen',v);setScreen()});
  const t=el(b,'button','card','');el(t,'b','','Back to the title');el(t,'small','','Your game is saved');t.onclick=()=>{$('dlg').close();home()};if(lab){el(b,'h3','','How to play');const p=el(b,'p');p.style.cssText='margin:0;color:var(--dim)';p.textContent='Hold to pour. Drag a machine to move it. Tap it to upgrade or sell it. Selling gives back everything you paid. Two fingers move and zoom.';
@@ -3213,7 +3294,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)auto();if(a
 'use strict';
 // The screen for the game mode. It starts almost empty and gains one control at a time.
 let lab=null;
-const money=v=>v<1e4?'$'+Math.floor(v).toLocaleString('en'):v<1e6?'$'+(v/1e3).toFixed(v<1e5?1:0)+'k':'$'+(v/1e6).toFixed(2)+'M';
+const money=v=>{if(v<1e4)return'$'+Math.floor(v).toLocaleString('en');if(v<1e6)return'$'+(v/1e3).toFixed(v<1e5?1:0)+'k';const e=Math.min(10,Math.floor(Math.log10(v)/3+1e-9)),x=v/10**(3*e);return e>9?'$'+v.toExponential(2).replace('e+','e'):'$'+x.toFixed(x<100?2:1)+['','k','M','B','T','Qa','Qi','Sx','Sp','Oc'][e]};
 const P={ink:'SAND',erase:false,ghost:null,sig:'',queue:[],bad:0};
 async function saveLab(){if(!lab)return;try{await db('put','lab',{v:1,time:Date.now(),game:slim(),world:packSim(lab.s)});P.bad=0}catch{if(!P.bad++)tip('This browser would not save your game. Keep this page open')}}
 function home(){
@@ -3307,7 +3388,7 @@ function drawPlay(){
  g.textAlign='center';g.font=`700 ${15*D}px system-ui,sans-serif`;for(const p of lab.pops){g.globalAlpha=Math.min(1,p.t/30);g.fillStyle='#fff0a8';g.fillText('+'+money(p.v),X(p.x),Y(lab.fy-4-(60-p.t)*.16))}g.globalAlpha=1
 }
 $('hplay').onclick=()=>startPlay(false);$('hsand').onclick=startSandbox;
-$('hnew').onclick=()=>{const b=$('hnew');if(b.dataset.sure){b.dataset.sure='';b.textContent='Start again';startPlay(true)}else{b.dataset.sure=1;b.textContent='Erase this game? Tap again'}};
+$('hnew').onclick=()=>{const b=$('hnew');if(b.dataset.sure){b.dataset.sure='';b.textContent='Start Factory again';startPlay(true)}else{b.dataset.sure=1;b.textContent='Erase the Factory game? Tap again'}};
 $('pe').onclick=()=>{if(lab.overdrive()){blip(880);hud()}};
 new ResizeObserver(()=>{const was=view.pad;size0();if(lab&&view.pad!==was){view.y+=(view.pad-was)/view.z;view.fit(sim)}}).observe($('dock'));
 addEventListener('resize',()=>{if(lab)fitPlay()});
@@ -3336,13 +3417,13 @@ async function startMad(fresh){
  Object.assign(Q,{ink:lab.set.has(Q.ink)?Q.ink:[...lab.set][0],done:0,gsig:'',sig:'',shop:'',cards:[],fx:[],idea:null,ideaAt:0,gift:null,slow:0});P.pour=false;P.ghost=null;
  if(store.get('madsnd',1)&&!snd)sound(true);madHud();size0();fitMad();setTimeout(fitMad,60);
  if(away)tip(`Your assistant earned <b>${money(away)}</b> while you were away`)}
-const madSave=async()=>{try{await db('put','mad',{time:Date.now(),g:lab.g});P.bad=0}catch{if(!P.bad++)tip('This browser would not save your game. Keep this page open')}};
+const madSave=async()=>{if(lab?.host)return oneSave();try{await db('put','mad',{time:Date.now(),g:lab.g});P.bad=0}catch{if(!P.bad++)tip('This browser would not save your game. Keep this page open')}};
 function fitMad(){const h=view.ch-view.pad;view.z=Math.max(h/sim.H,Math.min(view.cw/112,h/150));view.x=lab.cx-view.cw/view.z/2;view.y=lab.y1+9-h/view.z;view.fit(sim)}
 // Send the shared hooks to whichever game is open.
 {const o={saveLab,fitPlay,hud,stat,drawPlay,home,startPlay,startSandbox};
- saveLab=()=>mad()?madSave():o.saveLab();fitPlay=()=>mad()?fitMad():o.fitPlay();hud=()=>mad()?madHud():(factoryXp(),o.hud());stat=()=>{if(!mad())o.stat()};drawPlay=()=>mad()?drawMad():o.drawPlay();
+ saveLab=()=>lab?.main||lab?.host?oneSave():mad()?madSave():o.saveLab();fitPlay=()=>mad()?fitMad():o.fitPlay();hud=()=>mad()?madHud():(factoryXp(),o.hud());stat=()=>{if(!mad())o.stat()};drawPlay=()=>mad()?drawMad():o.drawPlay();
  startPlay=async f=>{document.body.classList.remove('mad');$('mcard').hidden=$('mgift').hidden=true;await o.startPlay(f);if(lab)lab.core=Core.bonus};startSandbox=()=>{document.body.classList.remove('mad');$('mcard').hidden=$('mgift').hidden=true;o.startSandbox()};
- home=()=>{o.home();$('mcard').hidden=$('mgift').hidden=true;$('hcore').querySelector('b').textContent='Core level '+Core.lv;$('hcore').querySelector('small').textContent=Core.lv>1?`Every game pays ${Math.round((Core.bonus-1)*100)}% more`:'Every game you play feeds it';$('hcbar').style.width=Core.part*100+'%';
+ home=()=>{const h=lab&&(lab.main||lab.host);o.home();if(h)lab=null;document.body.classList.remove('mad','one');$('mcard').hidden=$('mgift').hidden=true;$('hcore').querySelector('b').textContent='Core level '+Core.lv;$('hcore').querySelector('small').textContent=Core.lv>1?`Every game pays ${Math.round((Core.bonus-1)*100)}% more`:'Every game you play feeds it';$('hcbar').style.width=Core.part*100+'%';
   db('get','mad').then(d=>{$('hmad').querySelector('small').textContent=d?`${SETS[d.g.n||0]?.name??'Free lab'}, ${money(d.g.money)}`:'Mix things. Find out what happens'}).catch(()=>{})};
  const pi={...playInput};
  playInput.down=e=>mad()?madDown(e):pi.down.call(playInput,e);playInput.move=e=>mad()?madMove(e):pi.move.call(playInput,e);playInput.up=c=>mad()?madUp():pi.up.call(playInput,c)}
@@ -3358,7 +3439,7 @@ function ideaText(r){const[a,b,T]=r,deg=Math.abs(T)>999?T.toLocaleString('en'):T
 function newIdea(){const was=Q.idea;for(let k=0;k<6;k++){Q.idea=lab.idea();if(Q.idea!==was)break}Q.ideaAt=lab.t;Q.isig=''}
 // ---- The bars
 function madHud(){
- const g=lab.g,n=lab.set.size;$('mm').textContent=money(g.money);$('mr').textContent=lab.rate>=1?money(lab.rate)+' a second':'';$('mn').textContent=lab.book.size;
+ const g=lab.g,n=lab.set.size;{const h=lab.host,r=h?h.rate:lab.rate;$('mm').textContent=money(h?h.g.money:g.money);$('mr').textContent=r>=1?money(r)+' a second':''}$('mback').hidden=!lab.host;$('mn').textContent=lab.book.size;
  const x=lab.mult();$('mx').textContent='×'+x.toFixed(x<10?1:0);$('mx').style.setProperty('--p',Math.min(1,(x-1)/9));$('mx').classList.toggle('on',x>1.25);
  $('mov').style.width=(lab.frenzy?lab.frenzy/4.8:g.over)+'%';const ov=$('mover');ov.disabled=g.over<100||!!lab.frenzy;$('movt').textContent=lab.frenzy?'OVERLOAD ×5':g.over>=100?'Overload ready. Tap!':'Overload '+(g.over|0)+'%';ov.classList.toggle('on',g.over>=100||!!lab.frenzy);
  // Ideas come by themselves early on, and later when you have been stuck for a bit.
@@ -3376,12 +3457,12 @@ function madHud(){
  if(lab.side){if($('mcard').hidden)tip(`Also made <b>${low(lab.side)}</b>. It is in your notebook`);lab.side=''}
  if(!Q.gift&&!Q.cards.length&&$('mcard').hidden&&!lab.frenzy){if(lab.done)setDone();else if(lab.giftDue())crate()}}
 // What this set has to make. A question mark is still to find.
-function goals(){const b=$('mgoal'),q=lab.now,sg=q?lab.g.n+lab.g.did.join():'free';if(sg===Q.gsig)return;Q.gsig=sg;b.replaceChildren();if(!q){el(b,'b','','Free lab');return}el(b,'b','',`${q.name}, ${lab.g.did.length} of ${q.goals.length}`);const r=el(b,'div');for(const k of [...lab.g.did,...q.goals.filter(k=>!lab.g.did.includes(k))]){const i=el(r,'i');if(lab.g.did.includes(k))i.append(sw(M[k]));else i.textContent='?'}}
-function setDone(){const q=lab.now,nx=SETS[lab.g.n+1],b=$('mgift');Q.gift=[1];madUp();b.replaceChildren();el(b,'b','',q.name+' finished!');const r=el(b,'div','gs');for(const k of q.goals)r.append(sw(M[k]));el(b,'i','','+'+money(lab.prize()));const go=el(b,'button','go',nx?'Next: '+nx.name:'Open the free lab');go.onclick=()=>{const was=lab.hot,cw=lab.chill;lab.next();Core.add(40+lab.g.n*10);lab.core=Core.bonus;Object.assign(Q,{gift:null,idea:null,ink:[...lab.set][0]});b.hidden=true;chord([0,5,9,12,17],.06);if(lab.hot>50&&was<50)tip('<b>You have a burner now.</b> Tap Heat');else if(lab.chill<-9&&cw>-9)tip('<b>You have a freezer now.</b> Tap Chill');madSave();madHud()};b.hidden=false;Q.shake=10;Q.flash=.35;Q.fc='#ffcf4a';for(let k=0;k<120;k++)Q.fx.push({x:lab.cx,y:lab.y0+40,vx:Math.random()*5-2.5,vy:-Math.random()*3.2,t:80+Math.random()*50,c:TC[k&3],s:1.5+Math.random()*2});chord([0,4,7,12,16,19,24,28],.08);buzz([40,40,40,40,120])}
+function goals(){const b=$('mgoal'),q=lab.now,sg=q?lab.g.n+lab.g.did.join():'free';if(lab.host&&!q)return;if(sg===Q.gsig)return;Q.gsig=sg;b.replaceChildren();if(!q){el(b,'b','','Free lab');return}el(b,'b','',`${q.name}, ${lab.g.did.length} of ${q.goals.length}`);const r=el(b,'div');for(const k of [...lab.g.did,...q.goals.filter(k=>!lab.g.did.includes(k))]){const i=el(r,'i');if(lab.g.did.includes(k))i.append(sw(M[k]));else i.textContent='?';if(lab.host?.lab?.[2].includes(k))i.className='dr'}if(lab.host?.lab?.[2].length)el(b,'small','','Gold ones become droppers')}
+function setDone(){if(lab.host)return labDone();const q=lab.now,nx=SETS[lab.g.n+1],b=$('mgift');Q.gift=[1];madUp();b.replaceChildren();el(b,'b','',q.name+' finished!');const r=el(b,'div','gs');for(const k of q.goals)r.append(sw(M[k]));el(b,'i','','+'+money(lab.prize()));const go=el(b,'button','go',nx?'Next: '+nx.name:'Open the free lab');go.onclick=()=>{const was=lab.hot,cw=lab.chill;lab.next();Core.add(40+lab.g.n*10);lab.core=Core.bonus;Object.assign(Q,{gift:null,idea:null,ink:[...lab.set][0]});b.hidden=true;chord([0,5,9,12,17],.06);if(lab.hot>50&&was<50)tip('<b>You have a burner now.</b> Tap Heat');else if(lab.chill<-9&&cw>-9)tip('<b>You have a freezer now.</b> Tap Chill');madSave();madHud()};b.hidden=false;Q.shake=10;Q.flash=.35;Q.fc='#ffcf4a';for(let k=0;k<120;k++)Q.fx.push({x:lab.cx,y:lab.y0+40,vx:Math.random()*5-2.5,vy:-Math.random()*3.2,t:80+Math.random()*50,c:TC[k&3],s:1.5+Math.random()*2});chord([0,4,7,12,16,19,24,28],.08);buzz([40,40,40,40,120])}
 function pickInk(k){Q.ink=k;note(0,0,.04,.08);if(lab.hand)lab.hand.k=k;madHud();$('mshelf').querySelector('[aria-pressed=true]')?.scrollIntoView({inline:'nearest',block:'nearest'})}
 // ---- A discovery is the big moment
 function newFind(f){
- Core.add([10,18,40,120][f.t]);lab.core=Core.bonus;Q.cards.push(f);const c=TC[f.t],n=[26,40,70,140][f.t];
+ if(!lab.host){Core.add([10,18,40,120][f.t]);lab.core=Core.bonus}Q.cards.push(f);const c=TC[f.t],n=[26,40,70,140][f.t];
  for(let k=0;k<n;k++){const a=Math.random()*6.283,v=.4+Math.random()*(1.4+f.t*.7);Q.fx.push({x:f.x,y:f.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-.6,t:50+Math.random()*40,c:k%4?c:'#ffffff',s:1+Math.random()*1.6})}
  Q.flash=lab.frenzy?Math.max(Q.flash,.08):Math.max(Q.flash,.22+f.t*.07);Q.fc=c;Q.shake=Math.max(Q.shake,3+f.t*4);Q.slow=performance.now()+[260,380,650,1000][f.t];buzz([[18],[20,30,20],[30,40,60],[40,40,40,40,120]][f.t]);
  const up=Math.min(12,(f.chain-1)*2);chord([[0,7,12],[0,4,7,12,16],[0,4,7,11,14,19],[0,4,7,12,16,19,24,28,31]][f.t].map(s=>s+up),f.t>2?.075:.06);madSave();if($('mcard').hidden)nextCard()}
@@ -3413,9 +3494,103 @@ $('mhot').onclick=()=>{lab.tool=lab.tool==='hot'?'':'hot';note(5,0,.05);madHud()
 $('mempty').onclick=()=>{lab.empty();lab.tool='';Q.flash=.12;Q.fc='#ffffff';note(-5,0,.07,.2);madHud()};
 $('mzap').onpointerdown=()=>{lab.hand={zap:1,k:Q.ink,x:0,y:0}};for(const t of['pointerup','pointercancel','pointerleave'])$('mzap').addEventListener(t,()=>{if(lab?.hand?.zap)lab.hand=null});
 $('mover').onclick=()=>{if(lab.overload()){Q.shake=16;Q.flash=.4;Q.fc='#ff7ad9';chord([0,3,6,9,12,15,18,21,24],.05,.1);buzz([60,30,60]);madHud()}};
-if($('home').hidden===false)home();
+
+</script><script>
+'use strict';
+// The screen for the main game. The lab inside it is Mad Scientist with `host` set to this game.
+const O={amt:0,sig:'',fx:[],flash:0,shake:0,rep:0,evo:0};
+const main=()=>lab&&lab.main;let oneGame=null;
+const AMT=[['Buy 1',()=>1],['Buy 10',()=>10],['To next ×2',k=>nextStep(oneGame.lv(k))-oneGame.lv(k)],['Buy max',k=>Math.max(1,oneGame.most(k))]];
+async function oneSave(){if(!oneGame)return;if(lab?.host)oneGame.g.mad=lab.g;try{await db('put','one',{time:Date.now(),g:oneGame.g,inLab:!!lab?.host});P.bad=0}catch{if(!P.bad++)tip('This browser would not save your game. Keep this page open')}}
+async function startOne(fresh){
+ let d=null;if(!fresh)try{d=await db('get','one')}catch{}
+ // Things found in the older Mad Scientist stay in the notebook.
+ oneGame=new One(d?.g);if(!d)try{const m=await db('get','mad');if(m)oneGame.g.mad={found:m.g.found}}catch{}
+ const away=d?oneGame.away((Date.now()-d.time)/1000):0;$('home').hidden=true;if(store.get('madsnd',1)&&!snd)sound(true);
+ if(d?.inLab&&oneGame.g.paid)enterLab();else showCore();
+ if(away)tip(`Your droppers made <b>${money(away)}</b> while you were away`);else if(!d)oneSave()}
+function clearPanels(){for(const k of['news','panel','gbar','mcard','mgift'])$(k).hidden=true;$('tip').hidden=true;Q.gift=null;Q.cards=[];P.pour=false;P.ghost=null}
+function showCore(){
+ const o=oneGame;clearPanels();document.body.classList.remove('mad');document.body.classList.add('play','one');lab=o;sim=o.s;sim.holdTime=true;speed=1;pause(false);O.sig='';oneHud();size0();fitOne();setTimeout(()=>{size0();fitOne()},60)}
+function enterLab(){
+ const o=oneGame,n=o.labSet;if(n<0)return showCore();clearPanels();const k=o.g.layer*3+o.g.labs,s={...o.g.mad,money:0,n,up:{pour:Math.min(4,k>>1),luck:Math.min(4,k>>1)}};if(o.g.mad?.n!==n){s.got=null;s.did=[]}
+ document.body.classList.remove('one');document.body.classList.add('play','mad');lab=new Mad(s);lab.host=o;o.g.mad=lab.g;o.hand=null;sim=lab.s;speed=1;pause(false);
+ Object.assign(Q,{ink:[...lab.set][0],sig:'',shop:'x',gsig:'',isig:'',fx:[],idea:null,ideaAt:0,slow:0});madHud();size0();fitMad();setTimeout(()=>{size0();fitMad()},60);oneSave()}
+function fitOne(){const o=lab,h=view.ch-view.pad;view.z=Math.max(h/sim.H,Math.min(view.cw/(OW+6),h/130));view.x=o.cx-view.cw/view.z/2;view.y=OFY+6-h/view.z;view.fit(sim)}
+// The lab is finished: its droppers are ready.
+function labDone(){
+ const o=oneGame,q=lab.now,got=o.lab[2],b=$('mgift');Q.gift=[1];madUp();b.replaceChildren();el(b,'b','',q.name+' finished!');
+ if(got.length){el(b,'span','',got.length>1?'New droppers for your Core':'A new dropper for your Core');const r=el(b,'div','gs');for(const k of got){const c=el(r,'div');c.style.cssText='display:grid;justify-items:center;gap:4px;font-size:13px;font-weight:600;min-width:80px';c.append(sw(M[k]));el(c,'span','',nm(k))}}else el(b,'i','','Everything earns ×3');
+ const go=el(b,'button','go','Back to the Core');go.onclick=()=>{o.finishLab();o.g.mad={...lab.g,got:null,did:[],n:-1};b.hidden=true;Q.gift=null;showCore();chord([0,5,9,12,17],.06);boom1(.3,8,'#ffcf4a');oneSave()};
+ b.hidden=false;Q.shake=10;Q.flash=.35;Q.fc='#ffcf4a';for(let k=0;k<120;k++)Q.fx.push({x:lab.cx,y:lab.y0+40,vx:Math.random()*5-2.5,vy:-Math.random()*3.2,t:80+Math.random()*50,c:TC[k&3],s:1.5+Math.random()*2});chord([0,4,7,12,16,19,24,28],.08);buzz([40,40,40,40,120])}
+function boom1(f,s,c){O.flash=Math.max(O.flash,f);O.shake=Math.max(O.shake,s);O.fc=c}
+function sparks(x,y,n,c,v=1.6){for(let k=0;k<n;k++){const a=Math.random()*6.283,u=.3+Math.random()*v;O.fx.push({x,y,vx:Math.cos(a)*u,vy:Math.sin(a)*u-.5,t:35+Math.random()*40,c:k%4?c:'#fff',s:1+Math.random()*1.5})}}
+const colr=k=>'#'+(MAT[M[k]].col??'cccccc');
+// ---- Numbers and buttons
+function buyOne(k){const o=oneGame,n=AMT[O.amt][1](k),r=o.buy(k,n);if(!r){note(-7,0,.03,.07);return false}
+ const l=o.lv(k);if(r===2){chord([0,4,7,12,16],.05);buzz([20,20,40]);boom1(.14,5,colr(k));sparks(o.x(k),24,50,colr(k),2.4);tip(`<b>${nm(k)} level ${l}</b> now earns double`)}else{note(PENTA[l%14],0,.05,.1);buzz(8);sparks(o.x(k),24,7,colr(k))}
+ oneHud();return true}
+function oneHud(){
+ const o=oneGame,g=o.g;$('om').textContent=money(g.money);const r=o.rate*o.power;$('or').textContent=r>0?money(r)+' a second'+(o.fever?'  ×5':''):'';$('ol').textContent=g.layer?`${o.L.name}, everything ×${Math.round(o.core).toLocaleString('en')}`:'';
+ // The lab button, or the next layer once every lab is done
+ const lb=$('olab'),l=o.lab,show=!!l&&(g.paid||g.labs>0||g.layer>0||o.lv('SAND')>=5)||!l&&!!o.L.evolve;if(lb.hidden===show){lb.hidden=!show}
+ if(show){const[b,s]=[lb.querySelector('b'),lb.querySelector('small')],i=lb.querySelector('i'),c=l?l[1]:o.L.evolve,ok=l?g.paid||g.money>=c:o.canEvolve;
+  b.textContent=l?(g.paid?'Back to the lab':'Lab: '+l[0]):'Evolve the Core';s.textContent=l?(g.paid?`${l[0]}, ${g.mad?.n===o.labSet?g.mad.did.length:0} of ${SETS[o.labSet].goals.length} made`:l[2].length?`Mix things to make ${l[2].length} new dropper${l[2].length>1?'s':''}`:'Finish it and everything earns ×3'):`Opens ${LAYERS[g.layer+1].name}. Everything earns ×3`;
+  i.textContent=g.paid&&l?'':money(c);lb.classList.toggle('on',ok&&!!l);lb.classList.toggle('ev',ok&&!l);$('olp').style.width=Math.min(100,g.money/c*100)+'%'}
+ $('ohd').hidden=o.keys().length<2&&o.lv(o.L.first)<10;
+ const keys=o.keys(),sig=keys.join();if(sig!==O.sig){O.sig=sig;$('olist').replaceChildren(...[...keys].reverse().map(k=>{
+   const d=document.createElement('div');d.className='dr';d.dataset.k=k;d.append(sw(M[k]));const n=el(d,'div','nm');el(n,'b','','');el(n,'small','','');el(el(n,'em'),'u');const b=el(d,'button','by');el(b,'b','','');el(b,'span','','');
+   // Hold the button to keep buying.
+   b.onpointerdown=()=>{clearInterval(O.rep);if(buyOne(k)){let w=0;O.rep=setInterval(()=>{if(++w>4&&!buyOne(k))clearInterval(O.rep)},90)}};b.onclick=e=>{if(e.detail===0)buyOne(k)};for(const t of['pointerup','pointercancel','pointerleave'])b.addEventListener(t,()=>clearInterval(O.rep));return d}))}
+ for(const d of $('olist').children){const k=d.dataset.k,lv=o.lv(k),nx=nextStep(lv),pv=[...STEPS].reverse().find(s=>lv>=s)??0,n=AMT[O.amt][1](k),c=o.cost(k,n),[b,s]=[d.querySelector('.nm b'),d.querySelector('.nm small')],y=d.querySelector('.by');
+  b.textContent=nm(k)+(lv?'  '+lv:'');s.textContent=lv?`${money(o.makes(k))} a second, ×2 at ${nx}`:'New dropper';d.querySelector('u').style.width=(lv-Math.min(lv,pv>100?100+50*Math.floor((lv-100)/50):pv))/(nx-(pv>100?100+50*Math.floor((lv-100)/50):pv))*100+'%';
+  y.classList.toggle('ok',g.money>=c);y.firstChild.textContent=money(c);y.lastChild.textContent=lv?'+'+n:'Buy';y.setAttribute('aria-label',`Buy ${nm(k)} for ${money(c)}`)}}
+$('oamt').onclick=()=>{O.amt=(O.amt+1)%AMT.length;$('oamt').textContent=AMT[O.amt][0];note(4,0,.04,.06);oneHud()};
+$('olab').onclick=()=>{const o=oneGame;if(o.lab){if(o.g.paid)return enterLab();if(o.openLab()){chord([0,7,12],.06);enterLab()}else note(-7,0,.03,.07);return}
+ if(!o.canEvolve){note(-7,0,.03,.07);return}
+ const b=$('mgift');b.replaceChildren();el(b,'b','','Evolve the Core?');el(b,'span','',`Your ${o.L.name} droppers and money melt into it. From then on everything earns ×3, and you start on ${LAYERS[o.g.layer+1].name}. Your notebook stays.`).style.textAlign='center';const y=el(b,'button','go','Evolve');y.onclick=()=>{b.hidden=true;evolveNow()};const n=el(b,'button','','Not yet');n.style.cssText='height:40px;width:100%;color:var(--dim)';n.onclick=()=>b.hidden=true;b.hidden=false};
+function evolveNow(){const o=oneGame;if(!o.evolve())return;O.evo=150;boom1(.6,18,'#ffffff');for(let k=0;k<5;k++)sparks(o.cx,OFY-8,60,`hsl(${o.L.hue+k*12},95%,70%)`,4.5);chord([0,7,12,16,19,24,28,31],.11,.1);buzz([80,40,80,40,200]);O.sig='';tip(`<b>${o.L.name}.</b> Buy your first ${nm(o.L.first).toLowerCase()} dropper`);oneSave();oneHud()}
+// ---- Touch
+function oneDown(e){if(!$('mgift').hidden)return;const o=oneGame,p=o.golds;
+ if(p&&Math.hypot((p.x-view.x)*view.z-e.clientX,(p.y-view.y)*view.z-e.clientY)<44){const r=o.grab();sparks(r.x,r.y,90,'#ffcf4a',3);boom1(.25,9,'#ffcf4a');buzz([30,30,60]);if(r.fever){chord([0,3,6,9,12,15,18,21,24],.05,.1);tip('<b>Gold rush!</b> Everything pays ×5')}else{chord([0,7,12,19,24],.06);o.pops.push({v:r.v,x:Math.max(o.x0+18,Math.min(o.x1-18,r.x)),y:r.y,t:70,big:1})}oneHud();return}
+ P.pour=true;oneMove(e)}
+function oneMove(e){if(!P.pour)return;const c=view.cell(e.clientX,e.clientY);oneGame.hand={x:c[0],y:c[1]-(e.pointerType==='touch'?Math.round(26/view.z):0)}}
+function oneUp(){P.pour=false;if(oneGame)oneGame.hand=null}
+// ---- Drawn over the pixels
+function drawOne(){
+ const o=oneGame,now=performance.now(),g=view.g,D=view.dpr,z=view.z*D,X=x=>(x-view.x)*z,Y=y=>(y-view.y)*z,R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(X(x),Y(y),w*z+.5,h*z+.5)};g.setTransform(1,0,0,1,0,0);
+ if(O.shake>.2){sim.shake=O.shake*.35;O.shake*=.88}else sim.shake=0;if(O.evo)O.evo--;
+ // The Core: more facets and colour each layer, brighter the more it eats
+ const H=o.L.hue,big=1+o.g.layer*.12+O.evo/150*1.6,s=(8+o.shine*2.2+Math.sin(now*.003)*.5)*big,cx=o.cx+.5,cy=OFY-3,gr=g.createRadialGradient(X(cx),Y(cy),0,X(cx),Y(cy),z*s*4.2);
+ gr.addColorStop(0,`hsla(${H},95%,72%,${.55+o.shine*.35})`);gr.addColorStop(.35,`hsla(${H},95%,60%,.22)`);gr.addColorStop(1,`hsla(${H},90%,55%,0)`);g.fillStyle=gr;g.fillRect(X(cx-s*4.2),Y(cy-s*4.2),z*s*8.4,z*s*8.4);
+ const n=(5+o.g.layer*2)*2;for(let q=0;q<2;q++)for(let k=0;k<n;k++){const u=now*(q?-.0005:.0004)*(1+o.shine),a=k/n*6.283+u,b=(k+1)/n*6.283+u,m=q?.62:1,ra=s*m*(k%2?1:.74),rb=s*m*(k%2?.74:1);g.fillStyle=`hsl(${H+(k%3)*12+q*14},88%,${(q?68:46)+(k*37%20)+o.shine*12}%)`;g.beginPath();g.moveTo(X(cx),Y(cy));g.lineTo(X(cx+Math.cos(a)*ra),Y(cy+Math.sin(a)*ra));g.lineTo(X(cx+Math.cos(b)*rb),Y(cy+Math.sin(b)*rb));g.fill()}
+ R(o.x0-60,OFY,OW+120,30,'#14111f');R(o.x0-60,OFY,OW+120,1,`hsl(${H},60%,45%)`);
+ o.hits=o.hits?.slice(-6)??[];for(const l of o.hits)sparks(l.x,l.y,4,colr(l.k),1.1);o.hits.length=0;
+ for(const l of o.lumps){const c=SW[M[l.k]]??swatch(M[l.k]);SW[M[l.k]]=c;g.save();g.translate(X(l.x),Y(l.y));g.rotate(l.a);g.imageSmoothingEnabled=false;g.drawImage(c,(l.s*7|0)%16,(l.s*5|0)%4,l.s,l.s,-l.s*z/2,-l.s*z/2,l.s*z,l.s*z);g.restore()}
+ // Droppers
+ const top=Math.max(16,view.y+(88*D)/z);O.top=top;for(const k of o.keys()){if(!o.lv(k))continue;const x=o.x(k),c=colr(k),w=9+Math.min(4,steps(o.lv(k)));o.ny=top;R(x-w/2,top-5,w,6,'#3b3854');R(x-w/2,top-5,w,1,'#6d6a92');R(x-w/2+1,top-4,w-2,4,c);R(x-2.5,top+1,5,2,'#5a5678');for(let q=0;q<Math.min(5,steps(o.lv(k)));q++)R(x-w/2+1+q*1.8,top-6.4,1,1,'#ffe07a')}
+ if(o.golds){const p=o.golds,r=5+Math.sin(now*.008),a=g.createRadialGradient(X(p.x),Y(p.y),0,X(p.x),Y(p.y),r*3*z);a.addColorStop(0,'#ffe58acc');a.addColorStop(1,'#ffcf4a00');g.fillStyle=a;g.fillRect(X(p.x-r*3),Y(p.y-r*3),r*6*z,r*6*z);for(let q=-4;q<=4;q++){const w=Math.sqrt(Math.max(0,20-q*q));R(p.x-w,p.y+q,w*2,1.1,q<-1?'#fff3b0':q<2?'#ffd75e':'#e0a42c')}}
+ for(const p of O.fx){p.x+=p.vx;p.y+=p.vy;p.vy+=.04;p.t--;g.globalAlpha=Math.min(1,p.t/25);R(p.x,p.y,p.s,p.s,p.c)}g.globalAlpha=1;O.fx=O.fx.filter(p=>p.t>0).slice(-500);
+ g.textAlign='center';for(const p of o.pops){g.globalAlpha=Math.min(1,p.t/22);g.font=`800 ${(p.big?26:14+o.hold/75)*D}px system-ui,sans-serif`;g.fillStyle=p.big?'#ffcf4a':'#fff0b8';g.fillText('+'+money(p.v),X(p.x),Y(p.y-(44-p.t)*.35));if(!p.rang){p.rang=1;note(PENTA[Math.min(13,o.hold/46|0)]+12,0,.03,.1,'sine')}}g.globalAlpha=1;
+ if(!o.rate&&!o.g.layer&&!o.hand&&o.g.money<10){g.fillStyle='#e9ecffcc';g.font=`600 ${16*D}px system-ui,sans-serif`;g.fillText('Hold your finger here',X(o.cx),Y(OFY-70));g.fillText('to pour sand into the Core',X(o.cx),Y(OFY-70)+22*D)}
+ if(o.fever){g.globalAlpha=.10+.03*Math.sin(now*.005);g.fillStyle='#ffb52e';g.fillRect(0,0,view.c.width,view.c.height);g.globalAlpha=1}
+ if(O.flash>.01){g.globalAlpha=O.flash;g.fillStyle=O.fc||'#fff';g.fillRect(0,0,view.c.width,view.c.height);g.globalAlpha=1;O.flash*=.87}}
+function oneMenu(b){
+ const c=(t,s)=>{const x=el(b,'button','card','');el(x,'b','',t);x.sm=el(x,'small','',s);return x};c('Back to the title','Your game is saved').onclick=()=>{$('dlg').close();home()};
+ el(b,'h3','','How to play');const p=el(b,'p');p.style.cssText='margin:0 0 12px;color:var(--dim)';p.textContent=lab.host?'Pick an ingredient, then hold your finger in the beaker. Make everything on the list to finish the lab. The Core button takes you back at any time, and your droppers keep earning.':'Hold your finger to pour by hand. Buy droppers and they pour by themselves. The lab makes new droppers. Tap the golden drops. When every lab in a layer is done, evolve the Core to open the next one.';
+ if(self.setScreen)sel(b,'Hold the phone','ori',[['portrait','Upright'],['landscape','Sideways']],store.get('screen','portrait'),v=>{store.set('screen',v);setScreen()});
+ const r=c('Start this game again','Erases your droppers and labs');r.onclick=()=>{if(!r.dataset.s){r.dataset.s=1;r.sm.textContent='Tap again to erase it';return}$('dlg').close();document.body.classList.remove('mad');startOne(true).then(oneSave)}}
+// Send the shared hooks here when this game is open.
+{const w={fitPlay,hud,stat,drawPlay,home,startMad,startPlay,startSandbox};
+ fitPlay=()=>main()?fitOne():w.fitPlay();hud=()=>main()?oneHud():w.hud();stat=()=>{if(!main())w.stat()};drawPlay=()=>main()?drawOne():w.drawPlay();
+ for(const k of['startMad','startPlay','startSandbox']){const f=w[k],g=a=>{oneGame=null;document.body.classList.remove('one');return f(a)};if(k==='startMad')startMad=g;else if(k==='startPlay')startPlay=g;else startSandbox=g}
+ home=()=>{w.home();db('get','one').then(d=>{$('hone').querySelector('b').textContent=d?'Continue':'Play';$('hone').querySelector('small').textContent=d?`${LAYERS[d.g.layer]?.name??''}, ${money(d.g.money)}`:'Start with a handful of sand'}).catch(()=>{})};
+ const pi={...playInput};playInput.down=e=>main()?oneDown(e):pi.down(e);playInput.move=e=>main()?oneMove(e):pi.move(e);playInput.up=c=>main()?oneUp():pi.up(c)}
+$('hone').onclick=()=>startOne(false);$('mback').onclick=()=>{oneGame.g.mad=lab.g;showCore();oneSave()};
+new ResizeObserver(()=>{if(main())fitOne()}).observe($('dock'));
+home();
 </script>
-<script>const BUILD='8310b4fa3e';</script><script>
+<script>const BUILD='2516105b13';</script><script>
 'use strict';
 // Only in the installed or hosted version: offline play, the Install button and updates that arrive by themselves.
 let installAsk=null;
@@ -3435,10 +3610,10 @@ async function lookForUpdate(){
   // Take the new page only once the server really has it, then save the game, swap and carry on where you were.
   const r=await fetch('./?fresh='+v,{cache:'reload'}),t=await r.clone().text();if(!r.ok||!t.includes("BUILD='"+v+"'"))return;
   updating=true;await(await caches.open('flux-app')).put('./',r);
-  if($('home').hidden){lab?await saveLab():await auto();if(P.bad){updating=false;return}try{sessionStorage.setItem('flux.back',lab?.mad?'mad':lab?'play':'box')}catch{}}
+  if($('home').hidden){lab?await saveLab():await auto();if(P.bad){updating=false;return}try{sessionStorage.setItem('flux.back',lab?.main||lab?.host?'one':lab?.mad?'mad':lab?'play':'box')}catch{}}
   location.reload()
  }catch{updating=false}}
 setInterval(()=>{if(!document.hidden)lookForUpdate()},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)lookForUpdate()});lookForUpdate();
-try{const b=sessionStorage.getItem('flux.back');sessionStorage.removeItem('flux.back');if(b){b==='box'?startSandbox():(b==='mad'?startMad:startPlay)(false).then(()=>tip('Updated to the newest version'))}}catch{}
+try{const b=sessionStorage.getItem('flux.back');sessionStorage.removeItem('flux.back');if(b){b==='box'?startSandbox():(b==='one'?startOne:b==='mad'?startMad:startPlay)(false).then(()=>tip('Updated to the newest version'))}}catch{}
 </script></body></html>
